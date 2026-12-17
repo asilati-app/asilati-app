@@ -1,0 +1,11 @@
+{
+  "name": "برنامج اسئلتي",
+  "short_name": "اسئلتي",
+  "description": "صانع أوراق الامتحانات والأجوبة النموذجية للآيفون والأندرويد",
+  "start_url": "./ios.html",
+  "display": "standalone",
+  "background_color": "#0B5D6B",
+  "theme_color": "#0B5D6B",
+  "lang": "ar",
+  "dir": "rtl"
+}

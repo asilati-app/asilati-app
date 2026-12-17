@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج اسئلتي — صانع أوراق الامتحانات</title>
+<meta name="description" content="برنامج اسئلتي لتصميم وطباعة أوراق الامتحانات والأجوبة النموذجية بسهولة واحترافية.">
+<style>
+  :root {
+    --primary: #0B5D6B;
+    --primary-dark: #063740;
+    --accent: #1CC6B6;
+    --bg: #F3F7F8;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #DCE6E8;
+    --wa: #16A34A;
+  }
+  * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .hero {
+    background: linear-gradient(150deg, var(--primary-dark) 0%, var(--primary) 65%, #0E7C8D 100%);
+    color: #fff;
+    padding: 40px 20px 56px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.14);
+    border: 2px solid rgba(255,255,255,0.28);
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  h1 { margin: 0 0 10px; font-size: 28px; font-weight: 800; }
+  .subtitle {
+    margin: 0 auto 24px;
+    max-width: 520px;
+    font-size: 15px;
+    opacity: 0.94;
+  }
+  .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 16px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-download {
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+  }
+  .btn-wa {
+    background: var(--wa);
+    color: #FFFFFF;
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+  .btn-tiktok {
+    background: #111827;
+    color: #FFFFFF;
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+  .ver-note {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+  .container {
+    max-width: 780px;
+    margin: -28px auto 40px;
+    padding: 0 16px;
+    display: grid;
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--primary);
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .feat {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .feat strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--primary-dark); }
+  .feat span { font-size: 13px; color: var(--muted); }
+  .steps {
+    margin: 0;
+    padding-right: 20px;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .changelog {
+    font-size: 14px;
+    color: var(--muted);
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  footer {
+    text-align: center;
+    padding: 10px 16px 28px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .social-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 480px) {
+    .social-row { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo" aria-hidden="true">📝</div>
+  <div class="badge" id="versionBadge">الإصدار 7.5 — Android</div>
+  <h1>برنامج اسئلتي</h1>
+  <p class="subtitle">صمّم أوراق الامتحانات والأجوبة النموذجية بدقائق، مع معادلات الرياضيات والصور وتصدير PDF مطابق 100% للمعاينة والطباعة.</p>
+
+  <div class="cta-wrap">
+    <a id="downloadBtn" class="btn btn-download" href="Asilati.apk" download>
+      ⬇️ تحميل للأندرويد (APK)
+    </a>
+    <a class="btn btn-tiktok" href="ios.html" style="background:#0F172A;border:1px solid rgba(255,255,255,0.28)">
+      🍎 فتح نسخة الآيفون (iPhone / iPad)
+    </a>
+    <div class="ver-note" id="sizeNote">للآيفون: افتح الرابط بـ Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية»</div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="card">
+    <h2>أهم المميزات</h2>
+    <div class="features">
+      <div class="feat">
+        <strong>📄 مطابقة كاملة للطباعة</strong>
+        <span>معاينة ورقة الأسئلة والأجوبة النموذجية مطابقة تماماً لملف الـ PDF عند الطباعة.</span>
+      </div>
+      <div class="feat">
+        <strong>∑ معادلات الرياضيات</strong>
+        <span>كسور طويلة، جذور، قسمة طويلة، أسس، مع لوحة كتابة يدوية ذكية.</span>
+      </div>
+      <div class="feat">
+        <strong>🖼️ تحكم كامل بالصور</strong>
+        <span>إرفاق وقص وتحريك وتكبير الصور في ورقة الأسئلة وفي الأجوبة النموذجية.</span>
+      </div>
+      <div class="feat">
+        <strong>☁️ حفظ سحابي تلقائي</strong>
+        <span>سجّل برقمك أو Gmail واسترجع امتحاناتك واشتراكك عند تغيير الموبايل.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>آخر التحديثات</h2>
+    <div class="changelog" id="changelogBox">
+      الإصدار 7.5: حساب سحابي لحفظ الامتحانات والاشتراك، منع تكرار التفعيل على أكثر من موبايل، وتنظيف رموز النسخ من الواتساب.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>طريقة التثبيت على أندرويد</h2>
+    <ol class="steps">
+      <li>اضغط زر <strong>تحميل التطبيق الآن (APK)</strong> أعلاه وانتظر اكتمال التحميل.</li>
+      <li>افتح الملف الذي تم تحميله من الإشعارات أو مجلد <strong>Downloads</strong>.</li>
+      <li>إذا ظهرت رسالة أمان، فعّل خيار <strong>السماح بتثبيت التطبيقات من هذا المصدر</strong>.</li>
+      <li>اضغط <strong>تثبيت (Install)</strong>، ثم سجّل دخولك برقم الموبايل أو Gmail وابدأ مباشرة.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>الدعم والتواصل والشروحات</h2>
+    <div class="social-row">
+      <a class="btn btn-wa" href="https://wa.me/9647877766119?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D8%B3%D8%A6%D9%84%D8%AA%D9%8A" target="_blank" rel="noopener">
+        💬 واتساب الدعم: 07877766119
+      </a>
+      <a class="btn btn-tiktok" href="https://www.tiktok.com/@asyilati_" target="_blank" rel="noopener">
+        🎬 شروحات تيك توك @asyilati_
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © برنامج اسئلتي — جميع الحقوق محفوظة
+</footer>
+
+<script>
+  const FIREBASE_PROJECT_ID = "asilati-app-665ce";
+
+  fetch("version.json?t=" + Date.now())
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data) return;
+      if (data.latestVersionName) {
+        document.getElementById("versionBadge").textContent = "الإصدار " + data.latestVersionName + " — Android";
+      }
+      if (data.downloadUrl) {
+        document.getElementById("downloadBtn").href = data.downloadUrl;
+      }
+      if (data.changelog) {
+        document.getElementById("changelogBox").textContent = data.changelog;
+      }
+    })
+    .catch(() => {});
+
+  // عدّاد التحميلات التلقائي في Firebase (Atomic increment عبر fetch بدون credentials)
+  const dlBtn = document.getElementById("downloadBtn");
+  dlBtn.addEventListener("click", (e) => {
+    const targetUrl = dlBtn.href;
+    e.preventDefault();
+
+    const commitUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`;
+    const body = JSON.stringify({
+      writes: [
+        {
+          transform: {
+            document: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/stats/downloads`,
+            fieldTransforms: [
+              { fieldPath: "count", increment: { integerValue: "1" } },
+              { fieldPath: "lastDownloadAt", setToServerValue: "REQUEST_TIME" }
+            ]
+          }
+        }
+      ]
+    });
+
+    let started = false;
+    const goDownload = () => {
+      if (started) return;
+      started = true;
+      const a = document.createElement("a");
+      a.href = targetUrl;
+      a.setAttribute("download", "Asilati.apk");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    const timer = setTimeout(goDownload, 700);
+    fetch(commitUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body
+    })
+      .catch(() => {})
+      .finally(() => {
+        clearTimeout(timer);
+        goDownload();
+      });
+  });
+</script>
+</body>
+</html>

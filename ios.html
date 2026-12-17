@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="اسئلتي">
+<meta name="theme-color" content="#0B5D6B">
+<link rel="manifest" href="manifest.json">
+<title>برنامج اسئلتي — نسخة الآيفون</title>
+<style>
+  :root {
+    --primary: #0B5D6B;
+    --primary-dark: #063740;
+    --accent: #009688;
+    --bg: #EEF4F5;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #D5E1E4;
+    --ok: #15803D;
+    --err: #B91C1C;
+    --wa: #25A244;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+  .hidden { display: none !important; }
+
+  /* Auth Screen */
+  .auth-wrap {
+    min-height: 100vh;
+    background: linear-gradient(155deg, var(--primary-dark), var(--primary));
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .auth-card {
+    background: #fff; border-radius: 24px; padding: 22px; width: 100%; max-width: 440px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22); display: grid; gap: 12px;
+  }
+  .auth-logo {
+    width: 68px; height: 68px; border-radius: 20px; background: #E6F4F6;
+    display: flex; align-items: center; justify-content: center; font-size: 34px; margin: 0 auto;
+  }
+  .auth-card h1 { margin: 0; text-align: center; font-size: 20px; color: var(--primary-dark); }
+  .auth-card p { margin: 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #F1F5F9; padding: 4px; border-radius: 12px; }
+  .seg button {
+    border: none; background: transparent; padding: 9px; border-radius: 9px; font-weight: 700;
+    font-size: 13px; cursor: pointer; color: var(--text);
+  }
+  .seg button.active { background: var(--primary); color: #fff; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40; background: var(--primary-dark); color: #fff;
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .chip {
+    background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .chip.pro { background: #16A34A; border-color: #16A34A; }
+  .chip.dev { background: #D97706; border-color: #D97706; }
+
+  /* Tabs */
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 10px;
+    background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 48px; z-index: 35;
+  }
+  .tabs button {
+    border: none; background: #F1F5F9; color: var(--text); padding: 9px 6px;
+    border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .tabs button.active { background: var(--primary); color: #fff; }
+
+  /* Cards & forms */
+  .container { max-width: 820px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; display: grid; gap: 10px;
+  }
+  .card h2 { margin: 0; font-size: 15px; color: var(--primary-dark); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, textarea, select {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
+    font-size: 14px; background: #fff; color: var(--text); outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+  textarea { min-height: 68px; resize: vertical; }
+
+  .btn {
+    border: none; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; background: var(--primary); color: #fff; display: inline-flex;
+    align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn.dark { background: var(--primary-dark); }
+  .btn.sec { background: #E2E8F0; color: var(--text); }
+  .btn.wa { background: var(--wa); color: #fff; }
+  .btn.danger { background: #FEE2E2; color: var(--err); }
+  .btn.small { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .msg {
+    padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center;
+  }
+  .msg.ok { background: #DCFCE7; color: var(--ok); }
+  .msg.err { background: #FEE2E2; color: var(--err); }
+
+  /* Question pills */
+  .q-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-pill {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .q-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .math-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .math-bar button {
+    border: 1px solid var(--primary); background: #E6F4F6; color: var(--primary-dark);
+    padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+  .img-ctrl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: #F8FAFC; padding: 8px; border-radius: 10px; border: 1px solid var(--border); }
+  .img-preview { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; }
+
+  /* Bottom bar */
+  .bottombar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: #fff; border-top: 1px solid var(--border); padding: 8px 12px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .bottombar button {
+    border: none; background: #F1F5F9; color: var(--text); border-radius: 11px;
+    padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .bottombar button.primary { background: var(--primary); color: #fff; }
+
+  /* Paper Preview */
+  .paper-wrap { overflow-x: auto; padding-bottom: 10px; }
+  .paper {
+    background: #fff; color: #000; width: 100%; max-width: 794px; margin: 0 auto;
+    padding: 20px; border: 3px double #000; min-height: 560px; font-size: 14px; line-height: 1.7;
+  }
+  .paper.answers-mode { border: none; padding: 14px; }
+  .p-header { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 10px; align-items: center; font-size: 12px; }
+  .p-center { text-align: center; }
+  .p-left { text-align: left; }
+  .p-note { border: 1px dashed #333; padding: 4px 8px; font-size: 12px; margin-bottom: 10px; font-weight: 700; }
+  .p-q { margin-bottom: 12px; page-break-inside: avoid; }
+  .p-q-title { font-weight: 700; }
+  .p-branch { margin-right: 18px; }
+  .p-footer {
+    border-top: 1.5px solid #000; margin-top: 24px; padding-top: 8px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 12px; font-weight: 700;
+  }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.9em; line-height: 1.1; }
+  .frac > span:first-child { border-bottom: 1.5px solid #000; padding: 0 4px; }
+  .frac > span:last-child { padding: 0 4px; }
+  .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
+  .sqrt > .rad { font-size: 1.15em; line-height: 1; padding-top: 1px; }
+  .sqrt > .inner { border-top: 1.5px solid #000; padding: 0 4px; }
+  .longdiv { display: inline-flex; align-items: center; direction: ltr; margin: 0 4px; }
+  .longdiv > .div { padding-right: 4px; }
+  .longdiv > .box { border-left: 1.5px solid #000; border-top: 1.5px solid #000; padding: 1px 6px; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.52); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal {
+    background: #fff; border-radius: 20px; width: 100%; max-width: 460px; max-height: 90vh;
+    overflow-y: auto; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+  }
+  .modal-head {
+    background: var(--primary); color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-body { padding: 14px; display: grid; gap: 10px; }
+  .status-box { background: #F1F5F9; border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: grid; gap: 5px; font-size: 13px; }
+  .code-display { font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 800; color: var(--primary-dark); text-align: center; direction: ltr; padding: 8px; background: #E6F4F6; border-radius: 10px; }
+  .ios-tip { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; border-radius: 12px; padding: 10px; font-size: 12px; line-height: 1.5; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topbar, .tabs, .bottombar, .no-print { display: none !important; }
+    .container { padding: 0; max-width: none; }
+    .paper { border: 3px double #000; max-width: none; min-height: 265mm; page-break-after: always; }
+    .paper.answers-mode { border: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">📝</div>
+    <h1>برنامج اسئلتي — الآيفون</h1>
+    <p>سجّل دخولك بنفس رقم الموبايل أو Gmail المستخدم بالأندرويد لاستعادة امتحاناتك واشتراكك تلقائياً.</p>
+    <div class="ios-tip">
+      <strong>لتثبيت الأيقونة على الآيفون:</strong> اضغط زر المشاركة في Safari <strong>↑</strong> ← ثم <strong>«إضافة إلى الشاشة الرئيسية»</strong>.
+    </div>
+    <div class="seg">
+      <button id="typePhone" class="active" onclick="setAuthType('PHONE')">رقم الموبايل</button>
+      <button id="typeEmail" onclick="setAuthType('EMAIL')">Gmail</button>
+    </div>
+    <div>
+      <label id="authLabel">رقم الموبايل (مثال: 07801234567)</label>
+      <input id="authIdentifier" type="tel" placeholder="07801234567">
+    </div>
+    <div>
+      <label>اسم الأستاذ / المدرسة (اختياري)</label>
+      <input id="authName" placeholder="مثال: أ. حسن">
+    </div>
+    <div id="authMsg" class="msg err hidden"></div>
+    <button id="authBtn" class="btn dark" onclick="doLogin()">تسجيل الدخول والبدء</button>
+  </div>
+</div>
+
+<!-- الواجهة الرئيسية -->
+<div id="appShell" class="hidden">
+  <header class="topbar">
+    <div class="brand">📝 اسئلتي <span style="font-size:11px;opacity:.8">iOS</span></div>
+    <div class="top-actions">
+      <button id="planChip" class="chip" onclick="openModal('subModal')">تجربة مجانية</button>
+      <button class="chip" onclick="syncCloud()">☁️</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button id="tabInfo" class="active" onclick="switchTab('info')">المعلومات</button>
+    <button id="tabQ" onclick="switchTab('questions')">الأسئلة</button>
+    <button id="tabPaper" onclick="switchTab('paper')">الورقة والطباعة</button>
+  </nav>
+
+  <!-- تبويب المعلومات -->
+  <main id="paneInfo" class="container">
+    <div class="card">
+      <h2>معلومات ورقة الامتحان</h2>
+      <div>
+        <label>المؤسسة / الوزارة / المديرية</label>
+        <textarea id="fInstitution" oninput="updateInfo('institution', this.value)"></textarea>
+      </div>
+      <div class="grid-2">
+        <div><label>عنوان الامتحان</label><input id="fTitle" oninput="updateInfo('examTitle', this.value)"></div>
+        <div><label>المادة</label><input id="fSubject" oninput="updateInfo('subject', this.value)"></div>
+        <div><label>الصف</label><input id="fGrade" oninput="updateInfo('grade', this.value)"></div>
+        <div><label>العام الدراسي</label><input id="fYear" oninput="updateInfo('academicYear', this.value)"></div>
+        <div><label>التاريخ</label><input id="fDate" oninput="updateInfo('date', this.value)"></div>
+        <div><label>الوقت / المدة</label><input id="fDuration" oninput="updateInfo('duration', this.value)"></div>
+        <div><label>الدور</label><input id="fAttempt" oninput="updateInfo('attempt', this.value)"></div>
+        <div><label>إدارة المدرسة</label><input id="fSchoolAdmin" oninput="updateSetting('schoolAdminLabel', this.value)"></div>
+        <div><label>مدرس المادة</label><input id="fTeacher" oninput="updateInfo('teacherName', this.value)"></div>
+        <div><label>عضو اللجنة</label><input id="fCommittee" oninput="updateInfo('committeeMember', this.value)"></div>
+      </div>
+      <div><label>الأمنيات</label><input id="fWishes" oninput="updateInfo('wishes', this.value)"></div>
+      <div><label>الملاحظة</label><input id="fNote" oninput="updateInfo('note', this.value)"></div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+          <input type="checkbox" id="fBasmala" style="width:auto" onchange="updateSetting('showBasmala', this.checked)"> إظهار البسملة
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+          <input type="checkbox" id="fShowMarks" style="width:auto" onchange="updateSetting('showMarksInPaper', this.checked)"> إظهار الدرجات
+        </label>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn" style="width:100%" onclick="saveSchoolTemplate()">حفظ كهوية المدرسة الثابتة</button>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">يبقى اسم المدرسة والسنة والمدرس والملاحظة ثابتة تلقائياً بكل امتحان جديد وتكدر تعدّلها بأي وقت.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="between">
+        <h2>الحساب السحابي</h2>
+        <button class="btn danger small" onclick="logout()">خروج</button>
+      </div>
+      <div id="accountSummary" style="font-size:13px;color:var(--muted)"></div>
+    </div>
+  </main>
+
+  <!-- تبويب الأسئلة -->
+  <main id="paneQuestions" class="container hidden">
+    <div class="card">
+      <div class="between">
+        <h2>الأسئلة (<span id="totalMarksLabel">0</span> درجة)</h2>
+        <button class="btn small" onclick="addQuestion()">+ سؤال</button>
+      </div>
+      <div id="qPills" class="q-pills"></div>
+    </div>
+    <div id="qEditor" class="card"></div>
+  </main>
+
+  <!-- تبويب الورقة والطباعة -->
+  <main id="panePaper" class="container hidden">
+    <div class="card no-print">
+      <div class="between">
+        <div class="seg" style="width:240px">
+          <button id="modePaper" class="active" onclick="setPreviewMode('paper')">ورقة الأسئلة</button>
+          <button id="modeAns" onclick="setPreviewMode('answers')">الأجوبة النموذجية</button>
+        </div>
+        <button class="btn dark small" onclick="printCurrentPaper()">🖨️ طباعة / حفظ PDF</button>
+      </div>
+    </div>
+    <div class="paper-wrap">
+      <div id="paperPreview" class="paper"></div>
+    </div>
+  </main>
+
+  <!-- الشريط السفلي -->
+  <footer class="bottombar">
+    <button onclick="openModal('filesModal')">💾 حفظ وملفات</button>
+    <button class="primary" onclick="openModal('subModal')">⭐ الاشتراك</button>
+    <button onclick="openModal('supportModal')">💬 الدعم</button>
+  </footer>
+</div>
+
+<!-- نافذة الاشتراك ومولّد الكودات -->
+<div id="subModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal('subModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <strong>صدّر أسئلتك بكل سهولة</strong>
+      <button class="chip" onclick="closeModal('subModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="status-box">
+        <div class="between"><span>نوع الاشتراك:</span><strong id="subPlanName">تجربة مجانية</strong></div>
+        <div class="between"><span>عدد المحاولات المتبقية:</span><strong id="subAttempts">1 محاولة</strong></div>
+        <div class="between"><span>الوقت المتبقي:</span><strong id="subTimeLeft">تجربة مجانية</strong></div>
+      </div>
+
+      <div class="row">
+        <input id="codeInput" dir="ltr" placeholder="الصق الكود هنا (حتى لو من واتساب)" style="flex:1">
+        <button class="btn dark" onclick="activateCode()">فعّل</button>
+      </div>
+      <div id="subMsg" class="msg hidden"></div>
+
+      <a class="btn wa" href="https://wa.me/9647877766119?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D8%B3%D8%A6%D9%84%D8%AA%D9%8A%20%D9%84%D9%84%D8%A2%D9%8A%D9%81%D9%88%D9%86" target="_blank" rel="noopener">
+        طلب كود تفعيل عبر واتساب
+      </a>
+
+      <!-- قسم المطور فقط -->
+      <div id="devPanel" class="card hidden" style="border-color:var(--primary)">
+        <h2>وضع المطور: توليد كود جديد (يشتغل على آيفون وأندرويد)</h2>
+        <select id="devPlan">
+          <option value="D">يوم واحد — مرتين (D)</option>
+          <option value="M" selected>شهر — 5 مرات (M)</option>
+          <option value="Y">سنة — 20 مرة (Y)</option>
+          <option value="DEV">تطوير دائمي للمطور فقط (DEV)</option>
+        </select>
+        <button class="btn dark" onclick="devGenerateCode()">توليد كود جديد ورفعه</button>
+        <div id="devCodeBox" class="hidden" style="display:grid;gap:8px">
+          <div id="devCodeVal" class="code-display"></div>
+          <div class="grid-2">
+            <button class="btn sec" onclick="copyDevCode()">نسخ الكود</button>
+            <button class="btn wa" onclick="sendDevCodeWa()">إرسال واتساب</button>
+          </div>
+        </div>
+        <div id="devMsg" class="msg hidden"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة حفظ وفتح الامتحانات -->
+<div id="filesModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal('filesModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <strong>امتحاناتي المحفوظة (مجانية)</strong>
+      <button class="chip" onclick="closeModal('filesModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <input id="saveTitle" placeholder="اسم الامتحان للحفظ" style="flex:1">
+        <button class="btn dark" onclick="saveExam()">حفظ بالسحابة</button>
+      </div>
+      <button class="btn sec" onclick="newExam()">+ امتحان جديد فارغ</button>
+      <div id="savedList" style="display:grid;gap:6px"></div>
+      <div id="filesMsg" class="msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الدعم -->
+<div id="supportModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal('supportModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <strong>تواصل معنا</strong>
+      <button class="chip" onclick="closeModal('supportModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="status-box" style="text-align:center">
+        <span>رقم المطور — واتساب</span>
+        <strong style="font-size:20px;color:var(--primary)">07877766119</strong>
+      </div>
+      <a class="btn wa" href="https://wa.me/9647877766119" target="_blank" rel="noopener">راسلني بالواتساب</a>
+      <a class="btn dark" href="https://www.tiktok.com/@asyilati_" target="_blank" rel="noopener">شروحات تيك توك @asyilati_</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const FIREBASE_PROJECT_ID = "asilati-app-665ce";
+const FS_ROOT = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+const PLANS = {
+  D: { exports: 2, days: 1, title: "يوم واحد (مرتين)", short: "مفعّل يومي" },
+  M: { exports: 5, days: 30, title: "شهر (5 مرات)", short: "مفعّل شهري" },
+  Y: { exports: 20, days: 365, title: "سنة (20 مرة)", short: "مفعّل سنوي" },
+  DEV: { exports: 999999, days: 36500, title: "تطوير دائمي", short: "مفعّل مطور" }
+};
+const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const BRANCH_LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+
+let authType = "PHONE";
+let previewMode = "paper";
+let selectedQ = 0;
+let savedExams = [];
+let session = JSON.parse(localStorage.getItem("asilati_ios_session") || "null");
+let exam = JSON.parse(localStorage.getItem("asilati_ios_exam") || "null") || defaultExam();
+
+function defaultExam() {
+  return {
+    id: crypto.randomUUID ? crypto.randomUUID() : "ex_" + Date.now(),
+    savedTitle: "امتحان جديد",
+    updatedAt: Date.now(),
+    info: {
+      institution: "جمهورية العراق\nوزارة التربية\nمديرية التربية",
+      examTitle: "", grade: "", subject: "", academicYear: "2026 - 2027",
+      date: "2026/12/17", duration: "", attempt: "", teacherName: "",
+      committeeMember: "", wishes: "مع تمنياتنا لكم بالنجاح والتوفيق",
+      note: "ملاحظة: الإجابة عن جميع الأسئلة إلزامية"
+    },
+    settings: { schoolAdminLabel: "إدارة المدرسة", showBasmala: true, showMarksInPaper: true },
+    questions: [{
+      id: "q_" + Date.now(), number: 1, label: "س1:", text: "", marks: 10,
+      imageData: null, imageScale: 1, modelAnswer: "", modelAnswerImageData: null, modelAnswerImageScale: 1,
+      branches: []
+    }]
+  };
+}
+
+function getDeviceId() {
+  let id = localStorage.getItem("asilati_ios_device_id");
+  if (!id) {
+    id = "ios_" + Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem("asilati_ios_device_id", id);
+  }
+  return id;
+}
+
+function normalizeCode(raw) {
+  return (raw || "").replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, "-").toUpperCase().replace(/[^A-Z0-9-]/g, "");
+}
+function cleanInput(raw) {
+  return (raw || "").replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "").trim();
+}
+function normalizeIdentifier(raw, type) {
+  const c = cleanInput(raw);
+  if (type === "EMAIL") return c.toLowerCase();
+  let d = c.replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("07") && d.length === 11) return "+964" + d.slice(1);
+  if (d.startsWith("7") && d.length === 10) return "+964" + d;
+  return "+" + d;
+}
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function computeAccountId(normId, type) {
+  return "u_" + (await sha256Hex(`${type}:${normId}`)).slice(0, 28);
+}
+
+const fsStr = v => ({ stringValue: String(v ?? "") });
+const fsInt = v => ({ integerValue: String(Math.floor(Number(v) || 0)) });
+const fsBool = v => ({ booleanValue: Boolean(v) });
+const fStr = (f, k, d = "") => f?.[k]?.stringValue ?? d;
+const fInt = (f, k, d = 0) => Number(f?.[k]?.integerValue ?? d);
+const fBool = (f, k, d = false) => f?.[k]?.booleanValue ?? d;
+
+function showMsg(id, text, ok = true) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "msg " + (ok ? "ok" : "err");
+}
+function hideMsg(id) { document.getElementById(id).className = "msg hidden"; }
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); if (id === "subModal") refreshSubUi(); if (id === "filesModal") renderSavedList(); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function setAuthType(t) {
+  authType = t;
+  document.getElementById("typePhone").classList.toggle("active", t === "PHONE");
+  document.getElementById("typeEmail").classList.toggle("active", t === "EMAIL");
+  document.getElementById("authLabel").textContent = t === "EMAIL" ? "البريد الإلكتروني (example@gmail.com)" : "رقم الموبايل (مثال: 07801234567)";
+  const inp = document.getElementById("authIdentifier");
+  inp.type = t === "EMAIL" ? "email" : "tel";
+  inp.placeholder = t === "EMAIL" ? "name@gmail.com" : "07801234567";
+  hideMsg("authMsg");
+}
+
+async function doLogin() {
+  const raw = document.getElementById("authIdentifier").value;
+  const name = cleanInput(document.getElementById("authName").value);
+  if (authType === "EMAIL" && !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(cleanInput(raw).toLowerCase())) {
+    return showMsg("authMsg", "يرجى إدخال بريد Gmail صحيح", false);
+  }
+  if (authType === "PHONE" && cleanInput(raw).replace(/\D/g, "").length < 9) {
+    return showMsg("authMsg", "يرجى إدخال رقم موبايل صحيح", false);
+  }
+  const btn = document.getElementById("authBtn");
+  btn.disabled = true; btn.textContent = "جاري الدخول والمزامنة...";
+  try {
+    const normId = normalizeIdentifier(raw, authType);
+    const accountId = await computeAccountId(normId, authType);
+    const deviceId = getDeviceId();
+
+    const devRes = await fetch(`${FS_ROOT}/devices/${deviceId}`);
+    const devUsed = devRes.ok ? (fBool((await devRes.json()).fields, "freeTrialUsed") || !!fStr((await devRes.json()).fields, "firstAccountId")) : false;
+
+    const uRes = await fetch(`${FS_ROOT}/users/${accountId}`);
+    if (uRes.ok) {
+      const f = (await uRes.json()).fields || {};
+      const isDev = fBool(f, "isDev");
+      const isPro = fBool(f, "isPro");
+      const expiryMs = fInt(f, "expiryMs");
+      const trialUsed = fBool(f, "freeTrialUsed", true);
+      const rawLeft = fInt(f, "freeExportsLeft", 0);
+      const left = (isDev || (isPro && expiryMs > Date.now())) ? rawLeft : ((trialUsed || devUsed) ? 0 : rawLeft);
+      session = {
+        accountId, identifier: normId, type: authType,
+        displayName: fStr(f, "displayName", name) || name,
+        freeExportsLeft: left, freeTrialUsed: trialUsed || devUsed,
+        isPro: isPro && (isDev || expiryMs > Date.now()), isDev, expiryMs,
+        planTitle: fStr(f, "planTitle", "")
+      };
+    } else if (uRes.status === 404) {
+      const left = devUsed ? 0 : 1;
+      const now = Date.now();
+      session = {
+        accountId, identifier: normId, type: authType, displayName: name,
+        freeExportsLeft: left, freeTrialUsed: devUsed, isPro: false, isDev: false, expiryMs: 0, planTitle: ""
+      };
+      await fetch(`${FS_ROOT}/users/${accountId}`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: {
+          identifier: fsStr(normId), type: fsStr(authType), displayName: fsStr(name),
+          firstDeviceId: fsStr(deviceId), lastDeviceId: fsStr(deviceId),
+          freeExportsLeft: fsInt(left), freeTrialUsed: fsBool(devUsed),
+          isPro: fsBool(false), isDev: fsBool(false), expiryMs: fsInt(0), planTitle: fsStr(""),
+          createdAt: fsInt(now), updatedAt: fsInt(now)
+        }})
+      });
+      if (devRes.status === 404) {
+        await fetch(`${FS_ROOT}/devices/${deviceId}?currentDocument.exists=false`, {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: { firstAccountId: fsStr(accountId), freeTrialUsed: fsBool(false), createdAt: fsInt(now), updatedAt: fsInt(now) } })
+        });
+      }
+    } else {
+      throw new Error("تعذر الاتصال بالسيرفر");
+    }
+    localStorage.setItem("asilati_ios_session", JSON.stringify(session));
+    await fetchCloudExams();
+    showApp();
+  } catch (e) {
+    showMsg("authMsg", "تأكد من الاتصال بالإنترنت وحاول مرة أخرى", false);
+  } finally {
+    btn.disabled = false; btn.textContent = "تسجيل الدخول والبدء";
+  }
+}
+
+function logout() {
+  localStorage.removeItem("asilati_ios_session");
+  session = null;
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+}
+
+function showApp() {
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.getElementById("accountSummary").textContent = `${session.displayName ? session.displayName + " • " : ""}${session.identifier}`;
+  loadInfoFields();
+  renderQuestions();
+  refreshSubUi();
+}
+
+function switchTab(t) {
+  ["info", "questions", "paper"].forEach(k => {
+    document.getElementById("pane" + (k === "info" ? "Info" : k === "questions" ? "Questions" : "Paper")).classList.toggle("hidden", k !== t);
+    document.getElementById("tab" + (k === "info" ? "Info" : k === "questions" ? "Q" : "Paper")).classList.toggle("active", k === t);
+  });
+  if (t === "paper") renderPaper();
+}
+
+function persistExamLocal() { localStorage.setItem("asilati_ios_exam", JSON.stringify(exam)); }
+function loadInfoFields() {
+  const i = exam.info, s = exam.settings;
+  document.getElementById("fInstitution").value = i.institution || "";
+  document.getElementById("fTitle").value = i.examTitle || "";
+  document.getElementById("fSubject").value = i.subject || "";
+  document.getElementById("fGrade").value = i.grade || "";
+  document.getElementById("fYear").value = i.academicYear || "";
+  document.getElementById("fDate").value = i.date || "";
+  document.getElementById("fDuration").value = i.duration || "";
+  document.getElementById("fAttempt").value = i.attempt || "";
+  document.getElementById("fTeacher").value = i.teacherName || "";
+  document.getElementById("fCommittee").value = i.committeeMember || "";
+  document.getElementById("fWishes").value = i.wishes || "";
+  document.getElementById("fNote").value = i.note || "";
+  document.getElementById("fSchoolAdmin").value = s.schoolAdminLabel || "إدارة المدرسة";
+  document.getElementById("fBasmala").checked = s.showBasmala !== false;
+  document.getElementById("fShowMarks").checked = s.showMarksInPaper !== false;
+}
+function updateInfo(k, v) { exam.info[k] = v; persistExamLocal(); }
+function updateSetting(k, v) { exam.settings[k] = v; persistExamLocal(); }
+
+function totalMarks() {
+  return exam.questions.reduce((acc, q) => acc + (q.branches.length ? q.branches.reduce((a, b) => a + (Number(b.marks) || 0), 0) : (Number(q.marks) || 0)), 0);
+}
+function addQuestion() {
+  exam.questions.push({
+    id: "q_" + Date.now(), number: exam.questions.length + 1, label: `س${exam.questions.length + 1}:`,
+    text: "", marks: 10, imageData: null, imageScale: 1, modelAnswer: "", modelAnswerImageData: null, modelAnswerImageScale: 1, branches: []
+  });
+  selectedQ = exam.questions.length - 1;
+  persistExamLocal(); renderQuestions();
+}
+function deleteQuestion(i) {
+  if (exam.questions.length <= 1) return;
+  exam.questions.splice(i, 1);
+  exam.questions.forEach((q, idx) => { q.number = idx + 1; q.label = `س${idx + 1}:`; });
+  selectedQ = Math.min(selectedQ, exam.questions.length - 1);
+  persistExamLocal(); renderQuestions();
+}
+function addBranch(qi) {
+  const q = exam.questions[qi];
+  q.branches.push({ label: BRANCH_LETTERS[q.branches.length] || String(q.branches.length + 1), text: "", marks: 5, modelAnswer: "" });
+  persistExamLocal(); renderQuestions();
+}
+function delBranch(qi, bi) {
+  const q = exam.questions[qi];
+  q.branches.splice(bi, 1);
+  q.branches.forEach((b, idx) => b.label = BRANCH_LETTERS[idx] || String(idx + 1));
+  persistExamLocal(); renderQuestions();
+}
+window.expCounterVal = 2;
+function changeExpCounter(delta) {
+  window.expCounterVal = (window.expCounterVal ?? 2) + delta;
+  const b = document.getElementById("expCountBadge");
+  if (b) b.textContent = window.expCounterVal;
+}
+function insertMath(targetId, token) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const st = el.selectionStart ?? el.value.length;
+  el.value = el.value.slice(0, st) + token + el.value.slice(el.selectionEnd ?? st);
+  el.dispatchEvent(new Event("input"));
+  el.focus();
+}
+function pickImg(qi, field, input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { exam.questions[qi][field] = reader.result; persistExamLocal(); renderQuestions(); };
+  reader.readAsDataURL(file);
+}
+function zoomImg(qi, field, delta) {
+  const cur = exam.questions[qi][field] || 1;
+  exam.questions[qi][field] = Math.min(2.5, Math.max(0.4, +(cur + delta).toFixed(2)));
+  persistExamLocal(); renderQuestions();
+}
+
+function renderQuestions() {
+  document.getElementById("totalMarksLabel").textContent = totalMarks();
+  const pills = document.getElementById("qPills");
+  pills.innerHTML = exam.questions.map((q, i) =>
+    `<button class="q-pill ${i === selectedQ ? "active" : ""}" onclick="selectedQ=${i};renderQuestions()">${q.label}</button>`
+  ).join("");
+
+  const q = exam.questions[selectedQ];
+  const ed = document.getElementById("qEditor");
+  ed.innerHTML = `
+    <div class="between">
+      <h2>تحرير ${q.label}</h2>
+      <button class="btn danger small" onclick="deleteQuestion(${selectedQ})">حذف السؤال</button>
+    </div>
+    <div class="grid-2">
+      <div><label>الدرجة (إن لم تكن هناك فروع)</label><input type="number" value="${q.marks}" oninput="exam.questions[${selectedQ}].marks=+this.value;document.getElementById('totalMarksLabel').textContent=totalMarks();persistExamLocal()"></div>
+      <div style="display:flex;align-items:end"><button class="btn sec small" onclick="addBranch(${selectedQ})">+ إضافة فرع</button></div>
+    </div>
+    <div>
+      <label>نص السؤال</label>
+      <div class="math-bar" style="margin-bottom:4px;align-items:center">
+        <button onclick="insertMath('qText','[[FRAC:البسط|المقام]]')">كسر طويل</button>
+        <button onclick="insertMath('qText','[[SQRT:العدد]]')">√ جذر طويل</button>
+        <button onclick="insertMath('qText','[[LONGDIV:المقسوم|المقسوم عليه]]')">قسمة طويلة</button>
+        <button onclick="changeExpCounter(-1)">أس −</button>
+        <strong id="expCountBadge" style="font-size:12px;color:var(--primary-dark);min-width:22px;text-align:center">${window.expCounterVal ?? 2}</strong>
+        <button onclick="changeExpCounter(1)">أس +</button>
+        <button onclick="insertMath('qText','^{'+(window.expCounterVal??2)+'}')">إدراج أس</button>
+      </div>
+      <div class="math-bar" style="margin-bottom:6px;align-items:center">
+        <button onclick="insertMath('qText','ax^{2} + bx + c = 0')">تربيعية</button>
+        <button onclick="insertMath('qText','[[FRAC:x|2]] + [[FRAC:y|3]] = 1')">جمع كسرين</button>
+        <button onclick="insertMath('qText','[[FRAC:a|b]] − [[FRAC:c|d]]')">طرح كسرين</button>
+        <button onclick="insertMath('qText','x = [[FRAC:−b ± [[SQRT:b^{2} − 4ac]]|2a]]')">الدستور</button>
+        <button onclick="insertMath('qText','∫ f(x) dx')">تكامل</button>
+        <button onclick="insertMath('qText','lim_{x→0} [[FRAC:sin(x)|x]] = 1')">نهاية</button>
+      </div>
+      <textarea id="qText" oninput="exam.questions[${selectedQ}].text=this.value;updateEqPreview(${selectedQ});persistExamLocal()">${q.text || ""}</textarea>
+      <div id="qEqPreview" style="margin-top:6px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;direction:ltr;text-align:center;font-size:14px">${formatRichText(q.text || "")}</div>
+    </div>
+    <div>
+      <label>صورة السؤال (اختياري)</label>
+      <div class="img-ctrl">
+        <input type="file" accept="image/*" style="width:auto" onchange="pickImg(${selectedQ},'imageData',this)">
+        ${q.imageData ? `
+          <button class="btn sec small" onclick="zoomImg(${selectedQ},'imageScale',0.15)">+ تكبير</button>
+          <strong>${Math.round((q.imageScale || 1) * 100)}%</strong>
+          <button class="btn sec small" onclick="zoomImg(${selectedQ},'imageScale',-0.15)">- تصغير</button>
+          <button class="btn danger small" onclick="exam.questions[${selectedQ}].imageData=null;persistExamLocal();renderQuestions()">حذف</button>
+        ` : ""}
+      </div>
+      ${q.imageData ? `<img class="img-preview" style="max-height:${140 * (q.imageScale || 1)}px" src="${q.imageData}">` : ""}
+    </div>
+    <div>
+      <label>الجواب النموذجي للسؤال</label>
+      <textarea oninput="exam.questions[${selectedQ}].modelAnswer=this.value;persistExamLocal()">${q.modelAnswer || ""}</textarea>
+      <div class="img-ctrl" style="margin-top:6px">
+        <input type="file" accept="image/*" style="width:auto" onchange="pickImg(${selectedQ},'modelAnswerImageData',this)">
+        ${q.modelAnswerImageData ? `
+          <button class="btn sec small" onclick="zoomImg(${selectedQ},'modelAnswerImageScale',0.15)">+ تكبير</button>
+          <strong>${Math.round((q.modelAnswerImageScale || 1) * 100)}%</strong>
+          <button class="btn sec small" onclick="zoomImg(${selectedQ},'modelAnswerImageScale',-0.15)">- تصغير</button>
+          <button class="btn danger small" onclick="exam.questions[${selectedQ}].modelAnswerImageData=null;persistExamLocal();renderQuestions()">حذف</button>
+        ` : ""}
+      </div>
+      ${q.modelAnswerImageData ? `<img class="img-preview" style="max-height:${140 * (q.modelAnswerImageScale || 1)}px" src="${q.modelAnswerImageData}">` : ""}
+    </div>
+    ${q.branches.map((b, bi) => `
+      <div style="border:1px solid var(--border);border-radius:12px;padding:10px;background:#F8FAFC;display:grid;gap:8px">
+        <div class="between">
+          <strong>فرع (${b.label})</strong>
+          <button class="btn danger small" onclick="delBranch(${selectedQ},${bi})">حذف</button>
+        </div>
+        <div class="grid-2">
+          <textarea placeholder="نص الفرع" oninput="exam.questions[${selectedQ}].branches[${bi}].text=this.value;persistExamLocal()">${b.text || ""}</textarea>
+          <input type="number" placeholder="الدرجة" value="${b.marks}" oninput="exam.questions[${selectedQ}].branches[${bi}].marks=+this.value;document.getElementById('totalMarksLabel').textContent=totalMarks();persistExamLocal()">
+        </div>
+        <textarea placeholder="الجواب النموذجي للفرع" oninput="exam.questions[${selectedQ}].branches[${bi}].modelAnswer=this.value;persistExamLocal()">${b.modelAnswer || ""}</textarea>
+      </div>
+    `).join("")}
+  `;
+}
+
+function formatRichText(str) {
+  let s = (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  s = s.replace(/\[\[FRAC:(.*?)\|(.*?)\]\]/g, `<span class="frac"><span>$1</span><span>$2</span></span>`);
+  s = s.replace(/\[\[SQRT:(.*?)\]\]/g, `<span class="sqrt"><span class="rad">√</span><span class="inner">$1</span></span>`);
+  s = s.replace(/\[\[LONGDIV:(.*?)\|(.*?)\]\]/g, `<span class="longdiv"><span class="div">$2</span><span class="box">$1</span></span>`);
+  s = s.replace(/\^\{(.*?)\}/g, `<sup>$1</sup>`);
+  return s.replace(/\n/g, "<br>");
+}
+
+function setPreviewMode(m) {
+  previewMode = m;
+  document.getElementById("modePaper").classList.toggle("active", m === "paper");
+  document.getElementById("modeAns").classList.toggle("active", m === "answers");
+  renderPaper();
+}
+
+function renderPaper() {
+  const el = document.getElementById("paperPreview");
+  const i = exam.info, s = exam.settings;
+  if (previewMode === "answers") {
+    el.className = "paper answers-mode";
+    el.innerHTML = exam.questions.map(q => `
+      <div class="p-q">
+        ${q.modelAnswer ? `<div><strong>جواب السؤال ${q.number}:</strong> ${formatRichText(q.modelAnswer)}</div>` : ""}
+        ${q.modelAnswerImageData ? `<img src="${q.modelAnswerImageData}" style="max-width:100%;max-height:${140 * (q.modelAnswerImageScale || 1)}px;margin-top:4px">` : ""}
+        ${q.branches.filter(b => b.modelAnswer).map(b => `<div class="p-branch"><strong>جواب فرع (${b.label}):</strong> ${formatRichText(b.modelAnswer)}</div>`).join("")}
+      </div>
+    `).join("") || "<p>لا توجد أجوبة نموذجية مضافة بعد.</p>";
+    return;
+  }
+  el.className = "paper";
+  el.innerHTML = `
+    <div class="p-header">
+      <div>${formatRichText(i.institution)}</div>
+      <div class="p-center">
+        ${s.showBasmala ? "<div><strong>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</strong></div>" : ""}
+        <div><strong>${formatRichText(i.examTitle)}</strong></div>
+        <div>${formatRichText(i.academicYear)}</div>
+      </div>
+      <div class="p-left">
+        <div>المادة: ${formatRichText(i.subject)}</div>
+        <div>الصف: ${formatRichText(i.grade)}</div>
+        <div>الوقت: ${formatRichText(i.duration)}</div>
+        <div>التاريخ: ${formatRichText(i.date)}</div>
+      </div>
+    </div>
+    ${i.note ? `<div class="p-note">${formatRichText(i.note)}</div>` : ""}
+    ${exam.questions.map(q => {
+      const m = q.branches.length ? q.branches.reduce((a, b) => a + (Number(b.marks) || 0), 0) : (Number(q.marks) || 0);
+      return `<div class="p-q">
+        <div class="p-q-title">${q.label} ${formatRichText(q.text)} ${s.showMarksInPaper ? `<span>(${m} درجة)</span>` : ""}</div>
+        ${q.imageData ? `<img src="${q.imageData}" style="max-width:100%;max-height:${120 * (q.imageScale || 1)}px;margin:6px 0">` : ""}
+        ${q.branches.map(b => `<div class="p-branch"><strong>${b.label})</strong> ${formatRichText(b.text)} ${s.showMarksInPaper ? `<span>(${b.marks} درجة)</span>` : ""}</div>`).join("")}
+      </div>`;
+    }).join("")}
+    <div class="p-footer">
+      <div>${formatRichText(s.schoolAdminLabel)}${i.committeeMember ? " - " + formatRichText(i.committeeMember) : ""}</div>
+      <div class="p-center">${formatRichText(i.wishes)}</div>
+      <div class="p-left">${formatRichText(i.teacherName)}</div>
+    </div>
+  `;
+}
+
+async function printCurrentPaper() {
+  if (!session.isDev && session.freeExportsLeft <= 0) {
+    openModal("subModal");
+    return showMsg("subMsg", "انتهت محاولاتك — فعّل الاشتراك للمتابعة", false);
+  }
+  window.print();
+  if (!session.isDev) {
+    session.freeExportsLeft = Math.max(0, session.freeExportsLeft - 1);
+    session.freeTrialUsed = true;
+    localStorage.setItem("asilati_ios_session", JSON.stringify(session));
+    await syncLicense();
+    refreshSubUi();
+  }
+}
+
+function refreshSubUi() {
+  if (!session) return;
+  const activePro = session.isPro && (session.isDev || session.expiryMs > Date.now());
+  const planName = session.isDev ? "اشتراك مطور دائمي" : (activePro ? (session.planTitle || "مفعّل") : (session.freeExportsLeft > 0 ? "تجربة مجانية" : "غير مفعّل"));
+  const attempts = session.isDev ? "غير محدود" : (session.freeExportsLeft > 0 ? `${session.freeExportsLeft} محاولة` : "0 (منتهي)");
+  let timeText = "منتهي";
+  if (session.isDev) timeText = "دائمي غير محدود";
+  else if (activePro) {
+    const diff = session.expiryMs - Date.now();
+    const hrs = Math.floor(diff / 3600000), days = Math.floor(hrs / 24), remH = hrs % 24;
+    timeText = days > 0 ? `متبقي ${days} يوم و ${remH} ساعة` : `متبقي ${Math.max(1, hrs)} ساعة`;
+  } else if (session.freeExportsLeft > 0) timeText = "تجربة مجانية";
+
+  const chip = document.getElementById("planChip");
+  chip.textContent = session.isDev ? "مطور ✓" : (activePro ? `${session.planTitle} (${session.freeExportsLeft})` : `متبقي ${session.freeExportsLeft}`);
+  chip.className = "chip " + (session.isDev ? "dev" : (activePro ? "pro" : ""));
+  document.getElementById("subPlanName").textContent = planName;
+  document.getElementById("subAttempts").textContent = attempts;
+  document.getElementById("subTimeLeft").textContent = timeText;
+  document.getElementById("devPanel").classList.toggle("hidden", !session.isDev);
+}
+
+async function syncLicense() {
+  if (!session) return;
+  const deviceId = getDeviceId();
+  const mask = ["freeExportsLeft","freeTrialUsed","isPro","isDev","expiryMs","planTitle","lastDeviceId","updatedAt"].map(k => `updateMask.fieldPaths=${k}`).join("&");
+  await fetch(`${FS_ROOT}/users/${session.accountId}?${mask}`, {
+    method: "PATCH", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: {
+      freeExportsLeft: fsInt(session.freeExportsLeft), freeTrialUsed: fsBool(session.freeTrialUsed),
+      isPro: fsBool(session.isPro), isDev: fsBool(session.isDev), expiryMs: fsInt(session.expiryMs),
+      planTitle: fsStr(session.planTitle), lastDeviceId: fsStr(deviceId), updatedAt: fsInt(Date.now())
+    }})
+  }).catch(() => {});
+}
+
+async function activateCode() {
+  const code = normalizeCode(document.getElementById("codeInput").value);
+  if (code.length < 6 || !code.includes("-")) return showMsg("subMsg", "صيغة الكود غير صحيحة", false);
+  try {
+    const docUrl = `${FS_ROOT}/activation_codes/${encodeURIComponent(code)}`;
+    const res = await fetch(docUrl);
+    if (res.status === 404) return showMsg("subMsg", "الكود غير صالح أو غير مسجل", false);
+    if (!res.ok) return showMsg("subMsg", "تعذر الاتصال بالسيرفر", false);
+    const json = await res.json();
+    const f = json.fields || {};
+    const planKey = fStr(f, "planCode").toUpperCase();
+    const meta = PLANS[planKey];
+    if (!meta) return showMsg("subMsg", "نوع الباقة غير معروف", false);
+    const isDev = planKey === "DEV";
+    const used = fBool(f, "used");
+    const devId = getDeviceId();
+    if (!isDev && used) {
+      if (fStr(f, "usedByAccountId") !== session.accountId || fStr(f, "usedByDeviceId") !== devId) {
+        return showMsg("subMsg", "هذا الكود مستخدم مسبقاً على جهاز آخر!", false);
+      }
+    }
+    if (!isDev && !used) {
+      const q = `updateMask.fieldPaths=used&updateMask.fieldPaths=usedByDeviceId&updateMask.fieldPaths=usedByAccountId&updateMask.fieldPaths=usedAt` +
+        (json.updateTime ? `&currentDocument.updateTime=${encodeURIComponent(json.updateTime)}` : "");
+      const pr = await fetch(`${docUrl}?${q}`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: { used: fsBool(true), usedByDeviceId: fsStr(devId), usedByAccountId: fsStr(session.accountId), usedAt: fsInt(Date.now()) } })
+      });
+      if (!pr.ok) return showMsg("subMsg", "هذا الكود مستخدم مسبقاً على جهاز آخر!", false);
+    }
+    const exp = Date.now() + fInt(f, "days", meta.days) * 86400000;
+    const cnt = fInt(f, "exports", meta.exports);
+    session.isPro = true; session.isDev = isDev; session.freeExportsLeft = cnt;
+    session.expiryMs = exp; session.planTitle = meta.short; session.freeTrialUsed = true;
+    localStorage.setItem("asilati_ios_session", JSON.stringify(session));
+    await syncLicense();
+    refreshSubUi();
+    showMsg("subMsg", isDev ? "تم تفعيل وضع المطور الدائمي!" : `تم التفعيل بنجاح! (${meta.title})`, true);
+  } catch (e) {
+    showMsg("subMsg", "لا يوجد اتصال بالإنترنت", false);
+  }
+}
+
+async function devGenerateCode() {
+  const planKey = document.getElementById("devPlan").value;
+  const meta = PLANS[planKey];
+  const rand = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPHABET[b % ALPHABET.length]).join("");
+  const code = `ASL-${planKey}-${rand(4)}-${rand(4)}`;
+  try {
+    const res = await fetch(`${FS_ROOT}/activation_codes/${encodeURIComponent(code)}?currentDocument.exists=false`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: {
+        planCode: fsStr(planKey), exports: fsInt(meta.exports), days: fsInt(meta.days),
+        used: fsBool(false), usedByDeviceId: fsStr(""), usedByAccountId: fsStr(""),
+        createdAt: fsInt(Date.now()), usedAt: fsInt(0)
+      }})
+    });
+    if (!res.ok) throw new Error();
+    document.getElementById("devCodeVal").textContent = code;
+    document.getElementById("devCodeBox").classList.remove("hidden");
+    showMsg("devMsg", `تم توليد الكود ورفعه بنجاح (${meta.title})`, true);
+  } catch {
+    showMsg("devMsg", "تعذر رفع الكود إلى Firebase", false);
+  }
+}
+function copyDevCode() {
+  const c = document.getElementById("devCodeVal").textContent;
+  navigator.clipboard.writeText(c).then(() => showMsg("devMsg", "تم نسخ الكود ✓", true));
+}
+function sendDevCodeWa() {
+  const c = document.getElementById("devCodeVal").textContent;
+  const p = PLANS[document.getElementById("devPlan").value].title;
+  window.open(`https://wa.me/?text=${encodeURIComponent(`كود تفعيل برنامج اسئلتي (${p}):\n${c}`)}`, "_blank");
+}
+
+async function fetchCloudExams() {
+  if (!session) return;
+  try {
+    const res = await fetch(`${FS_ROOT}/users/${session.accountId}/exams?pageSize=100`);
+    if (!res.ok) return;
+    const docs = (await res.json()).documents || [];
+    savedExams = docs.map(d => ({
+      id: fStr(d.fields, "id"), title: fStr(d.fields, "title", "امتحان"),
+      subject: fStr(d.fields, "subject"), updatedAt: fInt(d.fields, "updatedAt"),
+      jsonContent: fStr(d.fields, "jsonContent")
+    })).filter(x => x.id && x.jsonContent).sort((a, b) => b.updatedAt - a.updatedAt);
+  } catch {}
+}
+async function syncCloud() {
+  await fetchCloudExams();
+  alert(`تمت المزامنة — لديك ${savedExams.length} امتحان محفوظ بالسحابة`);
+}
+async function saveExam() {
+  const title = cleanInput(document.getElementById("saveTitle").value) || exam.info.examTitle || "امتحان جديد";
+  exam.savedTitle = title; exam.updatedAt = Date.now(); persistExamLocal();
+  try {
+    await fetch(`${FS_ROOT}/users/${session.accountId}/exams/${encodeURIComponent(exam.id)}`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: { id: fsStr(exam.id), title: fsStr(title), subject: fsStr(exam.info.subject), updatedAt: fsInt(exam.updatedAt), jsonContent: fsStr(JSON.stringify(exam)) } })
+    });
+    await fetchCloudExams(); renderSavedList(); showMsg("filesMsg", "تم الحفظ والمزامنة بالسحابة ✓", true);
+  } catch { showMsg("filesMsg", "تم الحفظ محلياً (تعذرت المزامنة)", false); }
+}
+function renderSavedList() {
+  document.getElementById("savedList").innerHTML = savedExams.length
+    ? savedExams.map((e, i) => `<button class="btn sec" style="justify-content:space-between" onclick="loadSaved(${i})"><span>${e.title}</span><small>${e.subject}</small></button>`).join("")
+    : `<div style="font-size:12px;color:var(--muted);text-align:center">لا توجد امتحانات محفوظة بعد</div>`;
+}
+function loadSaved(i) {
+  try {
+    exam = JSON.parse(savedExams[i].jsonContent);
+    persistExamLocal(); loadInfoFields(); renderQuestions(); closeModal("filesModal"); switchTab("info");
+  } catch {}
+}
+function updateEqPreview(qi) {
+  const el = document.getElementById("qEqPreview");
+  if (el) el.innerHTML = formatRichText(exam.questions[qi]?.text || "");
+}
+function saveSchoolTemplate() {
+  const i = exam.info || {};
+  const tpl = {
+    institution: i.institution || "",
+    academicYear: i.academicYear || "",
+    teacherName: i.teacherName || "",
+    committeeMember: i.committeeMember || "",
+    wishes: i.wishes || "",
+    note: i.note || "",
+    schoolAdminLabel: exam.settings?.schoolAdminLabel || ""
+  };
+  localStorage.setItem("asilati_school_template", JSON.stringify(tpl));
+  alert("تم حفظ هوية المدرسة كقالب ثابت للامتحانات الجديدة ✓");
+}
+function applySchoolTemplate(ex) {
+  try {
+    const raw = localStorage.getItem("asilati_school_template");
+    if (!raw) return ex;
+    const tpl = JSON.parse(raw);
+    if (tpl.institution) ex.info.institution = tpl.institution;
+    if (tpl.academicYear) ex.info.academicYear = tpl.academicYear;
+    if (tpl.teacherName) ex.info.teacherName = tpl.teacherName;
+    if (tpl.committeeMember) ex.info.committeeMember = tpl.committeeMember;
+    if (tpl.wishes) ex.info.wishes = tpl.wishes;
+    if (tpl.note) ex.info.note = tpl.note;
+    if (tpl.schoolAdminLabel) ex.settings.schoolAdminLabel = tpl.schoolAdminLabel;
+  } catch {}
+  return ex;
+}
+function newExam() {
+  exam = applySchoolTemplate(defaultExam()); selectedQ = 0; persistExamLocal(); loadInfoFields(); renderQuestions(); closeModal("filesModal"); switchTab("info");
+}
+
+if (session && session.accountId) { showApp(); fetchCloudExams(); }
+</script>
+</body>
+</html>
