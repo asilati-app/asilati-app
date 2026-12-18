@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 8,
-  "latestVersionName": "7.8",
+  "latestVersionCode": 9,
+  "latestVersionName": "7.9",
   "downloadUrl": "https://throbbing-salad-bf4b.asilati-app.workers.dev/Asilati.apk",
-  "changelog": "لوحة بناء المعادلات الرياضية متعددة الأقسام، حفظ قالب هوية المدرسة الثابت، ونظام إشعار التحديثات من Firebase."
+  "changelog": "إعادة بناء محرك المعادلات الرياضية بالكامل: اتجاه يسار-ليمين صحيح 100%، دعم الكسور والجذور المتداخلة (مثل قانون الدستور)، وأسس برسم الكتاب المدرسي بدون أقواس."
 }
