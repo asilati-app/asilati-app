@@ -239,34 +239,105 @@
     overflow-x: auto; line-height: 1.9;
   }
 
-  /* ===== Strictly LTR Recursive Math Rendering ===== */
+  /* ===== Strictly LTR Recursive Math Rendering (Textbook Exact on iOS Safari) ===== */
   .math-ltr {
-    direction: ltr; unicode-bidi: isolate; display: inline-flex;
-    align-items: center; flex-wrap: wrap; gap: 2px; vertical-align: middle;
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    vertical-align: middle;
     font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+    line-height: 1.5;
+    white-space: normal;
   }
   .math-line { margin: 2px 0; }
   .frac {
-    display: inline-flex; flex-direction: column; align-items: center;
-    vertical-align: middle; margin: 0 3px; line-height: 1.15; font-size: 0.92em;
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: collapse;
+    margin: 0 3px;
+    font-size: 0.9em;
+    line-height: 1.2;
+    text-align: center;
   }
-  .frac > .num { border-bottom: 1.5px solid currentColor; padding: 0 5px 2px; }
-  .frac > .den { padding: 2px 5px 0; }
+  .frac > .num {
+    display: table-row;
+  }
+  .frac > .num > span {
+    display: table-cell;
+    border-bottom: 1.3px solid currentColor;
+    padding: 0 5px 2px;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  .frac > .den {
+    display: table-row;
+  }
+  .frac > .den > span {
+    display: table-cell;
+    padding: 2px 5px 0;
+    vertical-align: top;
+    white-space: nowrap;
+  }
   .sqrt {
-    display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 2px;
+    white-space: nowrap;
   }
-  .sqrt > .rad { font-size: 1.18em; line-height: 1; padding-top: 1px; margin-right: -1px; }
-  .sqrt > .inner { border-top: 1.5px solid currentColor; padding: 1px 4px 0; }
+  .sqrt > .rad {
+    display: inline-block;
+    font-size: 1.15em;
+    line-height: 1;
+    vertical-align: middle;
+    margin-right: -1px;
+  }
+  .sqrt > .inner {
+    display: inline-block;
+    border-top: 1.3px solid currentColor;
+    padding: 2px 4px 0 3px;
+    vertical-align: middle;
+    line-height: 1.25;
+  }
   .longdiv {
-    display: inline-flex; align-items: center; direction: ltr; margin: 0 4px;
+    display: inline-block;
+    vertical-align: middle;
+    direction: ltr;
+    margin: 0 4px;
+    white-space: nowrap;
   }
-  .longdiv > .divisor { padding-right: 4px; }
-  .longdiv > .dividend { border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; padding: 1px 6px; }
+  .longdiv > .divisor {
+    display: inline-block;
+    padding-right: 4px;
+    vertical-align: middle;
+  }
+  .longdiv > .dividend {
+    display: inline-block;
+    border-left: 1.3px solid currentColor;
+    border-top: 1.3px solid currentColor;
+    padding: 2px 6px 0;
+    vertical-align: middle;
+  }
   .math-sup {
-    font-size: 0.65em; vertical-align: super; line-height: 0; font-weight: 700;
+    display: inline-block;
+    font-size: 0.62em;
+    line-height: 1;
+    vertical-align: baseline;
+    position: relative;
+    top: -0.55em;
+    margin-left: 0.04em;
+    margin-right: 0.06em;
+    font-weight: 600;
   }
   .math-sub {
-    font-size: 0.65em; vertical-align: sub; line-height: 0; font-weight: 700;
+    display: inline-block;
+    font-size: 0.62em;
+    line-height: 1;
+    vertical-align: baseline;
+    position: relative;
+    top: 0.28em;
+    margin-left: 0.04em;
+    margin-right: 0.06em;
+    font-weight: 600;
   }
 
   /* ===== Image Controls ===== */
@@ -559,6 +630,36 @@
     }
     .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
   }
+
+  /* ===== ImageCropDialog (Exact Android Match) ===== */
+  .crop-stage {
+    position: relative; width: 100%; height: 280px;
+    background: #111827; border-radius: 12px; overflow: hidden;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .crop-stage canvas {
+    width: 100%; height: 100%; display: block; touch-action: none;
+  }
+  .crop-hint {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.68); color: #fff; font-size: 10px;
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  }
+
+  .a4-q-img.movable {
+    cursor: grab;
+    outline: 2px dashed #00B8D4;
+    outline-offset: 2px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .a4-q-img.movable:active { cursor: grabbing; }
+  .upd-banner {
+    background: #0B5D6B; color: #fff; padding: 8px 12px; margin: 6px 8px 2px;
+    border-radius: 12px; font-size: 12px; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px;
+  }
 </style>
 </head>
 <body>
@@ -669,6 +770,8 @@
       <span class="ico">📄</span><span id="lblTabPaper">الورقة</span>
     </button>
   </nav>
+
+  <div id="updBanner" class="upd-banner hidden"><span id="updBannerText"></span><button class="btn sm" style="background:#F4B400;color:#0F172A" onclick="location.reload(true)">تحديث</button></div>
 
   <!-- ===== تبويب 1: معلومات الامتحان (ExamInfoScreen.kt) ===== -->
   <main id="paneInfo" class="screen-card">
@@ -789,10 +892,11 @@
         <button id="modeAns" class="seg-btn" onclick="setPreviewMode('answers')">الأجوبة النموذجية</button>
       </div>
       <div class="row" style="gap:4px">
+        <button id="btnMoveImgMode" class="chip-choice hidden" onclick="toggleMoveImageMode()">✋ تحريك الصور</button>
         <button class="btn outline sm" onclick="changePaperZoom(-0.1)">−</button>
         <strong id="paperZoomLabel" style="font-size:11.5px;min-width:38px;text-align:center">100%</strong>
         <button class="btn outline sm" onclick="changePaperZoom(0.1)">+</button>
-        <button class="btn teal sm" onclick="printCurrentPaper()">🖨️ طباعة / PDF</button>
+        <button class="btn outline sm" title="إعادة ضبط" onclick="resetPaperView()">🔄</button>
       </div>
     </div>
     <div class="paper-scroll" id="paperScrollBox">
@@ -1196,6 +1300,31 @@
   </div>
 </div>
 
+
+<!-- ===== 7. ImageCropDialog (تحديد وقص الصورة طبق الأصل للأندرويد) ===== -->
+<div id="cropModal" class="modal-bg hidden" onclick="if(event.target===this)closeCropModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>تحديد وقص الصورة</h3>
+      <button class="icon-x" onclick="closeCropModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <button id="cropModeFull" class="chip-choice" onclick="setCropFull(true)">كل الصورة</button>
+        <button id="cropModeBox" class="chip-choice active" onclick="setCropFull(false)">مربع متحرك وقص</button>
+      </div>
+      <div class="crop-stage" id="cropStage">
+        <canvas id="cropCanvas"></canvas>
+        <div id="cropHint" class="crop-hint">اسحب من الوسط لتحريك المربع أو من الزوايا للتكبير والتصغير</div>
+      </div>
+      <div class="grid-2">
+        <button class="btn outline" onclick="closeCropModal()">إلغاء</button>
+        <button class="btn teal" onclick="applyCrop()">اعتماد الصورة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -1262,8 +1391,9 @@ function defaultExam() {
     },
     questions: [{
       id: "q_" + Date.now(), number: 1, label: "س1:", text: "", marks: 10,
-      imageData: null, imageScale: 1, modelAnswer: "", modelAnswerImageData: null,
-      modelAnswerImageScale: 1, branches: []
+      imageData: null, imageScale: 1, imageOffsetX: 0, imageOffsetY: 0,
+      modelAnswer: "", modelAnswerImageData: null, modelAnswerImageScale: 1,
+      modelAnswerImageOffsetX: 0, modelAnswerImageOffsetY: 0, branches: []
     }]
   };
 }
@@ -1570,8 +1700,16 @@ function setLogoAlign(a) {
 function pickLogo(inp) {
   const f = inp.files?.[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = () => { exam.info.logoData = r.result; persistExamLocal(); loadInfoFields(); toast("تم إضافة الشعار ✓"); };
+  r.onload = () => {
+    openCropModal(r.result, (dataUrl) => {
+      exam.info.logoData = dataUrl;
+      persistExamLocal();
+      loadInfoFields();
+      toast("تم إضافة الشعار ✓");
+    });
+  };
   r.readAsDataURL(f);
+  inp.value = "";
 }
 function removeLogo() { exam.info.logoData = null; persistExamLocal(); loadInfoFields(); }
 
@@ -1668,7 +1806,7 @@ function renderInlineScripts(raw) {
   while (i < raw.length) {
     // Handle optional space before ^ or _
     if ((raw[i] === "^" || raw[i] === "_") ||
-        (raw[i] === " " && i + 1 < raw.length && (raw[i+1] === "^" || raw[i+1] === "_") && i + 2 < raw.length && raw[i+2] === "{")) {
+        (raw[i] === " " && i + 1 < raw.length && (raw[i+1] === "^" || raw[i+1] === "_") && i + 2 < raw.length)) {
       if (raw[i] === " ") i++;
       const isSup = raw[i] === "^";
       const tag = isSup ? "sup" : "sub";
@@ -1710,7 +1848,7 @@ function renderMathRecursive(str) {
         const inner = str.slice(i + 2, closeIdx);
         if (inner.startsWith("FRAC:")) {
           const [num, den] = splitTopLevelPipe(inner.slice(5));
-          out += `<span class="frac"><span class="num">${renderMathRecursive(num)}</span><span class="den">${renderMathRecursive(den)}</span></span>`;
+          out += `<span class="frac"><span class="num"><span>${renderMathRecursive(num)}</span></span><span class="den"><span>${renderMathRecursive(den)}</span></span></span>`;
           i = closeIdx + 2; continue;
         }
         if (inner.startsWith("SQRT:")) {
@@ -1759,7 +1897,7 @@ function addQuestion() {
   pushUndo();
   exam.questions.push({
     id: "q_" + Date.now(), number: exam.questions.length + 1, label: `س${exam.questions.length + 1}:`,
-    text: "", marks: 10, imageData: null, imageScale: 1, modelAnswer: "", modelAnswerImageData: null, modelAnswerImageScale: 1, branches: []
+    text: "", marks: 10, imageData: null, imageScale: 1, imageOffsetX: 0, imageOffsetY: 0, modelAnswer: "", modelAnswerImageData: null, modelAnswerImageScale: 1, modelAnswerImageOffsetX: 0, modelAnswerImageOffsetY: 0, branches: []
   });
   selectedQ = exam.questions.length - 1;
   persistExamLocal(); renderQuestions();
@@ -1788,8 +1926,17 @@ function delBranch(qi, bi) {
 function pickImg(qi, field, inp) {
   const f = inp.files?.[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = () => { pushUndo(); exam.questions[qi][field] = r.result; persistExamLocal(); renderQuestions(); };
+  r.onload = () => {
+    openCropModal(r.result, (dataUrl) => {
+      pushUndo();
+      exam.questions[qi][field] = dataUrl;
+      persistExamLocal();
+      renderQuestions();
+      toast("تم تحديد واعتماد الصورة ✓");
+    });
+  };
   r.readAsDataURL(f);
+  inp.value = "";
 }
 function zoomImg(qi, field, d) {
   const cur = exam.questions[qi][field] || 1;
@@ -1841,7 +1988,11 @@ function renderQuestions() {
             <button class="btn outline sm" onclick="zoomImg(${selectedQ},'imageScale',0.15)">+</button>
             <strong style="font-size:12px">${Math.round((q.imageScale||1)*100)}%</strong>
             <button class="btn outline sm" onclick="zoomImg(${selectedQ},'imageScale',-0.15)">−</button>
-            <button class="btn danger sm" onclick="exam.questions[${selectedQ}].imageData=null;persistExamLocal();renderQuestions()">حذف</button>
+            <button class="btn outline sm" title="يمين" onclick="nudgeImg(${selectedQ},'image',20,0)">→</button>
+            <button class="btn outline sm" title="يسار" onclick="nudgeImg(${selectedQ},'image',-20,0)">←</button>
+            <button class="btn outline sm" title="أعلى" onclick="nudgeImg(${selectedQ},'image',0,-12)">↑</button>
+            <button class="btn outline sm" title="أسفل" onclick="nudgeImg(${selectedQ},'image',0,12)">↓</button>
+            <button class="btn danger sm" onclick="exam.questions[${selectedQ}].imageData=null;exam.questions[${selectedQ}].imageOffsetX=0;exam.questions[${selectedQ}].imageOffsetY=0;exam.questions[${selectedQ}].imageScale=1;persistExamLocal();renderQuestions()">حذف</button>
           `:""}
         </div>
         ${q.imageData ? `<img class="img-prev" style="max-height:${140*(q.imageScale||1)}px" src="${q.imageData}">` : ""}
@@ -1860,7 +2011,11 @@ function renderQuestions() {
             <button class="btn outline sm" onclick="zoomImg(${selectedQ},'modelAnswerImageScale',0.15)">+</button>
             <strong style="font-size:12px">${Math.round((q.modelAnswerImageScale||1)*100)}%</strong>
             <button class="btn outline sm" onclick="zoomImg(${selectedQ},'modelAnswerImageScale',-0.15)">−</button>
-            <button class="btn danger sm" onclick="exam.questions[${selectedQ}].modelAnswerImageData=null;persistExamLocal();renderQuestions()">حذف</button>
+            <button class="btn outline sm" title="يمين" onclick="nudgeImg(${selectedQ},'ans',20,0)">→</button>
+            <button class="btn outline sm" title="يسار" onclick="nudgeImg(${selectedQ},'ans',-20,0)">←</button>
+            <button class="btn outline sm" title="أعلى" onclick="nudgeImg(${selectedQ},'ans',0,-12)">↑</button>
+            <button class="btn outline sm" title="أسفل" onclick="nudgeImg(${selectedQ},'ans',0,12)">↓</button>
+            <button class="btn danger sm" onclick="exam.questions[${selectedQ}].modelAnswerImageData=null;exam.questions[${selectedQ}].modelAnswerImageOffsetX=0;exam.questions[${selectedQ}].modelAnswerImageOffsetY=0;exam.questions[${selectedQ}].modelAnswerImageScale=1;persistExamLocal();renderQuestions()">حذف</button>
           `:""}
         </div>
         ${q.modelAnswerImageData ? `<img class="img-prev" style="max-height:${140*(q.modelAnswerImageScale||1)}px" src="${q.modelAnswerImageData}">` : ""}
@@ -2121,7 +2276,7 @@ function buildQuestionBlockHtml(q, qi, totalQ, s) {
       ${showM && m > 0 ? `<div class="a4-marks">(${fmtNum(m)} درجة)</div>` : ""}
     </div>
     ${b0 ? `<div class="a4-b-row" style="font-size:${bfs}px"><div class="a4-q-text">${b0.label}) ${formatRichText(b0.text)}</div>${showM && b0.marks > 0 ? `<div class="a4-marks">(${fmtNum(b0.marks)} درجة)</div>` : ""}</div>` : ""}
-    ${q.imageData ? `<img class="a4-q-img" style="max-height:${84 * (q.imageScale || 1)}px" src="${q.imageData}">` : ""}
+    ${q.imageData ? `<img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="image" data-qi="${qi}" style="max-height:${84 * (q.imageScale || 1)}px;transform:translate(${Number(q.imageOffsetX)||0}px, ${Number(q.imageOffsetY)||0}px)" src="${q.imageData}">` : ""}
     ${restB.map(b => `<div class="a4-b-row" style="font-size:${bfs}px"><div class="a4-q-text">${b.label}) ${formatRichText(b.text)}</div>${showM && b.marks > 0 ? `<div class="a4-marks">(${fmtNum(b.marks)} درجة)</div>` : ""}</div>`).join("")}
     ${ansLinesHtml}
     ${divAfter}
@@ -2138,12 +2293,13 @@ function renderPaper() {
     const body = exam.questions.map(q => `
       <div class="a4-q-block" style="font-size:${fs}px">
         ${q.modelAnswer ? `<div><strong>جواب السؤال ${fmtNum(q.number)}:</strong> ${formatRichText(q.modelAnswer)}</div>` : ""}
-        ${q.modelAnswerImageData ? `<img class="a4-q-img" style="max-height:${110 * (q.modelAnswerImageScale || 1)}px" src="${q.modelAnswerImageData}">` : ""}
+        ${q.modelAnswerImageData ? `<img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="ans" data-qi="${q.number - 1}" style="max-height:${110 * (q.modelAnswerImageScale || 1)}px;transform:translate(${Number(q.modelAnswerImageOffsetX)||0}px, ${Number(q.modelAnswerImageOffsetY)||0}px)" src="${q.modelAnswerImageData}">` : ""}
         ${q.branches.filter(b => b.modelAnswer).map(b => `<div style="padding-inline-start:16px;margin-top:4px;font-size:${Math.max(10, fs - 0.5)}px"><strong>جواب فرع (${b.label}):</strong> ${formatRichText(b.modelAnswer)}</div>`).join("")}
       </div>
     `).join("") || `<p style="text-align:center;color:#64748B">لا توجد أجوبة نموذجية مضافة بعد.</p>`;
     stack.innerHTML = `<div class="a4-sheet answers-sheet" dir="${s.direction === 'LTR' ? 'ltr' : 'rtl'}">${body}</div>`;
     applyPaperScale();
+    bindPaperImageDragging();
     return;
   }
 
@@ -2193,6 +2349,7 @@ function renderPaper() {
     </div>`;
   }).join("");
   applyPaperScale();
+  bindPaperImageDragging();
 }
 window.addEventListener("resize", () => { if (activeTab === "paper") { computeAutoFitZoom(); applyPaperScale(); } });
 
@@ -2487,9 +2644,262 @@ function openShareDialog() {
   openModal("shareModal");
 }
 
+
+/* ===== ImageCropDialog Logic (Exact Android ImageCropDialog.kt Match) ===== */
+let cropImg = null;
+let cropCallback = null;
+let cropUseFull = false;
+let cropBox = { l: 0.15, t: 0.15, r: 0.85, b: 0.85 };
+let cropHandle = "NONE";
+let cropLastPt = null;
+
+function openCropModal(dataUrl, onSave) {
+  cropCallback = onSave;
+  cropUseFull = false;
+  cropBox = { l: 0.15, t: 0.15, r: 0.85, b: 0.85 };
+  cropHandle = "NONE";
+  const img = new Image();
+  img.onload = () => {
+    cropImg = img;
+    document.getElementById("cropModeFull").classList.remove("active");
+    document.getElementById("cropModeBox").classList.add("active");
+    document.getElementById("cropHint").classList.remove("hidden");
+    openModal("cropModal");
+    requestAnimationFrame(() => drawCropCanvas());
+  };
+  img.onerror = () => toast("تعذر قراءة الصورة");
+  img.src = dataUrl;
+}
+function closeCropModal() {
+  closeModal("cropModal");
+  cropImg = null; cropCallback = null;
+}
+function setCropFull(isFull) {
+  cropUseFull = isFull;
+  document.getElementById("cropModeFull").classList.toggle("active", isFull);
+  document.getElementById("cropModeBox").classList.toggle("active", !isFull);
+  document.getElementById("cropHint").classList.toggle("hidden", isFull);
+  drawCropCanvas();
+}
+function drawCropCanvas() {
+  const cv = document.getElementById("cropCanvas");
+  const stage = document.getElementById("cropStage");
+  if (!cv || !stage || !cropImg) return;
+  const w = Math.max(200, stage.clientWidth || 320);
+  const h = Math.max(200, stage.clientHeight || 280);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#111827";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(cropImg, 0, 0, w, h);
+
+  if (!cropUseFull) {
+    const l = cropBox.l * w, t = cropBox.t * h, r = cropBox.r * w, b = cropBox.b * h;
+    // Dim outside area
+    ctx.fillStyle = "rgba(0,0,0,0.42)";
+    ctx.fillRect(0, 0, w, t);
+    ctx.fillRect(0, b, w, h - b);
+    ctx.fillRect(0, t, l, b - t);
+    ctx.fillRect(r, t, w - r, b - t);
+    // Cyan crop border
+    ctx.strokeStyle = "#00E5FF";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(l, t, r - l, b - t);
+    // 4 Corner handles
+    [[l, t], [r, t], [l, b], [r, b]].forEach(([cx, cy]) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#00B8D4";
+      ctx.stroke();
+    });
+  }
+}
+function getNormPt(ev) {
+  const cv = document.getElementById("cropCanvas");
+  const rect = cv.getBoundingClientRect();
+  return {
+    x: Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width))),
+    y: Math.max(0, Math.min(1, (ev.clientY - rect.top) / Math.max(1, rect.height)))
+  };
+}
+(function bindCropPointers() {
+  const cv = document.getElementById("cropCanvas");
+  if (!cv) return;
+  cv.addEventListener("pointerdown", (ev) => {
+    if (cropUseFull || !cropImg) return;
+    ev.preventDefault();
+    cv.setPointerCapture(ev.pointerId);
+    const p = getNormPt(ev);
+    const thr = 0.095;
+    const dist = (ax, ay) => Math.hypot(p.x - ax, p.y - ay);
+    if (dist(cropBox.l, cropBox.t) < thr) cropHandle = "TL";
+    else if (dist(cropBox.r, cropBox.t) < thr) cropHandle = "TR";
+    else if (dist(cropBox.l, cropBox.b) < thr) cropHandle = "BL";
+    else if (dist(cropBox.r, cropBox.b) < thr) cropHandle = "BR";
+    else if (p.x >= cropBox.l && p.x <= cropBox.r && p.y >= cropBox.t && p.y <= cropBox.b) cropHandle = "MOVE";
+    else cropHandle = "NONE";
+    cropLastPt = p;
+  });
+  cv.addEventListener("pointermove", (ev) => {
+    if (cropHandle === "NONE" || !cropLastPt || cropUseFull) return;
+    ev.preventDefault();
+    const p = getNormPt(ev);
+    const dx = p.x - cropLastPt.x;
+    const dy = p.y - cropLastPt.y;
+    const minS = 0.1;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    if (cropHandle === "TL") {
+      cropBox.l = clamp(cropBox.l + dx, 0, cropBox.r - minS);
+      cropBox.t = clamp(cropBox.t + dy, 0, cropBox.b - minS);
+    } else if (cropHandle === "TR") {
+      cropBox.r = clamp(cropBox.r + dx, cropBox.l + minS, 1);
+      cropBox.t = clamp(cropBox.t + dy, 0, cropBox.b - minS);
+    } else if (cropHandle === "BL") {
+      cropBox.l = clamp(cropBox.l + dx, 0, cropBox.r - minS);
+      cropBox.b = clamp(cropBox.b + dy, cropBox.t + minS, 1);
+    } else if (cropHandle === "BR") {
+      cropBox.r = clamp(cropBox.r + dx, cropBox.l + minS, 1);
+      cropBox.b = clamp(cropBox.b + dy, cropBox.t + minS, 1);
+    } else if (cropHandle === "MOVE") {
+      const bw = cropBox.r - cropBox.l, bh = cropBox.b - cropBox.t;
+      cropBox.l = clamp(cropBox.l + dx, 0, 1 - bw);
+      cropBox.t = clamp(cropBox.t + dy, 0, 1 - bh);
+      cropBox.r = cropBox.l + bw;
+      cropBox.b = cropBox.t + bh;
+    }
+    cropLastPt = p;
+    drawCropCanvas();
+  });
+  ["pointerup", "pointercancel"].forEach(evt => {
+    cv.addEventListener(evt, () => { cropHandle = "NONE"; cropLastPt = null; });
+  });
+})();
+function applyCrop() {
+  if (!cropImg || !cropCallback) return closeCropModal();
+  const iw = cropImg.naturalWidth || cropImg.width;
+  const ih = cropImg.naturalHeight || cropImg.height;
+  const out = document.createElement("canvas");
+  if (cropUseFull) {
+    out.width = iw; out.height = ih;
+    out.getContext("2d").drawImage(cropImg, 0, 0, iw, ih);
+  } else {
+    const sx = Math.max(0, Math.min(iw - 2, Math.round(cropBox.l * iw)));
+    const sy = Math.max(0, Math.min(ih - 2, Math.round(cropBox.t * ih)));
+    const sw = Math.max(2, Math.min(iw - sx, Math.round((cropBox.r - cropBox.l) * iw)));
+    const sh = Math.max(2, Math.min(ih - sy, Math.round((cropBox.b - cropBox.t) * ih)));
+    out.width = sw; out.height = sh;
+    out.getContext("2d").drawImage(cropImg, sx, sy, sw, sh, 0, 0, sw, sh);
+  }
+  const cb = cropCallback;
+  const dataUrl = out.toDataURL("image/png", 0.95);
+  closeCropModal();
+  cb(dataUrl);
+}
+
+
+/* ===== Image Moving on A4 Paper + Arrow Nudge + Firebase Update Banner ===== */
+let moveImageMode = false;
+function nudgeImg(qi, kind, dx, dy) {
+  const q = exam.questions[qi];
+  if (!q) return;
+  if (kind === "ans") {
+    q.modelAnswerImageOffsetX = Math.max(-220, Math.min(220, (Number(q.modelAnswerImageOffsetX) || 0) + dx));
+    q.modelAnswerImageOffsetY = Math.max(-180, Math.min(260, (Number(q.modelAnswerImageOffsetY) || 0) + dy));
+  } else {
+    q.imageOffsetX = Math.max(-220, Math.min(220, (Number(q.imageOffsetX) || 0) + dx));
+    q.imageOffsetY = Math.max(-180, Math.min(260, (Number(q.imageOffsetY) || 0) + dy));
+  }
+  persistExamLocal();
+  if (activeTab === "paper") renderPaper();
+  toast("تم تحريك الصورة ✓");
+}
+function toggleMoveImageMode() {
+  moveImageMode = !moveImageMode;
+  const btn = document.getElementById("btnMoveImgMode");
+  if (btn) btn.classList.toggle("active", moveImageMode);
+  renderPaper();
+  if (moveImageMode) toast("اسحب أي صورة بإصبعك لتحريكها داخل الورقة");
+}
+function resetPaperView() {
+  paperZoom = 1;
+  moveImageMode = false;
+  const btn = document.getElementById("btnMoveImgMode");
+  if (btn) btn.classList.remove("active");
+  applyPaperScale();
+  renderPaper();
+}
+function updateMoveImgButtonVisibility() {
+  const btn = document.getElementById("btnMoveImgMode");
+  if (!btn) return;
+  const hasAny = previewMode === "answers"
+    ? exam.questions.some(q => !!q.modelAnswerImageData)
+    : exam.questions.some(q => !!q.imageData);
+  btn.classList.toggle("hidden", !hasAny);
+  btn.classList.toggle("active", moveImageMode && hasAny);
+}
+function bindPaperImageDragging() {
+  updateMoveImgButtonVisibility();
+  if (!moveImageMode) return;
+  const stack = document.getElementById("paperPagesStack");
+  if (!stack) return;
+  stack.querySelectorAll(".a4-q-img.movable").forEach(img => {
+    let startX = 0, startY = 0, origX = 0, origY = 0, active = false;
+    const qi = parseInt(img.dataset.qi, 10);
+    const kind = img.dataset.imgKind;
+    const q = exam.questions[qi];
+    if (!q) return;
+    img.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      active = true;
+      img.setPointerCapture(ev.pointerId);
+      startX = ev.clientX; startY = ev.clientY;
+      origX = Number(kind === "ans" ? q.modelAnswerImageOffsetX : q.imageOffsetX) || 0;
+      origY = Number(kind === "ans" ? q.modelAnswerImageOffsetY : q.imageOffsetY) || 0;
+    });
+    img.addEventListener("pointermove", (ev) => {
+      if (!active) return;
+      ev.preventDefault();
+      const effScale = Math.max(0.4, autoFitZoom * paperZoom);
+      const nx = Math.max(-220, Math.min(220, Math.round(origX + (ev.clientX - startX) / effScale)));
+      const ny = Math.max(-180, Math.min(260, Math.round(origY + (ev.clientY - startY) / effScale)));
+      if (kind === "ans") { q.modelAnswerImageOffsetX = nx; q.modelAnswerImageOffsetY = ny; }
+      else { q.imageOffsetX = nx; q.imageOffsetY = ny; }
+      img.style.transform = `translate(${nx}px, ${ny}px)`;
+    });
+    ["pointerup", "pointercancel"].forEach(evt => {
+      img.addEventListener(evt, () => {
+        if (active) { active = false; persistExamLocal(); }
+      });
+    });
+  });
+}
+async function checkIosUpdateBanner() {
+  try {
+    const res = await fetch(`${FS_ROOT}/config/app_update`);
+    if (!res.ok) return;
+    const f = (await res.json()).fields || {};
+    const vc = fInt(f, "latestVersionCode", 0);
+    const vn = fStr(f, "latestVersionName", "");
+    if (vc > 9) {
+      const b = document.getElementById("updBanner");
+      const t = document.getElementById("updBannerText");
+      if (b && t) {
+        t.textContent = `يتوفر تحديث جديد (${vn || vc}) — اضغط للتحديث`;
+        b.classList.remove("hidden");
+      }
+    }
+  } catch {}
+}
+
 /* ===== Boot ===== */
 applyTheme();
-if (session && session.accountId) { showApp(); fetchCloudExams(); }
+if (session && session.accountId) { showApp(); fetchCloudExams(); checkIosUpdateBanner(); }
 </script>
 </body>
 </html>
