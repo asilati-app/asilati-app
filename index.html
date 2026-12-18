@@ -172,7 +172,7 @@
 
 <section class="hero">
   <div class="logo" aria-hidden="true">📝</div>
-  <div class="badge" id="versionBadge">الإصدار 7.5 — Android</div>
+  <div class="badge" id="versionBadge">الإصدار 7.9 — Android</div>
   <h1>برنامج اسئلتي</h1>
   <p class="subtitle">صمّم أوراق الامتحانات والأجوبة النموذجية بدقائق، مع معادلات الرياضيات والصور وتصدير PDF مطابق 100% للمعاينة والطباعة.</p>
 
@@ -254,9 +254,8 @@
       if (data.latestVersionName) {
         document.getElementById("versionBadge").textContent = "الإصدار " + data.latestVersionName + " — Android";
       }
-      if (data.downloadUrl) {
-        document.getElementById("downloadBtn").href = data.downloadUrl;
-      }
+      // التحميل دائماً من ملف Asilati.apk المرفوع بنفس الموقع الثابت (GitHub Pages)
+      document.getElementById("downloadBtn").href = "Asilati.apk?v=" + (data.latestVersionCode || 9);
       if (data.changelog) {
         document.getElementById("changelogBox").textContent = data.changelog;
       }

@@ -1,6 +1,6 @@
 {
   "latestVersionCode": 9,
   "latestVersionName": "7.9",
-  "downloadUrl": "https://throbbing-salad-bf4b.asilati-app.workers.dev/Asilati.apk",
+  "downloadUrl": "https://asilati-app.github.io/asilati-app/Asilati.apk",
   "changelog": "إعادة بناء محرك المعادلات الرياضية بالكامل: اتجاه يسار-ليمين صحيح 100%، دعم الكسور والجذور المتداخلة (مثل قانون الدستور)، وأسس برسم الكتاب المدرسي بدون أقواس."
 }
