@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 9,
-  "latestVersionName": "7.9",
+  "latestVersionCode": 10,
+  "latestVersionName": "8.0",
   "downloadUrl": "https://asilati-app.github.io/asilati-app/Asilati.apk",
-  "changelog": "إعادة بناء محرك المعادلات الرياضية بالكامل: اتجاه يسار-ليمين صحيح 100%، دعم الكسور والجذور المتداخلة (مثل قانون الدستور)، وأسس برسم الكتاب المدرسي بدون أقواس."
+  "changelog": "تحديث التصميم الداخلي الفاخر، شريط تبديل الأسئلة، شعار متحرك وانتقالات سلسة، و5 ثيمات جديدة لورقة الأسئلة."
 }
