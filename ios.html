@@ -776,6 +776,28 @@
   .plan-pill { background: #FAF3E0 !important; border: 1px solid #C99D44 !important; color: #C99D44 !important; border-radius: 999px !important; }
   body.dark .plan-pill { background: #2B2415 !important; }
 
+
+  /* === v8.1 Long Textbook Chemical Reaction Arrows & Note Theme === */
+  .chem-arrow-wrap {
+    display: inline-table; vertical-align: middle; text-align: center;
+    margin: 0 5px; direction: ltr; unicode-bidi: isolate;
+    min-width: 66px;
+  }
+  .chem-arrow-top, .chem-arrow-bot {
+    display: block; font-size: 0.66em; line-height: 1.1; font-weight: 700;
+    padding: 0 6px; white-space: nowrap;
+  }
+  .chem-arrow-svg { display: block; width: 100%; height: 14px; overflow: visible; }
+  .paper-sheet.theme-luxury_teal_gold .p-note { color: #0D4754 !important; }
+  .paper-sheet.theme-royal_blue .p-note { color: #1E3A8A !important; }
+  .paper-sheet.theme-academic_mono .p-note { color: #1F2937 !important; }
+  .paper-sheet.theme-minimal_eco .p-note { color: #475569 !important; }
+
+
+  /* === v8.1 iOS Safari Keyboard Gap Fix === */
+  body.kb-open .bottom-nav { display: none !important; }
+  body.kb-open main, body.kb-open .content { padding-bottom: 16px !important; }
+
 </style>
 </head>
 <body>
@@ -786,7 +808,7 @@
   </div>
   <div>
     <div class="splash-title">اسئلتي</div>
-    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.0</div>
+    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.1</div>
   </div>
 </div>
 
@@ -891,10 +913,10 @@
       <span class="ico">🏠</span><span id="lblTabInfo">معلومات<br>الامتحان</span>
     </button>
     <button id="tabQuestions" class="tab-chip" onclick="switchTab('questions')">
-      <span class="ico">📋</span><span id="lblTabQ">الأسئلة<br>والفروع</span>
+      <span class="ico">📋</span><span id="lblTabQ">الأسئلة<br>والأجوبة</span>
     </button>
     <button id="tabPaper" class="tab-chip" onclick="switchTab('paper')">
-      <span class="ico">📄</span><span id="lblTabPaper">الورقة</span>
+      <span class="ico">📄</span><span id="lblTabPaper">معاينة الورقة</span>
     </button>
   </nav>
 
@@ -999,7 +1021,7 @@
     </div>
   </main>
 
-  <!-- ===== تبويب 2: الأسئلة والفروع (QuestionsScreen.kt) ===== -->
+  <!-- ===== تبويب 2: الأسئلة والأجوبة (QuestionsScreen.kt) ===== -->
   <main id="paneQuestions" class="screen-card hidden">
     <div class="between">
       <strong style="font-size:14px"><span id="lblQsCount">الأسئلة</span>: <span id="qCountBadge">1</span></strong>
@@ -1055,7 +1077,7 @@
     </div>
 
     <div class="seg-wrap cols-3">
-      <button id="setTab0" class="seg-btn active" onclick="switchSetTab(0)">الورقة</button>
+      <button id="setTab0" class="seg-btn active" onclick="switchSetTab(0)">معاينة الورقة</button>
       <button id="setTab1" class="seg-btn" onclick="switchSetTab(1)">النص والدرجات</button>
       <button id="setTab2" class="seg-btn" onclick="switchSetTab(2)">أعلى وأسفل</button>
     </div>
@@ -1625,7 +1647,7 @@ function applyLang() {
   document.getElementById("lblUndo").textContent = en ? "Undo" : "تراجع";
   document.getElementById("lblShare").textContent = en ? "Share" : "مشاركة";
   document.getElementById("lblTabInfo").innerHTML = en ? "Exam<br>Info" : "معلومات<br>الامتحان";
-  document.getElementById("lblTabQ").innerHTML = en ? "Questions<br>& Parts" : "الأسئلة<br>والفروع";
+  document.getElementById("lblTabQ").innerHTML = en ? "Questions<br>& Parts" : "الأسئلة<br>والأجوبة";
   document.getElementById("lblTabPaper").textContent = en ? "Paper" : "الورقة";
   document.getElementById("lblNavSet").textContent = en ? "Settings" : "الضبط";
   document.getElementById("lblNavSave").textContent = en ? "Save & Export" : "حفظ وتصدير";
@@ -3081,6 +3103,60 @@ if (typeof renderPaper === "function") {
   const _origRenderPaper = renderPaper;
   renderPaper = function() { _origRenderPaper(); applyPaperThemeClasses(); };
 }
+
+
+// === v8.1 Long Chemical Reaction Arrow Renderer (mirrors Android PdfExporter) ===
+function renderChemArrowHtml(kind, topText, botText) {
+  const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const minW = Math.max(66, Math.max((topText||"").length, (botText||"").length) * 8 + 26);
+  let lines = "";
+  if (kind === "eq") {
+    lines = `<line x1="2" y1="5" x2="98" y2="5" stroke="currentColor" stroke-width="1.6"/>
+             <polyline points="90,1.5 98,5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+             <line x1="2" y1="9.5" x2="98" y2="9.5" stroke="currentColor" stroke-width="1.6"/>
+             <polyline points="10,13 2,9.5" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  } else if (kind === "rev") {
+    lines = `<line x1="2" y1="7" x2="98" y2="7" stroke="currentColor" stroke-width="1.7"/>
+             <polyline points="11,2.5 2,7 11,11.5" fill="none" stroke="currentColor" stroke-width="1.7"/>`;
+  } else {
+    lines = `<line x1="2" y1="7" x2="98" y2="7" stroke="currentColor" stroke-width="1.7"/>
+             <polyline points="89,2.5 98,7 89,11.5" fill="none" stroke="currentColor" stroke-width="1.7"/>`;
+  }
+  return `<span class="chem-arrow-wrap" style="min-width:${minW}px">
+    ${topText ? `<span class="chem-arrow-top">${esc(topText)}</span>` : ""}
+    <svg class="chem-arrow-svg" viewBox="0 0 100 14" preserveAspectRatio="none">${lines}</svg>
+    ${botText ? `<span class="chem-arrow-bot">${esc(botText)}</span>` : ""}
+  </span>`;
+}
+if (typeof formatMathHtml === "function") {
+  const _origFormatMath = formatMathHtml;
+  formatMathHtml = function(raw) {
+    const withArrows = String(raw || "").replace(/\[\[ARROW:([^|\]]*)\|([^|\]]*)\|([^\]]*)\]\]/g, (_, k, t, b) =>
+      renderChemArrowHtml((k||"fwd").trim(), (t||"").trim(), (b||"").trim())
+    );
+    return _origFormatMath(withArrows);
+  };
+}
+
+
+// === v8.1 iOS Safari Keyboard Gap Fix (hide bottom nav & scroll focused field cleanly above keyboard) ===
+(function initIosKeyboardFix() {
+  const isTextInput = el => el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !["checkbox","radio","file","button","submit"].includes(el.type)));
+  document.addEventListener("focusin", (e) => {
+    if (!isTextInput(e.target)) return;
+    document.body.classList.add("kb-open");
+    setTimeout(() => {
+      try { e.target.scrollIntoView({ block: "center", behavior: "smooth" }); } catch {}
+    }, 260);
+  });
+  document.addEventListener("focusout", () => {
+    setTimeout(() => {
+      if (!isTextInput(document.activeElement)) {
+        document.body.classList.remove("kb-open");
+      }
+    }, 120);
+  });
+})();
 
 </script>
 </body>
