@@ -11,15 +11,15 @@
 <title>اسئلتي — نسخة الآيفون (v7.9)</title>
 <style>
   :root {
-    --primary-dark: #004B5C;
-    --primary: #006B82;
-    --primary-light: #E0F2F5;
-    --primary-text: #006B82;
-    --gold: #F4B400;
+    --primary-dark: #073945;
+    --primary: #0B4F5E;
+    --primary-light: #EAF2F4;
+    --primary-text: #0B4F5E;
+    --gold: #C99D44;
     --green: #157A3D;
     --green-bright: #22C55E;
     --wa: #25A244;
-    --bg: #F3F6F8;
+    --bg: #F5F7F8;
     --surface: #FFFFFF;
     --surface-var: #EBF1F4;
     --border: #D6E0E5;
@@ -32,12 +32,12 @@
     --header-teal: #0B5D6B;
   }
   body.dark {
-    --primary-dark: #003642;
-    --primary: #005B70;
-    --primary-light: #1E293B;
+    --primary-dark: #08252E;
+    --primary: #147A8F;
+    --primary-light: #1A2D36;
     --primary-text: #5EEAD4;
-    --bg: #0F172A;
-    --surface: #1E293B;
+    --bg: #0C141A;
+    --surface: #142028;
     --surface-var: #273449;
     --border: #334155;
     --text: #F1F5F9;
@@ -660,9 +660,136 @@
     border-radius: 12px; font-size: 12px; display: flex; align-items: center;
     justify-content: space-between; gap: 8px;
   }
+
+  /* === v8.0 Luxury UI, Animated Splash & Smooth Transitions === */
+  @keyframes tabSlideIn {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes qCardSlideIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes splashRingSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes splashLogoPop {
+    0% { opacity: 0; transform: scale(0.72); }
+    70% { opacity: 1; transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes splashTextRise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #asilatiSplash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--primary-dark);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #asilatiSplash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .splash-ring-wrap { position: relative; width: 128px; height: 128px; display: flex; align-items: center; justify-content: center; }
+  .splash-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid rgba(201,157,68,0.28);
+    border-top-color: #C99D44;
+    animation: splashRingSpin 3.8s linear infinite;
+  }
+  .splash-logo-circle {
+    width: 98px; height: 98px; border-radius: 50%;
+    background: #fff; border: 2px solid #C99D44;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    display: flex; align-items: center; justify-content: center;
+    animation: splashLogoPop 0.65s cubic-bezier(0.22,1,0.36,1) both;
+    font-size: 42px; font-weight: 900; color: #0B4F5E;
+  }
+  .splash-title {
+    color: #fff; font-size: 28px; font-weight: 900; text-align: center;
+    animation: splashTextRise 0.55s ease 0.25s both;
+  }
+  .splash-sub {
+    color: #C99D44; font-size: 12px; font-weight: 700; margin-top: 4px; text-align: center;
+    animation: splashTextRise 0.55s ease 0.38s both;
+  }
+  .tab-pane:not(.hidden) { animation: tabSlideIn 0.26s ease both; }
+  .q-editor-card {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 6px 20px rgba(11,79,94,0.06) !important;
+    animation: qCardSlideIn 0.25s ease both;
+  }
+  .q-editor-card .q-head-title { color: var(--text) !important; font-weight: 900; }
+  .q-mini-btn {
+    background: var(--primary-light) !important;
+    color: var(--primary-text) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 9px !important;
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+    font-weight: 800;
+  }
+  .q-del-pill {
+    background: #FCEEEE !important;
+    color: #C83E4D !important;
+    border: 1px solid rgba(200,62,77,0.28) !important;
+    border-radius: 10px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+  }
+  .q-pill { transition: all 0.2s ease; border-radius: 999px !important; }
+  .q-pill:not(.active) { background: #EDF2F4; color: #60727B; border-color: #E1E8EC; }
+  body.dark .q-pill:not(.active) { background: #1C2B36; color: #94A8B3; border-color: #263846; }
+  body.dark .q-del-pill { background: #331B1F !important; color: #F87171 !important; border-color: rgba(248,113,113,0.3) !important; }
+  .theme-swatch-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .theme-swatch-card {
+    min-width: 126px; flex-shrink: 0; border-radius: 14px; padding: 10px;
+    border: 1.5px solid var(--card-border); background: var(--surface);
+    text-align: right; cursor: pointer; transition: all 0.2s ease;
+  }
+  .theme-swatch-card.active { border-width: 2px; border-color: var(--primary); background: var(--primary-light); }
+  .swatch-dots { display: flex; gap: 5px; margin-bottom: 5px; }
+  .swatch-dot { width: 15px; height: 15px; border-radius: 5px; }
+  /* 5 Live A4 Paper Themes */
+  .paper-sheet.theme-luxury_teal_gold { border-color: #0D4754 !important; }
+  .paper-sheet.theme-luxury_teal_gold .paper-inner-frame { border-color: #C49A45 !important; }
+  .paper-sheet.theme-luxury_teal_gold .p-basmala,
+  .paper-sheet.theme-luxury_teal_gold .p-title { color: #0D4754 !important; }
+  .paper-sheet.theme-luxury_teal_gold .p-note { background: #EEF5F6; padding: 6px 10px; border-radius: 7px; border-bottom: none; }
+  .paper-sheet.theme-royal_blue { border-color: #1E3A8A !important; }
+  .paper-sheet.theme-royal_blue .paper-inner-frame { border-color: #93C5FD !important; }
+  .paper-sheet.theme-royal_blue .p-basmala,
+  .paper-sheet.theme-royal_blue .p-title { color: #1E3A8A !important; }
+  .paper-sheet.theme-royal_blue .p-note { background: #EFF6FF; padding: 6px 10px; border-radius: 7px; }
+  .paper-sheet.theme-academic_mono { border-color: #1F2937 !important; }
+  .paper-sheet.theme-academic_mono .p-note { background: #F3F4F6; padding: 6px 10px; border-radius: 7px; }
+  .paper-sheet.theme-minimal_eco { border-width: 0.75px !important; border-color: #64748B !important; }
+  .paper-sheet.theme-minimal_eco .paper-inner-frame { border: none !important; }
+  /* Sleeker white top bar */
+  .top-bar { background: var(--bg) !important; border-bottom: 1px solid var(--card-border); }
+  .top-mini { background: var(--surface) !important; color: var(--primary-text) !important; border: 1px solid var(--card-border) !important; border-radius: 999px !important; }
+  .plan-pill { background: #FAF3E0 !important; border: 1px solid #C99D44 !important; color: #C99D44 !important; border-radius: 999px !important; }
+  body.dark .plan-pill { background: #2B2415 !important; }
+
 </style>
 </head>
 <body>
+<div id="asilatiSplash" aria-hidden="true">
+  <div class="splash-ring-wrap">
+    <div class="splash-ring"></div>
+    <div class="splash-logo-circle">أ</div>
+  </div>
+  <div>
+    <div class="splash-title">اسئلتي</div>
+    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.0</div>
+  </div>
+</div>
+
 
 <!-- شاشة القفل (App Lock PIN) -->
 <div id="lockScreen" class="lock-overlay hidden">
@@ -853,12 +980,10 @@
     </div>
     <div class="grid-2">
       <div>
-        <label class="field-label" id="lblQCont">تكملة السؤال</label>
-        <input id="fQCont" type="text" placeholder="تكملة السؤال" oninput="updateInfo('questionContinueText', this.value)">
+
       </div>
       <div>
-        <label class="field-label" id="lblBCont">تكملة الفرع</label>
-        <input id="fBCont" type="text" placeholder="تكملة الفرع" oninput="updateInfo('branchContinueText', this.value)">
+
       </div>
     </div>
     <div>
@@ -1683,8 +1808,8 @@ function loadInfoFields() {
   document.getElementById("fCommittee").value = i.committeeMember || "";
   document.getElementById("fWishes").value = i.wishes || "";
   document.getElementById("fPageNumbering").value = i.pageNumbering || "";
-  document.getElementById("fQCont").value = i.questionContinueText || "";
-  document.getElementById("fBCont").value = i.branchContinueText || "";
+  if (document.getElementById("fQCont")) document.getElementById("fQCont").value = i.questionContinueText || "";
+  if (document.getElementById("fBCont")) document.getElementById("fBCont").value = i.branchContinueText || "";
   document.getElementById("fNote").value = i.note || "";
   ["RIGHT","CENTER","LEFT"].forEach(a => document.getElementById("logoAlign"+a).classList.toggle("active", (i.logoAlignment||"RIGHT")===a));
   const thumb = document.getElementById("logoThumb"), del = document.getElementById("btnDelLogo");
@@ -1948,7 +2073,7 @@ function renderQuestions() {
   document.getElementById("totalMarksLabel").textContent = totalMarks();
   document.getElementById("qPills").innerHTML = exam.questions.map((q, i) =>
     `<button class="q-pill ${i===selectedQ?'active':''}" onclick="selectedQ=${i};renderQuestions()">س${q.number}</button>`
-  ).join("") + `<button class="q-pill" style="border-style:dashed;color:var(--primary-text)" onclick="addQuestion()">+ سؤال</button>`;
+  ).join("") + `<button class="q-pill" style="border-style:dashed;color:var(--primary-text)" onclick="addQuestion()">+ سؤال جديد</button>`;
 
   const q = exam.questions[selectedQ];
   document.getElementById("qEditor").innerHTML = `
@@ -2900,6 +3025,63 @@ async function checkIosUpdateBanner() {
 /* ===== Boot ===== */
 applyTheme();
 if (session && session.accountId) { showApp(); fetchCloudExams(); checkIosUpdateBanner(); }
+
+// === v8.0 Splash Auto-Dismiss & 5 Paper Themes ===
+window.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => {
+    const sp = document.getElementById("asilatiSplash");
+    if (sp) sp.classList.add("hide");
+  }, 1350);
+  injectPaperThemePicker();
+});
+const PAPER_THEMES = [
+  { id: "classic", name: "كلاسيكي", sub: "النسخة الأصلية", c1: "#111827", c2: "#111827" },
+  { id: "luxury_teal_gold", name: "فخم تركوازي × ذهبي", sub: "إطار معماري عصري", c1: "#0D4754", c2: "#C49A45" },
+  { id: "academic_mono", name: "أكاديمي رسمي", sub: "أسود ورمادي للطباعة", c1: "#1F2937", c2: "#6B7280" },
+  { id: "royal_blue", name: "أزرق ملكي", sub: "للمدارس والمعاهد", c1: "#1E3A8A", c2: "#93C5FD" },
+  { id: "minimal_eco", name: "بسيط اقتصادي", sub: "موفر للحبر وأنيق", c1: "#475569", c2: "#CBD5E1" }
+];
+function setPaperTheme(themeId) {
+  if (!state || !state.exam || !state.exam.settings) return;
+  state.exam.settings.paperTheme = themeId;
+  saveState();
+  injectPaperThemePicker();
+  applyPaperThemeClasses();
+}
+function applyPaperThemeClasses() {
+  const th = (state?.exam?.settings?.paperTheme) || "classic";
+  document.querySelectorAll(".paper-sheet, .paper-page").forEach(el => {
+    PAPER_THEMES.forEach(t => el.classList.remove("theme-" + t.id));
+    el.classList.add("theme-" + th);
+  });
+}
+function injectPaperThemePicker() {
+  const container = document.getElementById("settingsPaper") || document.getElementById("tabSettings");
+  if (!container) return;
+  let wrap = document.getElementById("paperThemePickerWrap");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.id = "paperThemePickerWrap";
+    wrap.style.margin = "8px 0 12px";
+    container.prepend(wrap);
+  }
+  const active = (state?.exam?.settings?.paperTheme) || "classic";
+  wrap.innerHTML = `<div class="field-label" style="margin-bottom:6px">ثيم ورقة الأسئلة (5 نماذج)</div>
+    <div class="theme-swatch-row">` + PAPER_THEMES.map(t => `
+      <div class="theme-swatch-card ${active === t.id ? 'active' : ''}" onclick="setPaperTheme('${t.id}')">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:${t.c1}"></span>
+          <span class="swatch-dot" style="background:${t.c2}"></span>
+        </div>
+        <div style="font-size:11px;font-weight:800">${t.name}</div>
+        <div style="font-size:10px;opacity:0.7">${t.sub}</div>
+      </div>`).join("") + `</div>`;
+}
+if (typeof renderPaper === "function") {
+  const _origRenderPaper = renderPaper;
+  renderPaper = function() { _origRenderPaper(); applyPaperThemeClasses(); };
+}
+
 </script>
 </body>
 </html>
