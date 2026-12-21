@@ -798,6 +798,28 @@
   body.kb-open .bottom-nav { display: none !important; }
   body.kb-open main, body.kb-open .content { padding-bottom: 16px !important; }
 
+
+  /* === v8.2 Full Parity: Daily Library + Physics/Chem Tabs + Blue Image Editor === */
+  .tabs { grid-template-columns: repeat(4, 1fr) !important; }
+  .tab-chip { padding: 7px 4px !important; font-size: 10.5px !important; line-height: 1.25 !important; }
+  .lib-chip-row { display:flex; gap:6px; overflow-x:auto; padding:2px 0 6px; -webkit-overflow-scrolling:touch; }
+  .lib-pill { flex:0 0 auto; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+  .lib-pill.active { background:#0B4F5E; color:#fff; border-color:#0B4F5E; }
+  .lib-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:11px; margin-bottom:9px; display:flex; gap:9px; align-items:flex-start; }
+  .lib-card.selected { border-color:#0B4F5E; background:#EBF4F6; }
+  .eq-mat-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--soft,#EEF2F5); padding:4px; border-radius:12px; margin-bottom:8px; }
+  .eq-mat-tab { border:none; background:transparent; color:var(--text); font-weight:800; font-size:12px; padding:7px 4px; border-radius:9px; cursor:pointer; }
+  .eq-mat-tab.active { background:#0B4F5E; color:#fff; }
+  .sym-grid { display:flex; flex-wrap:wrap; gap:5px; }
+  .a4-img-wrap { position:relative; display:inline-block; touch-action:none; }
+  .a4-img-wrap.selected-img { outline:2px solid #2563EB; outline-offset:2px; border-radius:4px; }
+  .a4-img-badge { position:absolute; top:-22px; left:50%; transform:translateX(-50%); background:#2563EB; color:#fff; font-size:9px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap; z-index:8; pointer-events:none; }
+  .img-handle { position:absolute; background:#2563EB; color:#fff; font-size:10px; font-weight:900; border-radius:999px; display:flex; align-items:center; justify-content:center; z-index:9; cursor:pointer; touch-action:none; box-shadow:0 2px 6px rgba(0,0,0,0.25); }
+  .img-handle.top { top:-10px; left:50%; transform:translateX(-50%); width:36px; height:18px; }
+  .img-handle.bottom { bottom:-10px; left:50%; transform:translateX(-50%); width:36px; height:18px; }
+  .img-handle.left { left:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
+  .img-handle.right { right:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
+  .a4-q-text { white-space: pre-wrap; unicode-bidi: plaintext; text-align: right; }
 </style>
 </head>
 <body>
@@ -910,6 +932,9 @@
 
   <!-- SegmentedTabs -->
   <nav class="tabs">
+    <button id="tabLibrary" class="tab-chip" onclick="switchTab('library')">
+      <span class="ico">📚</span><span>مكتبتي<br>اليومية</span>
+    </button>
     <button id="tabInfo" class="tab-chip active" onclick="switchTab('info')">
       <span class="ico">🏠</span><span id="lblTabInfo">معلومات<br>الامتحان</span>
     </button>
@@ -922,6 +947,35 @@
   </nav>
 
   <div id="updBanner" class="upd-banner hidden"><span id="updBannerText"></span><button class="btn sm" style="background:#F4B400;color:#0F172A" onclick="location.reload(true)">تحديث</button></div>
+
+  <!-- ===== تبويب 0: مكتبتي اليومية (مطابق للأندرويد v8.2) ===== -->
+  <section id="paneLibrary" class="hidden">
+    <div class="card" style="background:linear-gradient(135deg,#0B4F5E,#073945);color:#fff;margin-bottom:10px">
+      <div style="font-weight:800;font-size:14px;margin-bottom:4px">📚 مكتبتي اليومية للأسئلة والأجوبة</div>
+      <div style="font-size:11.5px;opacity:.92;line-height:1.5">اعزل كل مادة وفصولها وحد، واحفظ أسئلتك وأجوبتها هنا، ومن تحتاج أي سؤال اضغط عليه حتى ينضاف مباشرة لورقة الامتحان وتقدر تعدّل عليه بحرية.</div>
+    </div>
+    <div class="card">
+      <div class="between" style="margin-bottom:6px">
+        <strong style="font-size:12px">المواد</strong>
+        <button class="btn outline sm" onclick="libAddSubject()">+ مادة</button>
+      </div>
+      <div id="libSubjectsRow" class="lib-chip-row"></div>
+      <div class="between" style="margin:6px 0">
+        <strong style="font-size:12px">الفصول / الوحدات</strong>
+        <button class="btn outline sm" onclick="libAddChapter()">+ فصل</button>
+      </div>
+      <div id="libChaptersRow" class="lib-chip-row"></div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <input id="libSearch" type="text" placeholder="ابحث داخل المكتبة..." oninput="renderLibrary()" style="flex:1">
+        <button class="btn teal sm" onclick="libOpenAddModal()">+ سؤال للمكتبة</button>
+      </div>
+    </div>
+    <div id="libItemsList" style="margin-top:10px;padding-bottom:76px"></div>
+    <div id="libStickyBar" class="hidden" style="position:fixed;bottom:74px;left:12px;right:12px;max-width:480px;margin:0 auto;background:#0B4F5E;color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,0.22);z-index:40">
+      <button class="btn outline sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="libToggleSelectAll()">تحديد الكل</button>
+      <button class="btn sm" style="background:#C99D44;color:#fff;font-weight:800" onclick="libImportSelected()">استدعاء المحدد (<span id="libSelCount">0</span>) للورقة</button>
+    </div>
+  </section>
 
   <!-- ===== تبويب 1: معلومات الامتحان (ExamInfoScreen.kt) ===== -->
   <main id="paneInfo" class="screen-card">
@@ -1040,7 +1094,8 @@
         <button id="modeAns" class="seg-btn" onclick="setPreviewMode('answers')">الأجوبة النموذجية</button>
       </div>
       <div class="row" style="gap:4px">
-        <button id="btnMoveImgMode" class="chip-choice hidden" onclick="toggleMoveImageMode()">✋ تحريك الصور</button>
+        <button id="btnMoveImgMode" class="chip-choice hidden" onclick="toggleMoveImageMode()">تعديل الصورة</button>
+        <div id="imgSelectChips" class="lib-chip-row hidden" style="width:100%;margin-top:4px"></div>
         <button class="btn outline sm" onclick="changePaperZoom(-0.1)">−</button>
         <strong id="paperZoomLabel" style="font-size:11.5px;min-width:38px;text-align:center">100%</strong>
         <button class="btn outline sm" onclick="changePaperZoom(0.1)">+</button>
@@ -1373,6 +1428,11 @@
     </div>
     <div class="modal-body">
       <div style="position:sticky;top:-12px;z-index:6;background:var(--card,#fff);padding:8px 0 10px;border-bottom:1px solid var(--border,#E2E8F0);margin-bottom:8px">
+        <div class="eq-mat-tabs">
+          <button type="button" id="eqTab0" class="eq-mat-tab active" onclick="eqSwitchSymTab(0)">رياضيات</button>
+          <button type="button" id="eqTab1" class="eq-mat-tab" onclick="eqSwitchSymTab(1)">فيزياء</button>
+          <button type="button" id="eqTab2" class="eq-mat-tab" onclick="eqSwitchSymTab(2)">كيمياء</button>
+        </div>
         <div style="text-align:center;margin-bottom:6px">
           <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">المعاينة الحيّة للمعادلة</div>
           <div id="eqLivePreview" class="eq-preview-box" style="font-size:16px">ابدأ بإضافة كسر أو رقم أو قالب من الأسفل</div>
@@ -1414,6 +1474,40 @@
           <input id="eqDivSor" dir="ltr" placeholder="المقسوم عليه">
         </div>
         <button class="btn teal sm" onclick="eqCommitDiv()">إدراج القسمة الطويلة</button>
+      </div>
+
+      <!-- رموز الفيزياء لكل مراحل وزارة التربية -->
+      <div id="eqPhysicsPanel" class="sub-card hidden">
+        <strong style="font-size:11.5px;display:block;margin-bottom:6px">رموز ووحدات الفيزياء (كل مراحل وزارة التربية):</strong>
+        <div id="eqPhysicsGrid" class="sym-grid"></div>
+      </div>
+
+      <!-- رموز الكيمياء + باني سهم التفاعل الطويل -->
+      <div id="eqChemPanel" class="sub-card hidden">
+        <strong style="font-size:11.5px;display:block;margin-bottom:6px">رموز الكيمياء وحالات المادة:</strong>
+        <div id="eqChemGrid" class="sym-grid" style="margin-bottom:8px"></div>
+        <div style="border-top:1px solid var(--border);padding-top:8px">
+          <strong style="font-size:11.5px;display:block;margin-bottom:6px">سهم التفاعل الكيميائي الطويل (مثل الكتاب المدرسي):</strong>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px">
+            <button type="button" id="arrKindFwd" class="chip-choice active" onclick="eqSetArrowKind('fwd')">ذاهب ⟶</button>
+            <button type="button" id="arrKindRev" class="chip-choice" onclick="eqSetArrowKind('rev')">راجع ⟵</button>
+            <button type="button" id="arrKindEq" class="chip-choice" onclick="eqSetArrowKind('eq')">متوازي ⇌</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:6px">
+            <input id="eqArrowTop" type="text" placeholder="فوق السهم (Δ / باعث)">
+            <input id="eqArrowBot" type="text" placeholder="تحت السهم (ضغط / ماص)">
+          </div>
+          <div class="lib-chip-row" style="margin-bottom:6px">
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('Δ')">Δ</button>
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('حرارة')">حرارة</button>
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('عامل مساعد')">عامل مساعد</button>
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('باعث')">باعث</button>
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('ماص')">ماص</button>
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('ضغط')">ضغط</button>
+            <button type="button" class="math-chip" onclick="eqSetArrowCond('تبريد')">تبريد</button>
+          </div>
+          <button type="button" class="btn teal sm full" onclick="eqInsertArrow()">إدراج السهم بالمعادلة</button>
+        </div>
       </div>
 
       <div>
@@ -1768,22 +1862,31 @@ function showApp() {
 /* ===== Navigation ===== */
 function switchTab(t) {
   settingsOpen = false; activeTab = t;
+  const pl = document.getElementById("paneLibrary");
+  if (pl) pl.classList.toggle("hidden", t !== "library");
   document.getElementById("paneInfo").classList.toggle("hidden", t !== "info");
   document.getElementById("paneQuestions").classList.toggle("hidden", t !== "questions");
   document.getElementById("panePaper").classList.toggle("hidden", t !== "paper");
   document.getElementById("paneSettings").classList.add("hidden");
+  const tl = document.getElementById("tabLibrary");
+  if (tl) tl.classList.toggle("active", t === "library");
   document.getElementById("tabInfo").classList.toggle("active", t === "info");
   document.getElementById("tabQuestions").classList.toggle("active", t === "questions");
   document.getElementById("tabPaper").classList.toggle("active", t === "paper");
   document.getElementById("navSettings").classList.remove("active");
   if (t === "paper") renderPaper();
+  if (t === "library" && typeof renderLibrary === "function") renderLibrary();
 }
 function openSettingsScreen() {
   settingsOpen = true;
+  const pl = document.getElementById("paneLibrary");
+  if (pl) pl.classList.add("hidden");
   document.getElementById("paneInfo").classList.add("hidden");
   document.getElementById("paneQuestions").classList.add("hidden");
   document.getElementById("panePaper").classList.add("hidden");
   document.getElementById("paneSettings").classList.remove("hidden");
+  const tl = document.getElementById("tabLibrary");
+  if (tl) tl.classList.remove("active");
   document.getElementById("tabInfo").classList.remove("active");
   document.getElementById("tabQuestions").classList.remove("active");
   document.getElementById("tabPaper").classList.remove("active");
@@ -2020,7 +2123,11 @@ function renderMixedLine(line) {
 }
 function formatRichText(str) {
   if (!str) return "";
-  return String(str).split("\n").map(line => `<div class="math-line">${renderMixedLine(line)}</div>`).join("");
+  return String(str).split("\n").map(line => {
+    const html = renderMixedLine(line);
+    // حفظ كل المسافات (الاسبيسات) التي يضيفها المستخدم لإبعاد المعادلة عن السؤال
+    return `<span class="math-line" style="display:inline;white-space:pre-wrap">${html}</span>`;
+  }).join("<br>");
 }
 
 /* ===== Questions & Branches ===== */
@@ -2047,7 +2154,12 @@ function deleteQuestion(i) {
 function addBranch(qi) {
   pushUndo();
   const q = exam.questions[qi];
-  q.branches.push({ label: BRANCH_LETTERS[q.branches.length] || String(q.branches.length + 1), text: "", marks: 5, modelAnswer: "" });
+  q.branches.push({
+    label: BRANCH_LETTERS[q.branches.length] || String(q.branches.length + 1),
+    text: "", marks: 5, modelAnswer: "",
+    imageData: null, imageScale: 1,
+    modelAnswerImageData: null, modelAnswerImageScale: 1
+  });
   persistExamLocal(); renderQuestions();
 }
 function delBranch(qi, bi) {
@@ -2071,6 +2183,26 @@ function pickImg(qi, field, inp) {
   };
   r.readAsDataURL(f);
   inp.value = "";
+}
+function pickBranchImg(qi, bi, field, inp) {
+  const f = inp.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    openCropModal(r.result, (dataUrl) => {
+      pushUndo();
+      exam.questions[qi].branches[bi][field] = dataUrl;
+      persistExamLocal();
+      renderQuestions();
+      toast("تم إضافة صورة الفرع ✓");
+    });
+  };
+  r.readAsDataURL(f);
+  inp.value = "";
+}
+function zoomBranchImg(qi, bi, field, d) {
+  const cur = Number(exam.questions[qi].branches[bi][field]) || 1;
+  exam.questions[qi].branches[bi][field] = Math.min(2.5, Math.max(0.4, +(cur + d).toFixed(2)));
+  persistExamLocal(); renderQuestions();
 }
 function zoomImg(qi, field, d) {
   const cur = exam.questions[qi][field] || 1;
@@ -2173,6 +2305,16 @@ function renderQuestions() {
           </div>
           <textarea placeholder="نص الفرع..." oninput="exam.questions[${selectedQ}].branches[${bi}].text=this.value;document.getElementById('bPrevTxt_${bi}').innerHTML=formatRichText(this.value)||'';persistExamLocal()">${escHtml(b.text)}</textarea>
           <div id="bPrevTxt_${bi}" class="eq-preview-box ${b.text?'':'hidden'}">${formatRichText(b.text)}</div>
+          <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
+            <label class="btn outline sm" style="margin:0;cursor:pointer">🖼️ صورة الفرع<input type="file" accept="image/*" class="hidden" onchange="pickBranchImg(${selectedQ},${bi},'imageData',this)"></label>
+            ${b.imageData ? `
+              <button class="btn outline sm" onclick="zoomBranchImg(${selectedQ},${bi},'imageScale',0.15)">+</button>
+              <strong style="font-size:11px">${Math.round((b.imageScale||1)*100)}%</strong>
+              <button class="btn outline sm" onclick="zoomBranchImg(${selectedQ},${bi},'imageScale',-0.15)">−</button>
+              <button class="btn danger sm" onclick="exam.questions[${selectedQ}].branches[${bi}].imageData=null;exam.questions[${selectedQ}].branches[${bi}].imageScale=1;persistExamLocal();renderQuestions()">حذف</button>
+            ` : ""}
+          </div>
+          ${b.imageData ? `<img class="img-prev" style="max-height:${110*(b.imageScale||1)}px;margin-top:5px" src="${b.imageData}">` : ""}
         </div>
         <div>
           <div class="between" style="margin-bottom:4px">
@@ -2181,6 +2323,16 @@ function renderQuestions() {
           </div>
           <textarea placeholder="الجواب النموذجي للفرع..." oninput="exam.questions[${selectedQ}].branches[${bi}].modelAnswer=this.value;document.getElementById('bPrevAns_${bi}').innerHTML=formatRichText(this.value)||'';persistExamLocal()">${escHtml(b.modelAnswer)}</textarea>
           <div id="bPrevAns_${bi}" class="eq-preview-box ${b.modelAnswer?'':'hidden'}">${formatRichText(b.modelAnswer)}</div>
+          <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
+            <label class="btn outline sm" style="margin:0;cursor:pointer">🖼️ صورة جواب الفرع<input type="file" accept="image/*" class="hidden" onchange="pickBranchImg(${selectedQ},${bi},'modelAnswerImageData',this)"></label>
+            ${b.modelAnswerImageData ? `
+              <button class="btn outline sm" onclick="zoomBranchImg(${selectedQ},${bi},'modelAnswerImageScale',0.15)">+</button>
+              <strong style="font-size:11px">${Math.round((b.modelAnswerImageScale||1)*100)}%</strong>
+              <button class="btn outline sm" onclick="zoomBranchImg(${selectedQ},${bi},'modelAnswerImageScale',-0.15)">−</button>
+              <button class="btn danger sm" onclick="exam.questions[${selectedQ}].branches[${bi}].modelAnswerImageData=null;exam.questions[${selectedQ}].branches[${bi}].modelAnswerImageScale=1;persistExamLocal();renderQuestions()">حذف</button>
+            ` : ""}
+          </div>
+          ${b.modelAnswerImageData ? `<img class="img-prev" style="max-height:${110*(b.modelAnswerImageScale||1)}px;margin-top:5px" src="${b.modelAnswerImageData}">` : ""}
         </div>
       </div>
     `).join("")}
@@ -2214,7 +2366,7 @@ function openEqComposer(kind, qi, bi) {
   document.getElementById("eqInput").value = cur || "";
   eqToggleBuilder("NONE");
   eqOnType();
-  openModal("eqModal");
+  if (typeof initEqSymGrids === "function") initEqSymGrids(); openModal("eqModal");
 }
 function eqSaveHist() {
   if (eqHistory.length >= 30) eqHistory.shift();
@@ -2410,8 +2562,23 @@ function buildQuestionBlockHtml(q, qi, totalQ, s) {
       ${showM && m > 0 ? `<div class="a4-marks">(${fmtNum(m)} درجة)</div>` : ""}
     </div>
     ${b0 ? `<div class="a4-b-row" style="font-size:${bfs}px"><div class="a4-q-text">${b0.label}) ${formatRichText(b0.text)}</div>${showM && b0.marks > 0 ? `<div class="a4-marks">(${fmtNum(b0.marks)} درجة)</div>` : ""}</div>` : ""}
-    ${q.imageData ? `<img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="image" data-qi="${qi}" style="max-height:${84 * (q.imageScale || 1)}px;transform:translate(${Number(q.imageOffsetX)||0}px, ${Number(q.imageOffsetY)||0}px)" src="${q.imageData}">` : ""}
-    ${restB.map(b => `<div class="a4-b-row" style="font-size:${bfs}px"><div class="a4-q-text">${b.label}) ${formatRichText(b.text)}</div>${showM && b.marks > 0 ? `<div class="a4-marks">(${fmtNum(b.marks)} درجة)</div>` : ""}</div>`).join("")}
+    ${q.imageData ? (() => {
+               const sx = Number(q.imageScaleX) || 1;
+               const sy = Number(q.imageScaleY) || 1;
+               const sc = Number(q.imageScale) || 1;
+               const ox = Number(q.imageOffsetX) || 0;
+               const oy = Number(q.imageOffsetY) || 0;
+               const isSel = moveImageMode && selectedImgIdx === qi && previewMode !== "answers";
+               return `<div class="a4-img-wrap ${isSel ? 'selected-img' : ''}" data-wrap-qi="${qi}" data-img-kind="image" style="transform:translate(${ox}px, ${oy}px)">
+                 ${isSel ? `<div class="a4-img-badge">${Math.round(sx*100)}% × ${Math.round(sy*100)}%</div>
+                   <div class="img-handle top" data-handle="top" data-qi="${qi}" data-kind="image">↕</div>
+                   <div class="img-handle bottom" data-handle="bottom" data-qi="${qi}" data-kind="image">↕</div>
+                   <div class="img-handle left" data-handle="left" data-qi="${qi}" data-kind="image">↔</div>
+                   <div class="img-handle right" data-handle="right" data-qi="${qi}" data-kind="image">↔</div>` : ""}
+                 <img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="image" data-qi="${qi}" style="height:${Math.round(84*sc*sy)}px;width:${Math.round(120*sc*sx)}px;max-width:100%;object-fit:fill;display:block" src="${q.imageData}">
+               </div>`;
+             })() : ""}
+    ${restB.map(b => `<div class="a4-b-row" style="font-size:${bfs}px;flex-wrap:wrap"><div class="a4-q-text">${b.label}) ${formatRichText(b.text)}</div>${showM && b.marks > 0 ? `<div class="a4-marks">(${fmtNum(b.marks)} درجة)</div>` : ""}${b.imageData ? `<div style="width:100%;text-align:center;margin:4px 0"><img class="a4-q-img" style="max-height:${78*(Number(b.imageScale)||1)}px" src="${b.imageData}"></div>` : ""}</div>`).join("")}
     ${ansLinesHtml}
     ${divAfter}
   </div>`;
@@ -2428,7 +2595,7 @@ function renderPaper() {
       <div class="a4-q-block" style="font-size:${fs}px">
         ${q.modelAnswer ? `<div><strong>جواب السؤال ${fmtNum(q.number)}:</strong> ${formatRichText(q.modelAnswer)}</div>` : ""}
         ${q.modelAnswerImageData ? `<img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="ans" data-qi="${q.number - 1}" style="max-height:${110 * (q.modelAnswerImageScale || 1)}px;transform:translate(${Number(q.modelAnswerImageOffsetX)||0}px, ${Number(q.modelAnswerImageOffsetY)||0}px)" src="${q.modelAnswerImageData}">` : ""}
-        ${q.branches.filter(b => b.modelAnswer).map(b => `<div style="padding-inline-start:16px;margin-top:4px;font-size:${Math.max(10, fs - 0.5)}px"><strong>جواب فرع (${b.label}):</strong> ${formatRichText(b.modelAnswer)}</div>`).join("")}
+        ${q.branches.filter(b => b.modelAnswer || b.modelAnswerImageData).map(b => `<div style="padding-inline-start:16px;margin-top:4px;font-size:${Math.max(10, fs - 0.5)}px"><strong>جواب فرع (${b.label}):</strong> ${formatRichText(b.modelAnswer)}${b.modelAnswerImageData ? `<div style="text-align:center;margin:4px 0"><img class="a4-q-img" style="max-height:${90*(Number(b.modelAnswerImageScale)||1)}px" src="${b.modelAnswerImageData}"></div>` : ""}</div>`).join("")}
       </div>
     `).join("") || `<p style="text-align:center;color:#64748B">لا توجد أجوبة نموذجية مضافة بعد.</p>`;
     stack.innerHTML = `<div class="a4-sheet answers-sheet" dir="${s.direction === 'LTR' ? 'ltr' : 'rtl'}">${body}</div>`;
@@ -3004,7 +3171,7 @@ function bindPaperImageDragging() {
       const ny = Math.max(-180, Math.min(260, Math.round(origY + (ev.clientY - startY) / effScale)));
       if (kind === "ans") { q.modelAnswerImageOffsetX = nx; q.modelAnswerImageOffsetY = ny; }
       else { q.imageOffsetX = nx; q.imageOffsetY = ny; }
-      img.style.transform = `translate(${nx}px, ${ny}px)`;
+      const wr = img.closest('.a4-img-wrap'); if (wr) wr.style.transform = `translate(${nx}px, ${ny}px)`; else img.style.transform = `translate(${nx}px, ${ny}px)`;
     });
     ["pointerup", "pointercancel"].forEach(evt => {
       img.addEventListener(evt, () => {
@@ -3020,7 +3187,7 @@ async function checkIosUpdateBanner() {
     const f = (await res.json()).fields || {};
     const vc = fInt(f, "latestVersionCode", 0);
     const vn = fStr(f, "latestVersionName", "");
-    if (vc > 9) {
+    if (vc > 12) {
       const b = document.getElementById("updBanner");
       const t = document.getElementById("updBannerText");
       if (b && t) {
@@ -3185,6 +3352,309 @@ function eqCommitScriptBox() {
   box.style.display = "none";
   box.classList.add("hidden");
 }
+
+/* ===== v8.2 iOS Daily Library (Subject / Chapter / Multi-Select / Import) ===== */
+const LIB_STORE_KEY = "asilati_library_v82";
+let libState = { subjects: ["رياضيات", "فيزياء", "كيمياء"], chapters: { "رياضيات": ["الفصل الأول"], "فيزياء": ["الفصل الأول"], "كيمياء": ["الفصل الأول"] }, items: [] };
+let libActiveSubj = "رياضيات", libActiveChap = "الكل", libSelectedIds = new Set(), libEditingId = null;
+
+function libLoad() {
+  try {
+    const raw = localStorage.getItem(LIB_STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.items)) libState = parsed;
+    }
+  } catch (_) {}
+  if (!libState.subjects || !libState.subjects.length) libState.subjects = ["رياضيات", "فيزياء", "كيمياء"];
+  if (!libState.chapters) libState.chapters = {};
+  if (!libState.subjects.includes(libActiveSubj)) libActiveSubj = libState.subjects[0];
+}
+function libSave() { try { localStorage.setItem(LIB_STORE_KEY, JSON.stringify(libState)); } catch (_) {} }
+function libAddSubject() {
+  const name = (prompt("اسم المادة الجديدة:") || "").trim();
+  if (!name) return;
+  if (!libState.subjects.includes(name)) libState.subjects.push(name);
+  if (!libState.chapters[name]) libState.chapters[name] = ["الفصل الأول"];
+  libActiveSubj = name; libActiveChap = "الكل"; libSave(); renderLibrary();
+}
+function libAddChapter() {
+  const name = (prompt(`اسم الفصل الجديد في مادة (${libActiveSubj}):`) || "").trim();
+  if (!name) return;
+  if (!libState.chapters[libActiveSubj]) libState.chapters[libActiveSubj] = [];
+  if (!libState.chapters[libActiveSubj].includes(name)) libState.chapters[libActiveSubj].push(name);
+  libActiveChap = name; libSave(); renderLibrary();
+}
+function libOpenAddModal(editId) {
+  libEditingId = editId || null;
+  document.getElementById("libModalTitle").textContent = editId ? "تعديل سؤال في المكتبة" : "إضافة سؤال إلى المكتبة";
+  if (editId) {
+    const it = libState.items.find(x => x.id === editId);
+    if (!it) return;
+    document.getElementById("libItemSubj").value = it.subject || libActiveSubj;
+    document.getElementById("libItemChap").value = it.chapter || "الفصل الأول";
+    document.getElementById("libItemQ").value = it.question || "";
+    document.getElementById("libItemA").value = it.answer || "";
+  } else {
+    document.getElementById("libItemSubj").value = libActiveSubj;
+    document.getElementById("libItemChap").value = libActiveChap === "الكل" ? "الفصل الأول" : libActiveChap;
+    document.getElementById("libItemQ").value = "";
+    document.getElementById("libItemA").value = "";
+  }
+  openModal("libAddModal");
+}
+function libSaveItemFromModal() {
+  const subj = document.getElementById("libItemSubj").value.trim() || libActiveSubj;
+  const chap = document.getElementById("libItemChap").value.trim() || "الفصل الأول";
+  const q = document.getElementById("libItemQ").value.trim();
+  const a = document.getElementById("libItemA").value.trim();
+  if (!q) { toast("اكتب نص السؤال أولاً"); return; }
+  if (!libState.subjects.includes(subj)) libState.subjects.push(subj);
+  if (!libState.chapters[subj]) libState.chapters[subj] = [];
+  if (!libState.chapters[subj].includes(chap)) libState.chapters[subj].push(chap);
+  if (libEditingId) {
+    const it = libState.items.find(x => x.id === libEditingId);
+    if (it) { it.subject = subj; it.chapter = chap; it.question = q; it.answer = a; }
+  } else {
+    libState.items.unshift({ id: "lib_" + Date.now() + "_" + Math.floor(Math.random()*999), subject: subj, chapter: chap, question: q, answer: a });
+  }
+  libActiveSubj = subj; libSave(); closeModal("libAddModal"); renderLibrary(); toast("تم الحفظ في المكتبة ✓");
+}
+function libSaveCurrentQuestion() {
+  const cur = exam.questions[selectedQ];
+  if (!cur || !cur.text.trim()) { toast("اكتب نص السؤال أولاً"); return; }
+  const subj = (exam.info && exam.info.subject) ? exam.info.subject.trim() : libActiveSubj;
+  if (!libState.subjects.includes(subj)) libState.subjects.push(subj);
+  if (!libState.chapters[subj]) libState.chapters[subj] = ["الفصل الأول"];
+  libState.items.unshift({ id: "lib_" + Date.now(), subject: subj, chapter: "الفصل الأول", question: cur.text, answer: cur.modelAnswer || "" });
+  libSave(); toast("تم حفظ السؤال في مكتبتك ✓");
+}
+function libDeleteItem(id) {
+  libState.items = libState.items.filter(x => x.id !== id);
+  libSelectedIds.delete(id); libSave(); renderLibrary();
+}
+function libToggleSelect(id) {
+  if (libSelectedIds.has(id)) libSelectedIds.delete(id); else libSelectedIds.add(id);
+  renderLibrary();
+}
+function libGetFiltered() {
+  const q = ((document.getElementById("libSearch") || {}).value || "").trim().toLowerCase();
+  return libState.items.filter(it =>
+    it.subject === libActiveSubj &&
+    (libActiveChap === "الكل" || it.chapter === libActiveChap) &&
+    (!q || (it.question || "").toLowerCase().includes(q) || (it.answer || "").toLowerCase().includes(q))
+  );
+}
+function libToggleSelectAll() {
+  const list = libGetFiltered();
+  const allSel = list.length && list.every(x => libSelectedIds.has(x.id));
+  list.forEach(x => allSel ? libSelectedIds.delete(x.id) : libSelectedIds.add(x.id));
+  renderLibrary();
+}
+function libImportSelected() {
+  const picks = libState.items.filter(x => libSelectedIds.has(x.id));
+  if (!picks.length) return;
+  picks.forEach(p => {
+    exam.questions.push({
+      number: exam.questions.length + 1,
+      label: `س${exam.questions.length + 1}:`,
+      mode: "SINGLE",
+      text: p.question,
+      marks: 10,
+      imageData: null, imageScale: 1, imageScaleX: 1, imageScaleY: 1, imageOffsetX: 0, imageOffsetY: 0,
+      modelAnswer: p.answer || "",
+      modelAnswerImageData: null, modelAnswerImageScale: 1, modelAnswerImageScaleX: 1, modelAnswerImageScaleY: 1, modelAnswerImageOffsetX: 0, modelAnswerImageOffsetY: 0,
+      branches: []
+    });
+  });
+  libSelectedIds.clear();
+  persistExamLocal(); renderQuestions(); renderLibrary(); switchTab("questions");
+  toast(`تم استدعاء ${picks.length} سؤال إلى الورقة ✓`);
+}
+function renderLibrary() {
+  const sr = document.getElementById("libSubjectsRow");
+  const cr = document.getElementById("libChaptersRow");
+  const lr = document.getElementById("libItemsList");
+  const bar = document.getElementById("libStickyBar");
+  if (!sr || !cr || !lr) return;
+  sr.innerHTML = libState.subjects.map(s => `<button class="lib-pill ${s===libActiveSubj?'active':''}" onclick="libActiveSubj='${s.replace(/'/g,"\'")}';libActiveChap='الكل';renderLibrary()">${escHtml(s)}</button>`).join("");
+  const chaps = ["الكل", ...(libState.chapters[libActiveSubj] || ["الفصل الأول"])];
+  cr.innerHTML = chaps.map(c => `<button class="lib-pill ${c===libActiveChap?'active':''}" onclick="libActiveChap='${c.replace(/'/g,"\'")}';renderLibrary()">${escHtml(c)}</button>`).join("");
+  const list = libGetFiltered();
+  if (!list.length) {
+    lr.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:24px">لا توجد أسئلة محفوظة في هذا الفصل بعد — اضغط «+ سؤال للمكتبة» للبدء.</div>`;
+  } else {
+    lr.innerHTML = list.map(it => {
+      const sel = libSelectedIds.has(it.id);
+      return `<div class="lib-card ${sel?'selected':''}">
+        <input type="checkbox" ${sel?'checked':''} onchange="libToggleSelect('${it.id}')" style="width:18px;height:18px;margin-top:3px;accent-color:#0B4F5E">
+        <div style="flex:1">
+          <div style="font-size:10.5px;color:#0B4F5E;font-weight:800;margin-bottom:3px">${escHtml(it.chapter || '')}</div>
+          <div style="font-size:13px;font-weight:700;line-height:1.45">${escHtml(it.question)}</div>
+          ${it.answer ? `<div style="font-size:11.5px;color:#14532D;background:#F2FAF6;padding:4px 8px;border-radius:8px;margin-top:5px">${escHtml(it.answer)}</div>` : ""}
+          <div style="display:flex;gap:6px;margin-top:7px">
+            <button class="btn outline sm" onclick="libOpenAddModal('${it.id}')">تعديل</button>
+            <button class="btn danger sm" onclick="libDeleteItem('${it.id}')">حذف</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  const cnt = libSelectedIds.size;
+  if (bar) {
+    bar.classList.toggle("hidden", cnt === 0);
+    bar.style.display = cnt === 0 ? "none" : "flex";
+    const sc = document.getElementById("libSelCount");
+    if (sc) sc.textContent = cnt;
+  }
+}
+
+/* ===== v8.2 iOS Physics / Chemistry Symbol Tabs & Arrow Builder ===== */
+const IOS_PHYSICS_SYMS = ["λ","μ","ε₀","μ₀","Ω","ρ","θ","φ","Φ","ω","α","β","γ","τ","η","Δ","σ","ν","π","ℏ","∞","∝","≈","≡","≫","≪","°","→","⊥","∥","m/s","m/s²","N","J","W","V","A","C","F","H","T","Wb","Hz","Pa","eV","K","kg"];
+const IOS_CHEM_SYMS = ["(s)","(l)","(g)","(aq)","↑","↓","Δ","ΔH","ΔS","ΔG","ΔH°f","Kc","Kp","Keq","Ka","Kb","Ksp","pH","pOH","e⁻","H⁺","OH⁻","°C","atm","kJ/mol","mol/L","mol","M","L","mL","g","→","←","⇌"];
+let eqArrowKind = "fwd";
+function eqInsertToken(tok) {
+  const el = document.getElementById("eqInput");
+  if (!el) return;
+  const s = el.selectionStart ?? el.value.length;
+  const e = el.selectionEnd ?? el.value.length;
+  el.value = el.value.slice(0, s) + tok + el.value.slice(e);
+  el.selectionStart = el.selectionEnd = s + tok.length;
+  if (typeof eqOnType === "function") eqOnType();
+}
+function eqSwitchSymTab(idx) {
+  [0,1,2].forEach(i => {
+    const b = document.getElementById("eqTab"+i);
+    if (b) b.classList.toggle("active", i === idx);
+  });
+  const pp = document.getElementById("eqPhysicsPanel");
+  const cp = document.getElementById("eqChemPanel");
+  if (pp) pp.classList.toggle("hidden", idx !== 1);
+  if (cp) cp.classList.toggle("hidden", idx !== 2);
+}
+function eqSetArrowKind(k) {
+  eqArrowKind = k;
+  document.getElementById("arrKindFwd")?.classList.toggle("active", k==="fwd");
+  document.getElementById("arrKindRev")?.classList.toggle("active", k==="rev");
+  document.getElementById("arrKindEq")?.classList.toggle("active", k==="eq");
+}
+function eqSetArrowCond(txt) {
+  const el = document.getElementById("eqArrowTop");
+  if (!el) return;
+  el.value = el.value.trim() ? el.value.trim() + "، " + txt : txt;
+}
+function eqInsertArrow() {
+  const t = (document.getElementById("eqArrowTop")?.value || "").trim();
+  const b = (document.getElementById("eqArrowBot")?.value || "").trim();
+  eqInsertToken(` [[ARROW:${eqArrowKind}|${t}|${b}]] `);
+  if (document.getElementById("eqArrowTop")) document.getElementById("eqArrowTop").value = "";
+  if (document.getElementById("eqArrowBot")) document.getElementById("eqArrowBot").value = "";
+}
+function initEqSymGrids() {
+  const pg = document.getElementById("eqPhysicsGrid");
+  if (pg && !pg.childElementCount) {
+    pg.innerHTML = IOS_PHYSICS_SYMS.map(s => `<button type="button" class="math-chip" onclick="eqInsertToken('${s.replace(/'/g,"\'")}')">${s}</button>`).join("");
+  }
+  const cg = document.getElementById("eqChemGrid");
+  if (cg && !cg.childElementCount) {
+    cg.innerHTML = IOS_CHEM_SYMS.map(s => `<button type="button" class="math-chip" onclick="eqInsertToken('${s.replace(/'/g,"\'")}')">${s}</button>`).join("");
+  }
+}
+
+/* ===== v8.2 iOS Multi-Image Selection & Free Width/Height Handles ===== */
+let selectedImgIdx = 0;
+function selectPreviewImage(qi) {
+  selectedImgIdx = qi;
+  renderPaper();
+}
+function refreshImgSelectChips() {
+  const box = document.getElementById("imgSelectChips");
+  if (!box) return;
+  const list = exam.questions.map((q, i) => (previewMode==="answers" ? q.modelAnswerImageData : q.imageData) ? i : -1).filter(i => i >= 0);
+  if (!moveImageMode || list.length <= 1) { box.classList.add("hidden"); return; }
+  if (!list.includes(selectedImgIdx)) selectedImgIdx = list[0];
+  box.classList.remove("hidden");
+  box.innerHTML = list.map(i => `<button type="button" class="lib-pill ${i===selectedImgIdx?'active':''}" onclick="selectPreviewImage(${i})">صورة س${i+1}</button>`).join("");
+}
+const _origBindDrag = bindPaperImageDragging;
+bindPaperImageDragging = function() {
+  _origBindDrag();
+  refreshImgSelectChips();
+  if (!moveImageMode) return;
+  const stack = document.getElementById("paperPagesStack");
+  if (!stack) return;
+  stack.querySelectorAll(".a4-img-wrap").forEach(wrap => {
+    const qi = parseInt(wrap.dataset.wrapQi, 10);
+    wrap.addEventListener("click", (ev) => {
+      if (ev.target.closest(".img-handle")) return;
+      if (selectedImgIdx !== qi) { selectedImgIdx = qi; renderPaper(); }
+    });
+  });
+  stack.querySelectorAll(".img-handle").forEach(h => {
+    let sx = 0, sy = 0, oScaleX = 1, oScaleY = 1, active = false;
+    const qi = parseInt(h.dataset.qi, 10);
+    const dir = h.dataset.handle;
+    const q = exam.questions[qi];
+    if (!q) return;
+    h.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      active = true; h.setPointerCapture(ev.pointerId);
+      sx = ev.clientX; sy = ev.clientY;
+      oScaleX = Number(q.imageScaleX) || 1;
+      oScaleY = Number(q.imageScaleY) || 1;
+    });
+    h.addEventListener("pointermove", (ev) => {
+      if (!active) return; ev.preventDefault();
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (dir === "right") q.imageScaleX = Math.max(0.35, Math.min(3.2, oScaleX + dx / 120));
+      if (dir === "left") q.imageScaleX = Math.max(0.35, Math.min(3.2, oScaleX - dx / 120));
+      if (dir === "bottom") q.imageScaleY = Math.max(0.35, Math.min(3.2, oScaleY + dy / 100));
+      if (dir === "top") q.imageScaleY = Math.max(0.35, Math.min(3.2, oScaleY - dy / 100));
+      const img = h.parentElement.querySelector("img");
+      if (img) {
+        const sc = Number(q.imageScale) || 1;
+        img.style.width = `${Math.round(120 * sc * (q.imageScaleX||1))}px`;
+        img.style.height = `${Math.round(84 * sc * (q.imageScaleY||1))}px`;
+      }
+      const b = h.parentElement.querySelector(".a4-img-badge");
+      if (b) b.textContent = `${Math.round((q.imageScaleX||1)*100)}% × ${Math.round((q.imageScaleY||1)*100)}%`;
+    });
+    ["pointerup","pointercancel"].forEach(evt => h.addEventListener(evt, () => {
+      if (active) { active = false; persistExamLocal(); }
+    }));
+  });
+};
+document.addEventListener("DOMContentLoaded", () => {
+  libLoad();
+  initEqSymGrids();
+});
+
 </script>
+
+<div id="libAddModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('libAddModal')">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="libModalTitle">إضافة سؤال إلى المكتبة</h3>
+      <button class="icon-x" onclick="closeModal('libAddModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div>
+          <label class="field-label">المادة</label>
+          <input id="libItemSubj" type="text" placeholder="مثال: كيمياء">
+        </div>
+        <div>
+          <label class="field-label">الفصل</label>
+          <input id="libItemChap" type="text" placeholder="مثال: الفصل الأول">
+        </div>
+      </div>
+      <label class="field-label">نص السؤال</label>
+      <textarea id="libItemQ" rows="3" placeholder="اكتب نص السؤال..."></textarea>
+      <label class="field-label">الجواب النموذجي (اختياري)</label>
+      <textarea id="libItemA" rows="2" placeholder="اكتب الجواب النموذجي..."></textarea>
+      <button class="btn teal full" onclick="libSaveItemFromModal()">حفظ في المكتبة ✓</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
