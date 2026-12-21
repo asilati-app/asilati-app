@@ -821,13 +821,17 @@
   .img-handle.right { right:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
   .a4-q-text { white-space: pre-wrap; unicode-bidi: plaintext; text-align: right; }
   .a4-sheet, body.dark .a4-sheet, .a4-sheet.answers-sheet, body.dark .a4-sheet.answers-sheet {
-    color-scheme: light !important;
+    color-scheme: only light !important;
+    forced-color-adjust: none !important;
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
+    background-image: linear-gradient(#FFFFFF, #FFFFFF) !important;
     color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
   }
   .a4-sheet *:not(.a4-img-badge):not(.img-handle) {
     color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
   }
   .a4-sheet .frac > .num,
   .a4-sheet .a4-div,
@@ -843,16 +847,18 @@
   }
   .a4-sheet .a4-img-badge, .a4-sheet .img-handle {
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     background: #2563EB !important;
+    background-image: linear-gradient(#2563EB, #2563EB) !important;
   }
   /* === Active 5 Paper Themes on .a4-sheet === */
   .a4-sheet.theme-luxury_teal_gold .a4-frame-outer { border-color: #0D4754 !important; border-width: 2px !important; }
   .a4-sheet.theme-luxury_teal_gold .a4-frame-inner { border-color: #C49A45 !important; }
-  .a4-sheet.theme-luxury_teal_gold .a4-note { color: #0D4754 !important; background: #EEF5F6 !important; border-radius: 6px; padding: 4px 10px; }
+  .a4-sheet.theme-luxury_teal_gold .a4-note { color: #0D4754 !important; -webkit-text-fill-color: #0D4754 !important; background: #EEF5F6 !important; border-radius: 6px; padding: 4px 10px; }
   .a4-sheet.theme-luxury_teal_gold .a4-div { border-color: #C49A45 !important; }
   .a4-sheet.theme-royal_blue .a4-frame-outer { border-color: #1E3A8A !important; border-width: 2px !important; }
   .a4-sheet.theme-royal_blue .a4-frame-inner { border-color: #93C5FD !important; }
-  .a4-sheet.theme-royal_blue .a4-note { color: #1E3A8A !important; background: #EFF6FF !important; border-radius: 6px; padding: 4px 10px; }
+  .a4-sheet.theme-royal_blue .a4-note { color: #1E3A8A !important; -webkit-text-fill-color: #1E3A8A !important; background: #EFF6FF !important; border-radius: 6px; padding: 4px 10px; }
   .a4-sheet.theme-royal_blue .a4-div { border-color: #1E3A8A !important; }
   .a4-sheet.theme-academic_mono .a4-frame-outer { border-color: #1F2937 !important; }
   .a4-sheet.theme-academic_mono .a4-note { color: #1F2937 !important; background: #F3F4F6 !important; border-radius: 6px; padding: 4px 10px; }
