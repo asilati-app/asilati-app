@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 11,
-  "latestVersionName": "8.1",
+  "latestVersionCode": 12,
+  "latestVersionName": "8.2",
   "downloadUrl": "https://asilati-app.github.io/asilati-app/Asilati.apk",
-  "changelog": "تحديث التصميم الداخلي الفاخر، شريط تبديل الأسئلة، شعار متحرك وانتقالات سلسة، و5 ثيمات جديدة لورقة الأسئلة."
+  "changelog": "إصلاح سهم التفاعل الكيميائي، إطار أزرق لتكبير الصور بالعرض والطول، نقل تبويبات المواد أعلى نافذة المعادلة مع الأس العلوي والسفلي للكيمياء، وتفعيل زر نزول السطر بالكيبورد."
 }
