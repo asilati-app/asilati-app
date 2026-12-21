@@ -820,18 +820,45 @@
   .img-handle.left { left:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
   .img-handle.right { right:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
   .a4-q-text { white-space: pre-wrap; unicode-bidi: plaintext; text-align: right; }
-  .a4-sheet, body.dark .a4-sheet {
+  .a4-sheet, body.dark .a4-sheet, .a4-sheet.answers-sheet, body.dark .a4-sheet.answers-sheet {
+    color-scheme: light !important;
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     color: #000000 !important;
   }
-  .a4-sheet .a4-q-text, .a4-sheet .a4-marks, .a4-sheet .a4-note, .a4-sheet .a4-hdr,
-  .a4-sheet .frac, .a4-sheet .frac > .num, .a4-sheet .frac > .den,
-  .a4-sheet .math-line, .a4-sheet .a4-b-row {
+  .a4-sheet *:not(.a4-img-badge):not(.img-handle) {
     color: #000000 !important;
   }
-  .a4-sheet .frac > .num {
-    border-bottom-color: #000000 !important;
+  .a4-sheet .frac > .num,
+  .a4-sheet .a4-div,
+  .a4-sheet .a4-ans-line,
+  .a4-sheet .a4-frame-outer,
+  .a4-sheet .a4-frame-inner {
+    border-color: #000000 !important;
   }
+  .a4-sheet .chem-arrow-svg line,
+  .a4-sheet .chem-arrow-svg path,
+  .a4-sheet .chem-arrow-svg polyline {
+    stroke: #000000 !important;
+  }
+  .a4-sheet .a4-img-badge, .a4-sheet .img-handle {
+    color: #FFFFFF !important;
+    background: #2563EB !important;
+  }
+  /* === Active 5 Paper Themes on .a4-sheet === */
+  .a4-sheet.theme-luxury_teal_gold .a4-frame-outer { border-color: #0D4754 !important; border-width: 2px !important; }
+  .a4-sheet.theme-luxury_teal_gold .a4-frame-inner { border-color: #C49A45 !important; }
+  .a4-sheet.theme-luxury_teal_gold .a4-note { color: #0D4754 !important; background: #EEF5F6 !important; border-radius: 6px; padding: 4px 10px; }
+  .a4-sheet.theme-luxury_teal_gold .a4-div { border-color: #C49A45 !important; }
+  .a4-sheet.theme-royal_blue .a4-frame-outer { border-color: #1E3A8A !important; border-width: 2px !important; }
+  .a4-sheet.theme-royal_blue .a4-frame-inner { border-color: #93C5FD !important; }
+  .a4-sheet.theme-royal_blue .a4-note { color: #1E3A8A !important; background: #EFF6FF !important; border-radius: 6px; padding: 4px 10px; }
+  .a4-sheet.theme-royal_blue .a4-div { border-color: #1E3A8A !important; }
+  .a4-sheet.theme-academic_mono .a4-frame-outer { border-color: #1F2937 !important; }
+  .a4-sheet.theme-academic_mono .a4-note { color: #1F2937 !important; background: #F3F4F6 !important; border-radius: 6px; padding: 4px 10px; }
+  .a4-sheet.theme-minimal_eco .a4-frame-outer { border-width: 0.75px !important; border-color: #64748B !important; }
+  .a4-sheet.theme-minimal_eco .a4-frame-inner { display: none !important; }
+  .a4-sheet.theme-minimal_eco .a4-note { color: #475569 !important; }
 </style>
 </head>
 <body>
@@ -3122,11 +3149,11 @@ function nudgeImg(qi, kind, dx, dy) {
   const q = exam.questions[qi];
   if (!q) return;
   if (kind === "ans") {
-    q.modelAnswerImageOffsetX = Math.max(-220, Math.min(220, (Number(q.modelAnswerImageOffsetX) || 0) + dx));
-    q.modelAnswerImageOffsetY = Math.max(-180, Math.min(260, (Number(q.modelAnswerImageOffsetY) || 0) + dy));
+    q.modelAnswerImageOffsetX = Math.max(-420, Math.min(420, (Number(q.modelAnswerImageOffsetX) || 0) + dx));
+    q.modelAnswerImageOffsetY = Math.max(-620, Math.min(760, (Number(q.modelAnswerImageOffsetY) || 0) + dy));
   } else {
-    q.imageOffsetX = Math.max(-220, Math.min(220, (Number(q.imageOffsetX) || 0) + dx));
-    q.imageOffsetY = Math.max(-180, Math.min(260, (Number(q.imageOffsetY) || 0) + dy));
+    q.imageOffsetX = Math.max(-420, Math.min(420, (Number(q.imageOffsetX) || 0) + dx));
+    q.imageOffsetY = Math.max(-620, Math.min(760, (Number(q.imageOffsetY) || 0) + dy));
   }
   persistExamLocal();
   if (activeTab === "paper") renderPaper();
@@ -3173,6 +3200,11 @@ function bindPaperImageDragging() {
     if (!q) return;
     img.addEventListener("pointerdown", (ev) => {
       ev.preventDefault(); ev.stopPropagation();
+      if (typeof selectedImgIdx !== "undefined" && selectedImgIdx !== qi) {
+        selectedImgIdx = qi;
+        renderPaper();
+        return;
+      }
       active = true;
       img.setPointerCapture(ev.pointerId);
       startX = ev.clientX; startY = ev.clientY;
@@ -3183,8 +3215,8 @@ function bindPaperImageDragging() {
       if (!active) return;
       ev.preventDefault();
       const effScale = Math.max(0.4, autoFitZoom * paperZoom);
-      const nx = Math.max(-220, Math.min(220, Math.round(origX + (ev.clientX - startX) / effScale)));
-      const ny = Math.max(-180, Math.min(260, Math.round(origY + (ev.clientY - startY) / effScale)));
+      const nx = Math.max(-420, Math.min(420, Math.round(origX + (ev.clientX - startX) / effScale)));
+      const ny = Math.max(-620, Math.min(760, Math.round(origY + (ev.clientY - startY) / effScale)));
       if (kind === "ans") { q.modelAnswerImageOffsetX = nx; q.modelAnswerImageOffsetY = ny; }
       else { q.imageOffsetX = nx; q.imageOffsetY = ny; }
       const wr = img.closest('.a4-img-wrap'); if (wr) wr.style.transform = `translate(${nx}px, ${ny}px)`; else img.style.transform = `translate(${nx}px, ${ny}px)`;
@@ -3234,30 +3266,33 @@ const PAPER_THEMES = [
   { id: "minimal_eco", name: "بسيط اقتصادي", sub: "موفر للحبر وأنيق", c1: "#475569", c2: "#CBD5E1" }
 ];
 function setPaperTheme(themeId) {
-  if (!state || !state.exam || !state.exam.settings) return;
-  state.exam.settings.paperTheme = themeId;
-  saveState();
+  if (typeof exam === "undefined" || !exam || !exam.settings) return;
+  exam.settings.paperTheme = themeId;
+  if (typeof persistExamLocal === "function") persistExamLocal();
   injectPaperThemePicker();
   applyPaperThemeClasses();
+  if (activeTab === "paper" && typeof renderPaper === "function") renderPaper();
+  toast("تم تطبيق ثيم الورقة ✓");
 }
 function applyPaperThemeClasses() {
-  const th = (state?.exam?.settings?.paperTheme) || "classic";
-  document.querySelectorAll(".paper-sheet, .paper-page").forEach(el => {
+  const th = (typeof exam !== "undefined" && exam?.settings?.paperTheme) || "classic";
+  document.querySelectorAll(".a4-sheet, .paper-sheet, .paper-page").forEach(el => {
     PAPER_THEMES.forEach(t => el.classList.remove("theme-" + t.id));
     el.classList.add("theme-" + th);
   });
 }
 function injectPaperThemePicker() {
-  const container = document.getElementById("settingsPaper") || document.getElementById("tabSettings");
+  const container = document.getElementById("paneSettings") || document.getElementById("settingsPaper") || document.getElementById("tabSettings");
   if (!container) return;
   let wrap = document.getElementById("paperThemePickerWrap");
   if (!wrap) {
     wrap = document.createElement("div");
     wrap.id = "paperThemePickerWrap";
-    wrap.style.margin = "8px 0 12px";
+    wrap.className = "card";
+    wrap.style.margin = "0 0 12px";
     container.prepend(wrap);
   }
-  const active = (state?.exam?.settings?.paperTheme) || "classic";
+  const active = (typeof exam !== "undefined" && exam?.settings?.paperTheme) || "classic";
   wrap.innerHTML = `<div class="field-label" style="margin-bottom:6px">ثيم ورقة الأسئلة (5 نماذج)</div>
     <div class="theme-swatch-row">` + PAPER_THEMES.map(t => `
       <div class="theme-swatch-card ${active === t.id ? 'active' : ''}" onclick="setPaperTheme('${t.id}')">
@@ -3586,7 +3621,12 @@ function selectPreviewImage(qi) {
 function refreshImgSelectChips() {
   const box = document.getElementById("imgSelectChips");
   if (!box) return;
-  const list = exam.questions.map((q, i) => (previewMode==="answers" ? q.modelAnswerImageData : q.imageData) ? i : -1).filter(i => i >= 0);
+  const list = exam.questions.map((q, i) => {
+    const has = previewMode === "answers"
+      ? (!!q.modelAnswerImageData || (q.branches || []).some(b => !!b.modelAnswerImageData))
+      : (!!q.imageData || (q.branches || []).some(b => !!b.imageData));
+    return has ? i : -1;
+  }).filter(i => i >= 0);
   if (!moveImageMode || list.length <= 1) { box.classList.add("hidden"); return; }
   if (!list.includes(selectedImgIdx)) selectedImgIdx = list[0];
   box.classList.remove("hidden");
