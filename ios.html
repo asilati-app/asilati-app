@@ -820,6 +820,18 @@
   .img-handle.left { left:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
   .img-handle.right { right:-10px; top:50%; transform:translateY(-50%); width:18px; height:36px; }
   .a4-q-text { white-space: pre-wrap; unicode-bidi: plaintext; text-align: right; }
+  .a4-sheet, body.dark .a4-sheet {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .a4-sheet .a4-q-text, .a4-sheet .a4-marks, .a4-sheet .a4-note, .a4-sheet .a4-hdr,
+  .a4-sheet .frac, .a4-sheet .frac > .num, .a4-sheet .frac > .den,
+  .a4-sheet .math-line, .a4-sheet .a4-b-row {
+    color: #000000 !important;
+  }
+  .a4-sheet .frac > .num {
+    border-bottom-color: #000000 !important;
+  }
 </style>
 </head>
 <body>
@@ -1093,8 +1105,8 @@
         <button id="modePaper" class="seg-btn active" onclick="setPreviewMode('paper')">ورقة الأسئلة</button>
         <button id="modeAns" class="seg-btn" onclick="setPreviewMode('answers')">الأجوبة النموذجية</button>
       </div>
-      <div class="row" style="gap:4px">
-        <button id="btnMoveImgMode" class="chip-choice hidden" onclick="toggleMoveImageMode()">تعديل الصورة</button>
+      <div class="row" style="gap:6px;flex-wrap:wrap;width:100%;justify-content:center">
+        <button id="btnMoveImgMode" class="chip-choice" style="border:1.5px solid #2563EB;font-weight:800" onclick="toggleMoveImageMode()">✥ تعديل الصورة</button>
         <div id="imgSelectChips" class="lib-chip-row hidden" style="width:100%;margin-top:4px"></div>
         <button class="btn outline sm" onclick="changePaperZoom(-0.1)">−</button>
         <strong id="paperZoomLabel" style="font-size:11.5px;min-width:38px;text-align:center">100%</strong>
@@ -2578,7 +2590,7 @@ function buildQuestionBlockHtml(q, qi, totalQ, s) {
                  <img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="image" data-qi="${qi}" style="height:${Math.round(84*sc*sy)}px;width:${Math.round(120*sc*sx)}px;max-width:100%;object-fit:fill;display:block" src="${q.imageData}">
                </div>`;
              })() : ""}
-    ${restB.map(b => `<div class="a4-b-row" style="font-size:${bfs}px;flex-wrap:wrap"><div class="a4-q-text">${b.label}) ${formatRichText(b.text)}</div>${showM && b.marks > 0 ? `<div class="a4-marks">(${fmtNum(b.marks)} درجة)</div>` : ""}${b.imageData ? `<div style="width:100%;text-align:center;margin:4px 0"><img class="a4-q-img" style="max-height:${78*(Number(b.imageScale)||1)}px" src="${b.imageData}"></div>` : ""}</div>`).join("")}
+    ${restB.map(b => `<div class="a4-b-row" style="font-size:${bfs}px;flex-wrap:wrap"><div class="a4-q-text">${b.label}) ${formatRichText(b.text)}</div>${showM && b.marks > 0 ? `<div class="a4-marks">(${fmtNum(b.marks)} درجة)</div>` : ""}${b.imageData ? `<div style="width:100%;text-align:center;margin:4px 0"><img class="a4-q-img ${moveImageMode ? 'movable' : ''}" data-img-kind="image" data-qi="${qi}" style="max-height:${78*(Number(b.imageScale)||1)}px;transform:translate(${Number(b.imageOffsetX)||0}px, ${Number(b.imageOffsetY)||0}px)" src="${b.imageData}"></div>` : ""}</div>`).join("")}
     ${ansLinesHtml}
     ${divAfter}
   </div>`;
@@ -3121,6 +3133,10 @@ function nudgeImg(qi, kind, dx, dy) {
   toast("تم تحريك الصورة ✓");
 }
 function toggleMoveImageMode() {
+  const hasAny = previewMode === "answers"
+    ? exam.questions.some(q => !!q.modelAnswerImageData || (q.branches || []).some(b => !!b.modelAnswerImageData))
+    : exam.questions.some(q => !!q.imageData || (q.branches || []).some(b => !!b.imageData));
+  if (!hasAny) { toast("أضف صورة في سؤال أو فرع أولاً ثم اضغط تعديل الصورة"); return; }
   moveImageMode = !moveImageMode;
   const btn = document.getElementById("btnMoveImgMode");
   if (btn) btn.classList.toggle("active", moveImageMode);
@@ -3139,9 +3155,9 @@ function updateMoveImgButtonVisibility() {
   const btn = document.getElementById("btnMoveImgMode");
   if (!btn) return;
   const hasAny = previewMode === "answers"
-    ? exam.questions.some(q => !!q.modelAnswerImageData)
-    : exam.questions.some(q => !!q.imageData);
-  btn.classList.toggle("hidden", !hasAny);
+    ? exam.questions.some(q => !!q.modelAnswerImageData || (q.branches || []).some(b => !!b.modelAnswerImageData))
+    : exam.questions.some(q => !!q.imageData || (q.branches || []).some(b => !!b.imageData));
+  btn.classList.remove("hidden");
   btn.classList.toggle("active", moveImageMode && hasAny);
 }
 function bindPaperImageDragging() {
