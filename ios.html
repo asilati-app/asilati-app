@@ -6,25 +6,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="اسئلتي">
-<meta name="theme-color" content="#004B5C">
+<meta name="theme-color" content="#063B47">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: blob: https:;">
 <link rel="manifest" href="manifest.json">
-<title>اسئلتي — نسخة الآيفون (v8.2)</title>
+<title>اسئلتي — نسخة الآيفون (v8.3)</title>
 <style>
   :root {
-    --primary-dark: #073945;
-    --primary: #0B4F5E;
-    --primary-light: #EAF2F4;
-    --primary-text: #0B4F5E;
-    --gold: #C99D44;
+    --primary-dark: #063B47;
+    --primary: #095160;
+    --primary-light: #E8F1F2;
+    --primary-text: #063B47;
+    --gold: #C9A24B;
     --green: #157A3D;
     --green-bright: #22C55E;
     --wa: #25A244;
-    --bg: #F5F7F8;
+    --bg: #F4F5F2;
     --surface: #FFFFFF;
-    --surface-var: #EBF1F4;
-    --border: #D6E0E5;
-    --text: #1F2937;
-    --muted: #64748B;
+    --surface-var: #ECEFE9;
+    --border: #E2E6E0;
+    --text: #0F171A;
+    --muted: #566870;
     --err: #B91C1C;
     --err-bg: #FEE2E2;
     --ok: #15803D;
@@ -418,6 +419,16 @@
     display: flex; flex-direction: column; align-items: center; gap: 14px;
     transform-origin: top center; transition: transform .15s;
   }
+  .a4-sheet .hdr, .a4-sheet .hdr-col, .a4-sheet .a4-header, .a4-sheet .a4-header * {
+    font-weight: 800 !important;
+  }
+  .a4-sheet .basmala, .a4-sheet .exam-title {
+    font-weight: 900 !important;
+    font-size: 1.12em !important;
+  }
+  .a4-sheet .q-line, .a4-sheet .q-body, .a4-sheet .q-text {
+    font-weight: 500 !important;
+  }
   .a4-sheet {
     position: relative;
     width: 595px; min-height: 842px; height: 842px;
@@ -799,7 +810,7 @@
   body.kb-open main, body.kb-open .content { padding-bottom: 16px !important; }
 
 
-  /* === v8.2 Full Parity: Daily Library + Physics/Chem Tabs + Blue Image Editor === */
+  /* === v8.3 Full Parity: Daily Library + Physics/Chem Tabs + Blue Image Editor === */
   .tabs { grid-template-columns: repeat(4, 1fr) !important; }
   .tab-chip { padding: 7px 4px !important; font-size: 10.5px !important; line-height: 1.25 !important; }
   .lib-chip-row { display:flex; gap:6px; overflow-x:auto; padding:2px 0 6px; -webkit-overflow-scrolling:touch; }
@@ -865,6 +876,394 @@
   .a4-sheet.theme-minimal_eco .a4-frame-outer { border-width: 0.75px !important; border-color: #64748B !important; }
   .a4-sheet.theme-minimal_eco .a4-frame-inner { display: none !important; }
   .a4-sheet.theme-minimal_eco .a4-note { color: #475569 !important; }
+
+  /* ===== Asilati v8.3 Luxury Home Hub & Inner Nav ===== */
+  .home-hub-v83 {
+    position: fixed; inset: 0; z-index: 80;
+    background: var(--bg);
+    overflow-y: auto;
+    padding-bottom: 92px;
+    transition: opacity 0.34s cubic-bezier(.2,.8,.2,1), transform 0.34s cubic-bezier(.2,.8,.2,1);
+  }
+  /* إخفاء الشريط القديم كلياً لأن الأقسام صارت بالصفحة الرئيسية */
+  header.topbar, nav.tabs { display: none !important; }
+  .home-hub-v83.hub-hide {
+    display: none !important;
+    opacity: 0; transform: translateX(28px); pointer-events: none;
+  }
+  .inner-pill-back {
+    background: #C9A24B; color: #063B47; border: none; border-radius: 999px;
+    padding: 7px 14px; font-weight: 900; font-size: 12px; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  }
+  .bottom-nav { z-index: 90 !important; background: #FFFFFF !important; }
+  .bottom-nav .nav-item[onclick*="openFileMenu"],
+  .bottom-nav .nav-item[onclick*="File"],
+  #btnNavSave {
+    background: #C9A24B !important; color: #063B47 !important;
+    border-radius: 14px !important; font-weight: 900 !important;
+    padding: 8px 14px !important;
+  }
+  .hub-hero-v83 {
+    background: linear-gradient(155deg, #063B47 0%, #095160 100%);
+    padding: calc(env(safe-area-inset-top, 14px) + 18px) 18px 20px;
+    border-bottom: 3px solid #C9A24B;
+    color: #fff;
+  }
+  .hub-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hub-logo-box {
+    width: 48px; height: 48px; border-radius: 15px; background: #fff;
+    border: 2px solid #C9A24B; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; color: #063B47; box-shadow: 0 6px 16px rgba(0,0,0,.22);
+  }
+  .hub-cards-wrap { padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .hub-card-v83 {
+    width: 100%; text-align: right; background: #FFFFFF; border: 1px solid #E2E6E0;
+    border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 6px 20px rgba(6,59,71,.07); cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .hub-card-v83:active { transform: scale(0.985); }
+  .hub-card-ico {
+    width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.1);
+  }
+  .hub-card-ico.gold { background: #C9A24B; color: #063B47; }
+  .hub-card-ico.teal { background: #063B47; color: #C9A24B; }
+  .hub-card-title { font-size: 18px; font-weight: 900; color: #0F171A; margin-bottom: 3px; }
+  .hub-card-sub { font-size: 12px; color: #566870; line-height: 1.4; }
+  .hub-card-chev {
+    margin-right: auto; width: 32px; height: 32px; border-radius: 999px;
+    background: #E8F1F2; color: #063B47; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+  }
+  .inner-bar-v83 {
+    position: sticky; top: 0; z-index: 45;
+    background: linear-gradient(90deg, #063B47, #095160);
+    border-bottom: 2.5px solid #C9A24B;
+    padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .inner-pill-home {
+    background: #fff; color: #063B47; border: none; border-radius: 999px;
+    padding: 7px 13px; font-weight: 900; font-size: 12px; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  }
+  .inner-pill-preview {
+    background: #C9A24B; color: #063B47; border: none; border-radius: 999px;
+    padding: 7px 13px; font-weight: 900; font-size: 12px; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  }
+  .inner-bar-title { color: #fff; font-weight: 900; font-size: 14px; }
+  .bottom-nav .nav-item.save-gold-v83 {
+    background: #C9A24B !important; color: #063B47 !important;
+    border-radius: 14px !important; font-weight: 900 !important;
+    box-shadow: 0 3px 10px rgba(6,59,71,.18);
+    padding: 8px 14px !important;
+  }
+  .modal-card .modal-head, .sheet-head-v83 {
+    background: linear-gradient(90deg, #063B47, #095160) !important;
+    border-bottom: 2.5px solid #C9A24B !important;
+    color: #FFFFFF !important;
+  }
+  .img-src-overlay {
+    position: fixed; inset: 0; z-index: 9500;
+    background: rgba(6,59,71,.52); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .img-src-card {
+    width: 100%; max-width: 340px; background: #fff; border-radius: 24px;
+    overflow: hidden; border: 1px solid #E2E6E0; box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  }
+  .img-src-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .img-src-btn {
+    width: 100%; background: #fff; border: 1px solid #E2E6E0; border-radius: 16px;
+    padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(6,59,71,.06); text-align: right;
+  }
+  .a4-sheet {
+    color-scheme: only light !important;
+    forced-color-adjust: none !important;
+    background-image: linear-gradient(#FFFFFF, #FFFFFF) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  .math-line { white-space: pre-wrap; unicode-bidi: plaintext; }
+
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(6,59,71,.58) !important;
+    backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-card {
+    width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto;
+    background: #FFFFFF !important;
+    color: #0F171A !important;
+    border-radius: 24px !important;
+    border: 1px solid #E2E6E0 !important;
+    box-shadow: 0 22px 50px rgba(0,0,0,.32) !important;
+    overflow: hidden;
+  }
+  .modal-body {
+    padding: 16px !important;
+    background: #FFFFFF !important;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-body input, .modal-body textarea, .modal-body select {
+    width: 100%; box-sizing: border-box;
+    background: #F4F5F2 !important;
+    color: #0F171A !important;
+    border: 1.5px solid #D8DFD9 !important;
+    border-radius: 13px !important;
+    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+    font-family: inherit !important;
+    outline: none !important;
+  }
+  .modal-body input:focus, .modal-body textarea:focus, .modal-body select:focus {
+    border-color: #063B47 !important;
+    background: #FFFFFF !important;
+  }
+  .lib-chip-row {
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+  }
+  .lib-pill, .lib-add-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+  .lib-add-btn {
+    border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+
+
+/* ===== v8.3 Luxury UI Motion Pack (Mirrors Android Jetpack Compose) ===== */
+:root {
+  --ease-spring-v83: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --ease-lux-v83: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo-v83: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes staggerRiseV83 {
+  0% { opacity: 0; transform: translateY(24px) scale(0.95); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cardSweepV83 {
+  from { transform: translateX(120%); }
+  to { transform: translateX(-120%); }
+}
+@keyframes iconPopV83 {
+  0% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.2) rotate(-8deg); }
+  100% { transform: scale(1.06) rotate(0deg); }
+}
+@keyframes haloBreatheV83 {
+  0%, 100% { box-shadow: 0 4px 12px rgba(6,59,71,0.18); }
+  50% { box-shadow: 0 6px 20px rgba(201,162,75,0.48); }
+}
+@keyframes irisExpandV83 {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.9; }
+  55% { transform: translate(-50%, -50%) scale(44); opacity: 0.82; }
+  100% { transform: translate(-50%, -50%) scale(52); opacity: 0; }
+}
+@keyframes goldShimmerV83 {
+  0%, 52% { left: -80%; }
+  88%, 100% { left: 150%; }
+}
+@keyframes shakeErrorV83 {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes drawCheckV83 {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes screenEnterRightV83 {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes screenEnterFadeV83 {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hub-card-v83 {
+  position: relative;
+  overflow: hidden;
+  transition: transform 240ms var(--ease-spring-v83), box-shadow 220ms ease, border-color 220ms ease, background 220ms ease !important;
+}
+.hub-card-v83::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(201,162,75,0.34) 50%, transparent 78%);
+  transform: translateX(120%);
+  pointer-events: none;
+}
+.hub-card-v83:active { transform: scale(0.955); }
+.hub-card-v83.launching {
+  transform: scale(0.955) !important;
+  border-color: #C9A24B !important;
+  background: #FFFCF4 !important;
+  box-shadow: 0 0 0 3px rgba(201,162,75,0.34), 0 12px 26px rgba(6,59,71,0.18) !important;
+}
+.hub-card-v83.launching::after {
+  animation: cardSweepV83 420ms ease-out forwards;
+}
+.hub-card-v83.launching .hub-card-ico {
+  animation: iconPopV83 420ms var(--ease-spring-v83) forwards;
+}
+.hub-card-v83.launching .hub-card-chev {
+  transform: translateX(-7px) scale(1.25);
+  transition: transform 240ms var(--ease-spring-v83);
+}
+.home-hub-v83:not(.hub-hide) .hub-card-v83 {
+  animation: staggerRiseV83 520ms var(--ease-lux-v83) both;
+}
+.home-hub-v83:not(.hub-hide) .hub-card-v83:nth-child(1) { animation-delay: 40ms; }
+.home-hub-v83:not(.hub-hide) .hub-card-v83:nth-child(2) { animation-delay: 130ms; }
+.home-hub-v83:not(.hub-hide) .hub-card-v83:nth-child(3) { animation-delay: 220ms; }
+.home-hub-v83:not(.hub-hide) .hub-card-v83:nth-child(1) .hub-card-ico {
+  animation: haloBreatheV83 3.4s infinite ease-in-out;
+}
+
+.motion-iris-v83 {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #C9A24B 0%, #095160 45%, #063B47 100%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+.motion-iris-v83.expand {
+  animation: irisExpandV83 560ms var(--ease-expo-v83) forwards;
+}
+
+/* Shimmer on bottom center Save & Export button */
+#navSave {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-spring-v83);
+}
+#navSave:active { transform: scale(0.93); }
+#navSave::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -80%;
+  width: 48%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.58) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  animation: goldShimmerV83 3.1s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Smooth modal spring entrance */
+.modal-bg:not(.hidden) {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-bg:not(.hidden) .modal-card {
+  animation: staggerRiseV83 340ms var(--ease-spring-v83) both;
+}
+
+/* Validation horizontal shake */
+.shake-now-v83 {
+  animation: shakeErrorV83 420ms ease-in-out !important;
+  border-color: #C0392B !important;
+}
+
+/* Screen enter animations */
+.tab-panel.active.enter-lib { animation: screenEnterRightV83 380ms var(--ease-expo-v83) both; }
+.tab-panel.active.enter-info,
+.tab-panel.active.enter-q,
+.tab-panel.active.enter-paper { animation: screenEnterFadeV83 360ms var(--ease-lux-v83) both; }
+
+/* Animated SVG Checkmark Overlay */
+.success-check-v83 {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 32, 39, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.success-check-v83.show { opacity: 1; pointer-events: auto; }
+.success-check-v83 .ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #095160, #063B47);
+  border: 3px solid #C9A24B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 12px rgba(201,162,75,0.2), 0 18px 36px rgba(0,0,0,0.35);
+  transform: scale(0.45);
+  transition: transform 380ms var(--ease-spring-v83);
+}
+.success-check-v83.show .ring { transform: scale(1); }
+.success-check-v83 path {
+  stroke: #E8CF8A;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+}
+.success-check-v83.show path { animation: drawCheckV83 480ms 120ms var(--ease-lux-v83) forwards; }
+.success-check-v83 .lbl {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-card-v83, #navSave::after, .motion-iris-v83 { animation: none !important; transition: none !important; }
+}
+
+/* Smooth 60fps image drag/resize GPU layer hints */
+.a4-q-img.movable, .a4-img-wrap {
+  touch-action: none;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* v8.3 Luxury الرئيسية pill + Share/Support modals polish */
+.inner-btn-home, #innerBtnHomeV83 {
+  background: linear-gradient(135deg, #FAF3E1 0%, #F2E4BC 100%) !important;
+  color: #063B47 !important;
+  border: 1.5px solid #C9A24B !important;
+  box-shadow: 0 4px 12px rgba(6,59,71,0.2) !important;
+  font-weight: 800 !important;
+}
+#shareModal .modal-card, #supportModal .modal-card {
+  border: 1.2px solid rgba(201,162,75,0.65) !important;
+  border-radius: 26px !important;
+  overflow: hidden !important;
+  box-shadow: 0 22px 48px rgba(0,0,0,0.34) !important;
+}
+#shareModal .modal-head, #supportModal .modal-head {
+  background: linear-gradient(90deg, #063B47, #095160) !important;
+  color: #FFFFFF !important;
+  border-bottom: 2.5px solid #C9A24B !important;
+}
 </style>
 </head>
 <body>
@@ -876,7 +1275,7 @@
   <div>
     <div class="splash-title">اسئلتي</div>
     <div class="splash-sub" style="color:#FFFFFF;font-size:14px;margin-top:4px;font-weight:700">هلا في تطبيق اسئلتي</div>
-    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.2</div>
+    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.3</div>
   </div>
 </div>
 
@@ -993,27 +1392,121 @@
 
   <div id="updBanner" class="upd-banner hidden"><span id="updBannerText"></span><button class="btn sm" style="background:#F4B400;color:#0F172A" onclick="location.reload(true)">تحديث</button></div>
 
-  <!-- ===== تبويب 0: مكتبتي اليومية (مطابق للأندرويد v8.2) ===== -->
-  <section id="paneLibrary" class="hidden">
-    <div class="card" style="background:linear-gradient(135deg,#0B4F5E,#073945);color:#fff;margin-bottom:10px">
-      <div style="font-weight:800;font-size:14px;margin-bottom:4px">📚 مكتبتي اليومية للأسئلة والأجوبة</div>
-      <div style="font-size:11.5px;opacity:.92;line-height:1.5">اعزل كل مادة وفصولها وحد، واحفظ أسئلتك وأجوبتها هنا، ومن تحتاج أي سؤال اضغط عليه حتى ينضاف مباشرة لورقة الامتحان وتقدر تعدّل عليه بحرية.</div>
+  
+<!-- ===== الصفحة الرئيسية الفاخرة v8.3 ===== -->
+<div id="homeHubV83" class="home-hub-v83">
+  <div class="hub-hero-v83">
+    <div class="hub-hero-row">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="hub-logo-box" onclick="openAppLockSetup()" title="قفل التطبيق">أ</div>
+        <div>
+          <div style="font-size:23px;font-weight:900">اسئلتي</div>
+          <div style="font-size:12px;opacity:.88">هلا في تطبيق اسئلتي • v8.3</div>
+        </div>
+      </div>
+      <button onclick="openPaywall()" style="background:rgba(201,162,75,.22);border:1px solid #C9A24B;color:#FDE68A;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer">الاشتراك</button>
     </div>
-    <div class="card">
-      <div class="between" style="margin-bottom:6px">
-        <strong style="font-size:12px">المواد</strong>
-        <button class="btn outline sm" onclick="libAddSubject()">+ مادة</button>
+    <div style="height:1px;background:rgba(201,162,75,.5);margin:14px 0 10px"></div>
+    <div style="font-size:13px;opacity:.92;font-weight:600">اختر القسم للبدء بإعداد امتحانك</div>
+  </div>
+  <div class="hub-cards-wrap">
+    <button class="hub-card-v83" onclick="openFromHomeV83('library')">
+      <div class="hub-card-ico gold">📚</div>
+      <div>
+        <div class="hub-card-title">مكتبتي اليومية</div>
+        <div class="hub-card-sub">تصفح وإدارة بنك الأسئلة الخاص بك</div>
       </div>
+      <div class="hub-card-chev">‹</div>
+    </button>
+    <button class="hub-card-v83" onclick="openFromHomeV83('info')">
+      <div class="hub-card-ico teal">📋</div>
+      <div>
+        <div class="hub-card-title">معلومات الامتحان</div>
+        <div class="hub-card-sub">تحديد الصف والمادة وتفاصيل الاختبار</div>
+      </div>
+      <div class="hub-card-chev">‹</div>
+    </button>
+    <button class="hub-card-v83" onclick="openFromHomeV83('questions')">
+      <div class="hub-card-ico gold">✍️</div>
+      <div>
+        <div class="hub-card-title">الأسئلة والأجوبة</div>
+        <div class="hub-card-sub">إنشاء وتعديل الأسئلة والفروع والمعادلات</div>
+      </div>
+      <div class="hub-card-chev">‹</div>
+    </button>
+  </div>
+</div>
+
+<!-- ===== شريط التنقل الداخلي الفاخر v8.3 ===== -->
+<div id="innerBarV83" class="inner-bar-v83 hidden">
+  <button class="inner-pill-home" onclick="goHomeV83()">⌂ الرئيسية</button>
+  <span id="innerBarTitleV83" class="inner-bar-title">معلومات الامتحان</span>
+  <button id="innerBtnPreviewV83" class="inner-pill-preview" onclick="openFromHomeV83('paper')">معاينة الورقة</button>
+  <button id="innerBtnBackV83" class="inner-pill-back hidden" onclick="backFromPaperV83()">→ رجوع</button>
+</div>
+
+<!-- ===== نافذة اختيار مصدر الصورة (المعرض / الكاميرا) v8.3 ===== -->
+<div id="imgSourceModalV83" class="img-src-overlay hidden" onclick="if(event.target===this) closeImgSourceV83()">
+  <div class="img-src-card">
+    <div class="sheet-head-v83" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div id="imgSrcTitleV83" style="font-size:16px;font-weight:900">إضافة صورة</div>
+        <div style="font-size:11px;opacity:.82">اختر مصدر الصورة</div>
+      </div>
+      <button onclick="closeImgSourceV83()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div class="img-src-body">
+      <button class="img-src-btn" onclick="triggerImgSourceV83(false)">
+        <div class="hub-card-ico teal" style="width:42px;height:42px;font-size:20px;border-radius:12px">🖼️</div>
+        <div>
+          <div style="font-weight:900;color:#0F171A;font-size:14px">من المعرض</div>
+          <div style="font-size:11px;color:#566870">اختر صورة جاهزة من جهازك</div>
+        </div>
+      </button>
+      <button class="img-src-btn" onclick="triggerImgSourceV83(true)">
+        <div class="hub-card-ico gold" style="width:42px;height:42px;font-size:20px;border-radius:12px">📷</div>
+        <div>
+          <div style="font-weight:900;color:#0F171A;font-size:14px">من الكاميرا</div>
+          <div style="font-size:11px;color:#566870">التقط صورة مباشرة للسؤال أو الجواب</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== نافذة الكاميرا المباشرة v8.3 ===== -->
+<div id="liveCamModalV83" class="img-src-overlay hidden">
+  <div class="img-src-card" style="max-width:380px">
+    <div class="sheet-head-v83" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:15px;font-weight:900">التقاط صورة بالكاميرا</div>
+      <button type="button" onclick="closeLiveCamV83()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div style="background:#000;position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <video id="liveCamVideoV83" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+    </div>
+    <div style="padding:14px;display:flex;gap:10px;background:#fff">
+      <button type="button" onclick="snapLiveCamV83()" style="flex:1;background:#C9A24B;color:#063B47;border:none;border-radius:14px;padding:11px;font-weight:900;font-size:14px;cursor:pointer">📷 التقاط الصورة</button>
+      <button type="button" onclick="closeLiveCamV83()" style="background:#ECEFE9;color:#0F171A;border:1px solid #E2E6E0;border-radius:14px;padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== تبويب 0: مكتبتي اليومية (مطابق للأندرويد v8.3) ===== -->
+  <section id="paneLibrary" class="hidden">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:linear-gradient(135deg,#FAF3E1,#F5ECD1);border:1.5px solid #C9A24B;border-radius:16px;padding:12px 16px;text-align:center;box-shadow:0 3px 10px rgba(6,59,71,.06)">
+        <span style="color:#063B47;font-size:13.5px;font-weight:900;letter-spacing:.1px">رتّب أسئلة دروسك هنا وجهّز امتحانك بثوانٍ</span>
+      </div>
+      <button type="button" onclick="libOpenAddModal()" style="width:100%;background:#063B47;color:#FDE68A;border:1.5px solid #C9A24B;border-radius:14px;padding:11px;font-weight:900;font-size:14px;cursor:pointer">+ إضافة سؤال للمكتبة</button>
+    </div>
+    <div class="card" style="margin-top:12px;border-radius:18px;border:1px solid #E2E6E0;box-shadow:0 4px 14px rgba(6,59,71,.06)">
+      <div style="font-size:14px;font-weight:900;color:#0F171A;margin-bottom:10px">المواد الدراسية</div>
       <div id="libSubjectsRow" class="lib-chip-row"></div>
-      <div class="between" style="margin:6px 0">
-        <strong style="font-size:12px">الفصول / الوحدات</strong>
-        <button class="btn outline sm" onclick="libAddChapter()">+ فصل</button>
-      </div>
+    </div>
+    <div class="card" style="margin-top:10px;border-radius:18px;border:1px solid #E2E6E0;box-shadow:0 4px 14px rgba(6,59,71,.06)">
+      <div style="font-size:14px;font-weight:900;color:#0F171A;margin-bottom:10px">الفصول والوحدات</div>
       <div id="libChaptersRow" class="lib-chip-row"></div>
-      <div style="display:flex;gap:6px;margin-top:8px">
-        <input id="libSearch" type="text" placeholder="ابحث داخل المكتبة..." oninput="renderLibrary()" style="flex:1">
-        <button class="btn teal sm" onclick="libOpenAddModal()">+ سؤال للمكتبة</button>
-      </div>
     </div>
     <div id="libItemsList" style="margin-top:10px;padding-bottom:76px"></div>
     <div id="libStickyBar" class="hidden" style="position:fixed;bottom:74px;left:12px;right:12px;max-width:480px;margin:0 auto;background:#0B4F5E;color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,0.22);z-index:40">
@@ -1033,10 +1526,9 @@
         <div class="row">
           <img id="logoThumb" class="hidden" style="width:40px;height:40px;object-fit:contain;border-radius:6px;border:1px solid var(--border)">
           <button id="btnDelLogo" class="btn danger sm hidden" onclick="removeLogo()">🗑️</button>
-          <label class="btn outline sm" style="margin:0;cursor:pointer">
+          <button type="button" class="btn outline sm" style="margin:0;cursor:pointer" onclick="openLogoPickerV83()">
             🖼️ <span id="lblAddImg">إضافة صورة</span>
-            <input type="file" accept="image/*" class="hidden" onchange="pickLogo(this)">
-          </label>
+          </button>
         </div>
       </div>
       <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;gap:6px">
@@ -1144,6 +1636,7 @@
         <button class="btn outline sm" onclick="changePaperZoom(-0.1)">−</button>
         <strong id="paperZoomLabel" style="font-size:11.5px;min-width:38px;text-align:center">100%</strong>
         <button class="btn outline sm" onclick="changePaperZoom(0.1)">+</button>
+        <button class="btn outline sm" title="تدوير الصورة المختارة 90°" onclick="rotateSelectedImgV83()">↻ تدوير</button>
         <button class="btn outline sm" title="إعادة ضبط" onclick="resetPaperView()">🔄</button>
       </div>
     </div>
@@ -1291,7 +1784,7 @@
   <div class="modal">
     <div class="modal-head">
       <div>
-        <h3>صدّر أسئلتك بكل سهولة (v8.2)</h3>
+        <h3>صدّر أسئلتك بكل سهولة (v8.3)</h3>
         <small id="subHeaderPlan">تجربة مجانية</small>
       </div>
       <button class="icon-x" onclick="closeModal('subModal')">✕</button>
@@ -2294,7 +2787,7 @@ function renderQuestions() {
       <div>
         <label class="field-label">صورة / رسم في السؤال (اختياري)</label>
         <div class="img-ctrl">
-          <label class="btn outline sm" style="margin:0;cursor:pointer">🖼️ اختيار صورة<input type="file" accept="image/*" class="hidden" onchange="pickImg(${selectedQ},'imageData',this)"></label>
+          <button type="button" class="btn outline sm" style="margin:0;cursor:pointer" onclick="openQImgPickerV83(${selectedQ},'imageData','صورة السؤال')">🖼️ صورة السؤال</button>
           ${q.imageData ? `
             <button class="btn outline sm" onclick="zoomImg(${selectedQ},'imageScale',0.15)">+</button>
             <strong style="font-size:12px">${Math.round((q.imageScale||1)*100)}%</strong>
@@ -2317,7 +2810,7 @@ function renderQuestions() {
         <textarea placeholder="الجواب النموذجي (اختياري)..." oninput="exam.questions[${selectedQ}].modelAnswer=this.value;document.getElementById('qPrevAns').innerHTML=formatRichText(this.value)||'';persistExamLocal()">${escHtml(q.modelAnswer)}</textarea>
         <div id="qPrevAns" class="eq-preview-box ${q.modelAnswer?'':'hidden'}">${formatRichText(q.modelAnswer)}</div>
         <div class="img-ctrl" style="margin-top:6px">
-          <label class="btn outline sm" style="margin:0;cursor:pointer">🖼️ صورة الجواب<input type="file" accept="image/*" class="hidden" onchange="pickImg(${selectedQ},'modelAnswerImageData',this)"></label>
+          <button type="button" class="btn outline sm" style="margin:0;cursor:pointer" onclick="openQImgPickerV83(${selectedQ},'modelAnswerImageData','صورة الجواب النموذجي')">🖼️ صورة الجواب</button>
           ${q.modelAnswerImageData ? `
             <button class="btn outline sm" onclick="zoomImg(${selectedQ},'modelAnswerImageScale',0.15)">+</button>
             <strong style="font-size:12px">${Math.round((q.modelAnswerImageScale||1)*100)}%</strong>
@@ -2351,7 +2844,7 @@ function renderQuestions() {
           <textarea placeholder="نص الفرع..." oninput="exam.questions[${selectedQ}].branches[${bi}].text=this.value;document.getElementById('bPrevTxt_${bi}').innerHTML=formatRichText(this.value)||'';persistExamLocal()">${escHtml(b.text)}</textarea>
           <div id="bPrevTxt_${bi}" class="eq-preview-box ${b.text?'':'hidden'}">${formatRichText(b.text)}</div>
           <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
-            <label class="btn outline sm" style="margin:0;cursor:pointer">🖼️ صورة الفرع<input type="file" accept="image/*" class="hidden" onchange="pickBranchImg(${selectedQ},${bi},'imageData',this)"></label>
+            <button type="button" class="btn outline sm" style="margin:0;cursor:pointer" onclick="openBImgPickerV83(${selectedQ},${bi},'imageData','صورة الفرع')">🖼️ صورة الفرع</button>
             ${b.imageData ? `
               <button class="btn outline sm" onclick="zoomBranchImg(${selectedQ},${bi},'imageScale',0.15)">+</button>
               <strong style="font-size:11px">${Math.round((b.imageScale||1)*100)}%</strong>
@@ -2369,7 +2862,7 @@ function renderQuestions() {
           <textarea placeholder="الجواب النموذجي للفرع..." oninput="exam.questions[${selectedQ}].branches[${bi}].modelAnswer=this.value;document.getElementById('bPrevAns_${bi}').innerHTML=formatRichText(this.value)||'';persistExamLocal()">${escHtml(b.modelAnswer)}</textarea>
           <div id="bPrevAns_${bi}" class="eq-preview-box ${b.modelAnswer?'':'hidden'}">${formatRichText(b.modelAnswer)}</div>
           <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
-            <label class="btn outline sm" style="margin:0;cursor:pointer">🖼️ صورة جواب الفرع<input type="file" accept="image/*" class="hidden" onchange="pickBranchImg(${selectedQ},${bi},'modelAnswerImageData',this)"></label>
+            <button type="button" class="btn outline sm" style="margin:0;cursor:pointer" onclick="openBImgPickerV83(${selectedQ},${bi},'modelAnswerImageData','صورة جواب الفرع')">🖼️ صورة جواب الفرع</button>
             ${b.modelAnswerImageData ? `
               <button class="btn outline sm" onclick="zoomBranchImg(${selectedQ},${bi},'modelAnswerImageScale',0.15)">+</button>
               <strong style="font-size:11px">${Math.round((b.modelAnswerImageScale||1)*100)}%</strong>
@@ -2645,7 +3138,15 @@ function renderPaper() {
     `).join("") || `<p style="text-align:center;color:#64748B">لا توجد أجوبة نموذجية مضافة بعد.</p>`;
     stack.innerHTML = `<div class="a4-sheet answers-sheet" dir="${s.direction === 'LTR' ? 'ltr' : 'rtl'}">${body}</div>`;
     applyPaperScale();
-    bindPaperImageDragging();
+    document.querySelectorAll('.a4-q-img').forEach(el => {
+    const qi = parseInt(el.dataset.qi, 10);
+    const k = el.dataset.imgKind;
+    const qq = exam.questions[qi];
+    if (!qq) return;
+    const deg = Number(k === "ans" ? qq.modelAnswerImageRotationDeg : qq.imageRotationDeg) || 0;
+    if (deg) el.style.transform = `rotate(${deg}deg)`;
+  });
+  bindPaperImageDragging();
     return;
   }
 
@@ -3165,6 +3666,27 @@ function nudgeImg(qi, kind, dx, dy) {
   if (activeTab === "paper") renderPaper();
   toast("تم تحريك الصورة ✓");
 }
+function rotateSelectedImgV83() {
+  const idx = (typeof selectedImgIdx === "number" && exam.questions[selectedImgIdx])
+    ? selectedImgIdx
+    : exam.questions.findIndex(q => previewMode === "answers" ? !!q.modelAnswerImageData : !!q.imageData);
+  if (idx < 0 || !exam.questions[idx]) { toast("أضف صورة أولاً ثم اضغط تدوير"); return; }
+  const q = exam.questions[idx];
+  if (previewMode === "answers") {
+    q.modelAnswerImageRotationDeg = ((Number(q.modelAnswerImageRotationDeg) || 0) + 90) % 360;
+  } else {
+    q.imageRotationDeg = ((Number(q.imageRotationDeg) || 0) + 90) % 360;
+  }
+  persistExamLocal();
+  if (typeof renderPaper === "function") {
+    renderPaper();
+    const deg = previewMode === "answers" ? (q.modelAnswerImageRotationDeg || 0) : (q.imageRotationDeg || 0);
+    document.querySelectorAll(`.a4-q-img[data-qi="${idx}"]`).forEach(el => {
+      el.style.transform = `rotate(${deg}deg)`;
+    });
+  }
+  toast("تم تدوير الصورة 90° ↻");
+}
 function toggleMoveImageMode() {
   const hasAny = previewMode === "answers"
     ? exam.questions.some(q => !!q.modelAnswerImageData || (q.branches || []).some(b => !!b.modelAnswerImageData))
@@ -3217,19 +3739,34 @@ function bindPaperImageDragging() {
       origX = Number(kind === "ans" ? q.modelAnswerImageOffsetX : q.imageOffsetX) || 0;
       origY = Number(kind === "ans" ? q.modelAnswerImageOffsetY : q.imageOffsetY) || 0;
     });
+    let rafId = 0, pendX = origX, pendY = origY;
+    const applyGpuPos = () => {
+      rafId = 0;
+      const wr = img.closest('.a4-img-wrap');
+      const tf = `translate3d(${pendX.toFixed(1)}px, ${pendY.toFixed(1)}px, 0)`;
+      if (wr) wr.style.transform = tf; else img.style.transform = tf;
+    };
     img.addEventListener("pointermove", (ev) => {
       if (!active) return;
       ev.preventDefault();
       const effScale = Math.max(0.4, autoFitZoom * paperZoom);
-      const nx = Math.max(-420, Math.min(420, Math.round(origX + (ev.clientX - startX) / effScale)));
-      const ny = Math.max(-620, Math.min(760, Math.round(origY + (ev.clientY - startY) / effScale)));
-      if (kind === "ans") { q.modelAnswerImageOffsetX = nx; q.modelAnswerImageOffsetY = ny; }
-      else { q.imageOffsetX = nx; q.imageOffsetY = ny; }
-      const wr = img.closest('.a4-img-wrap'); if (wr) wr.style.transform = `translate(${nx}px, ${ny}px)`; else img.style.transform = `translate(${nx}px, ${ny}px)`;
+      pendX = Math.max(-420, Math.min(420, origX + (ev.clientX - startX) / effScale));
+      pendY = Math.max(-620, Math.min(760, origY + (ev.clientY - startY) / effScale));
+      if (!rafId) rafId = requestAnimationFrame(applyGpuPos);
     });
     ["pointerup", "pointercancel"].forEach(evt => {
       img.addEventListener(evt, () => {
-        if (active) { active = false; persistExamLocal(); }
+        if (active) {
+          active = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          const fx = Math.round(pendX), fy = Math.round(pendY);
+          if (kind === "ans") { q.modelAnswerImageOffsetX = fx; q.modelAnswerImageOffsetY = fy; }
+          else { q.imageOffsetX = fx; q.imageOffsetY = fy; }
+          const wr = img.closest('.a4-img-wrap');
+          const tf = `translate3d(${fx}px, ${fy}px, 0)`;
+          if (wr) wr.style.transform = tf; else img.style.transform = tf;
+          persistExamLocal();
+        }
       });
     });
   });
@@ -3241,7 +3778,7 @@ async function checkIosUpdateBanner() {
     const f = (await res.json()).fields || {};
     const vc = fInt(f, "latestVersionCode", 0);
     const vn = fStr(f, "latestVersionName", "");
-    if (vc > 12) {
+    if (vc > 13) {
       const b = document.getElementById("updBanner");
       const t = document.getElementById("updBannerText");
       if (b && t) {
@@ -3410,10 +3947,10 @@ function eqCommitScriptBox() {
   box.classList.add("hidden");
 }
 
-/* ===== v8.2 iOS Daily Library (Subject / Chapter / Multi-Select / Import) ===== */
-const LIB_STORE_KEY = "asilati_library_v82";
-let libState = { subjects: ["رياضيات", "فيزياء", "كيمياء"], chapters: { "رياضيات": ["الفصل الأول"], "فيزياء": ["الفصل الأول"], "كيمياء": ["الفصل الأول"] }, items: [] };
-let libActiveSubj = "رياضيات", libActiveChap = "الكل", libSelectedIds = new Set(), libEditingId = null;
+/* ===== v8.3 iOS Daily Library (Subject / Chapter / Multi-Select / Import) ===== */
+const LIB_STORE_KEY = "asilati_library_v83";
+let libState = { subjects: [], chapters: {}, items: [] };
+let libActiveSubj = "", libActiveChap = "الكل", libSelectedIds = new Set(), libEditingId = null;
 
 function libLoad() {
   try {
@@ -3423,49 +3960,169 @@ function libLoad() {
       if (parsed && Array.isArray(parsed.items)) libState = parsed;
     }
   } catch (_) {}
-  if (!libState.subjects || !libState.subjects.length) libState.subjects = ["رياضيات", "فيزياء", "كيمياء"];
-  if (!libState.chapters) libState.chapters = {};
-  if (!libState.subjects.includes(libActiveSubj)) libActiveSubj = libState.subjects[0];
+  if (!Array.isArray(libState.subjects)) libState.subjects = [];
+  if (!libState.chapters || typeof libState.chapters !== "object") libState.chapters = {};
+  if (libState.subjects.length && !libState.subjects.includes(libActiveSubj)) libActiveSubj = libState.subjects[0];
+  if (!libState.subjects.length) libActiveSubj = "";
 }
 function libSave() { try { localStorage.setItem(LIB_STORE_KEY, JSON.stringify(libState)); } catch (_) {} }
-function libAddSubject() {
-  const name = (prompt("اسم المادة الجديدة:") || "").trim();
-  if (!name) return;
-  if (!libState.subjects.includes(name)) libState.subjects.push(name);
-  if (!libState.chapters[name]) libState.chapters[name] = ["الفصل الأول"];
-  libActiveSubj = name; libActiveChap = "الكل"; libSave(); renderLibrary();
+let _libNameModalCb = null;
+let _libNameModalMode = "";
+let _libActionTarget = null;
+let _libLpTimer = null;
+
+function libOpenNameModal(title, placeholder, initialVal, cb) {
+  _libNameModalCb = cb;
+  document.getElementById("libNameModalTitle").textContent = title;
+  const inp = document.getElementById("libNameModalInput");
+  inp.placeholder = placeholder || "اكتب الاسم هنا...";
+  inp.value = initialVal || "";
+  const err = document.getElementById("libNameModalErr");
+  err.style.display = "none";
+  err.textContent = "";
+  openModal("libNameModalV83");
+  setTimeout(() => inp.focus(), 120);
 }
-function libAddChapter() {
-  const name = (prompt(`اسم الفصل الجديد في مادة (${libActiveSubj}):`) || "").trim();
-  if (!name) return;
-  if (!libState.chapters[libActiveSubj]) libState.chapters[libActiveSubj] = [];
-  if (!libState.chapters[libActiveSubj].includes(name)) libState.chapters[libActiveSubj].push(name);
-  libActiveChap = name; libSave(); renderLibrary();
+function libConfirmNameModal() {
+  const val = (document.getElementById("libNameModalInput").value || "").trim();
+  const err = document.getElementById("libNameModalErr");
+  if (!val) {
+    err.textContent = "يرجى كتابة الاسم أولاً";
+    err.style.display = "block";
+    return;
+  }
+  if (typeof _libNameModalCb === "function") {
+    const errMsg = _libNameModalCb(val);
+    if (errMsg) {
+      err.textContent = errMsg;
+      err.style.display = "block";
+      return;
+    }
+  }
+  closeModal("libNameModalV83");
+  _libNameModalCb = null;
 }
+
+function libNorm(s) { return (s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+
+function libAddSubject(onAdded) {
+  libOpenNameModal("إضافة مادة جديدة", "مثال: الرياضيات، اللغة العربية...", "", (name) => {
+    if (libState.subjects.some(x => libNorm(x) === libNorm(name))) {
+      return "هذه المادة موجودة مسبقاً";
+    }
+    libState.subjects.push(name);
+    if (!libState.chapters[name]) libState.chapters[name] = [];
+    libActiveSubj = name; libActiveChap = "الكل"; libSave(); renderLibrary();
+    if (typeof onAdded === "function") onAdded(name);
+    return null;
+  });
+}
+function libAddChapter(forSubj, onAdded) {
+  const targetSubj = forSubj || libActiveSubj;
+  if (!targetSubj) {
+    toast("أضف مادة أولاً");
+    libAddSubject();
+    return;
+  }
+  libOpenNameModal(`إضافة فصل (${targetSubj})`, "مثال: الفصل الأول...", "", (name) => {
+    if (!libState.chapters[targetSubj]) libState.chapters[targetSubj] = [];
+    if (libState.chapters[targetSubj].some(x => libNorm(x) === libNorm(name))) {
+      return "هذا الفصل موجود مسبقاً في نفس المادة";
+    }
+    libState.chapters[targetSubj].push(name);
+    libActiveSubj = targetSubj; libActiveChap = name; libSave(); renderLibrary();
+    if (typeof onAdded === "function") onAdded(name);
+    return null;
+  });
+}
+
+let _libModalSubj = "";
+let _libModalChap = "";
+
+function libShowModalErr(msg) {
+  const el = document.getElementById("libModalErrMsg");
+  if (!el) return;
+  if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function libSyncPickerLabels() {
+  const st = document.getElementById("libSubjPickTxt");
+  const ct = document.getElementById("libChapPickTxt");
+  if (st) st.textContent = _libModalSubj || "اختر المادة";
+  if (ct) ct.textContent = _libModalChap || "اختر الفصل";
+}
+
+function libOpenLuxuryPicker(kind) {
+  const titleEl = document.getElementById("libLuxPickerTitle");
+  const bodyEl = document.getElementById("libLuxPickerBody");
+  if (!titleEl || !bodyEl) return;
+  libShowModalErr("");
+  if (kind === "subject") {
+    titleEl.textContent = "اختر المادة";
+    const subjs = libState.subjects || [];
+    let html = subjs.map(s => {
+      const safe = s.replace(/'/g, "\\'");
+      const active = s === _libModalSubj;
+      return `<button type="button" onclick="_libModalSubj='${safe}';_libModalChap=(libState.chapters['${safe}']||[])[0]||'';libSyncPickerLabels();closeModal('libLuxuryPickerModalV83')" style="width:100%;text-align:right;background:${active?'#E8F1F2':'#FFFFFF'};color:${active?'#063B47':'#0F171A'};border:1.5px solid ${active?'#063B47':'#E2E6E0'};border-radius:14px;padding:11px 14px;font-weight:800;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span>${escHtml(s)}</span>${active?'<span style="color:#C9A24B">✓</span>':''}</button>`;
+    }).join("");
+    const addLbl = subjs.length === 0 ? "+ إضافة مادة" : "+ إضافة مادة أخرى";
+    html += `<button type="button" onclick="closeModal('libLuxuryPickerModalV83');libAddSubject((n)=>{_libModalSubj=n;_libModalChap='';libSyncPickerLabels();})" style="width:100%;background:#063B47;color:#FDE68A;border:1.5px solid #C9A24B;border-radius:14px;padding:11px 14px;font-weight:900;font-size:13px;cursor:pointer;margin-top:4px">${addLbl}</button>`;
+    bodyEl.innerHTML = html;
+  } else {
+    if (!_libModalSubj) {
+      libShowModalErr("اختر أو أضف المادة أولاً");
+      return;
+    }
+    titleEl.textContent = `فصول مادة (${_libModalSubj})`;
+    const chaps = libState.chapters[_libModalSubj] || [];
+    let html = chaps.map(c => {
+      const safe = c.replace(/'/g, "\\'");
+      const active = c === _libModalChap;
+      return `<button type="button" onclick="_libModalChap='${safe}';libSyncPickerLabels();closeModal('libLuxuryPickerModalV83')" style="width:100%;text-align:right;background:${active?'#FAF3E1':'#FFFFFF'};color:${active?'#063B47':'#0F171A'};border:1.5px solid ${active?'#C9A24B':'#E2E6E0'};border-radius:14px;padding:11px 14px;font-weight:800;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span>${escHtml(c)}</span>${active?'<span style="color:#C9A24B">✓</span>':''}</button>`;
+    }).join("");
+    if (chaps.length === 0) {
+      html += `<div style="text-align:center;color:#566870;font-size:12.5px;padding:8px">لا توجد فصول مضافة لهذه المادة بعد</div>`;
+    }
+    const addLbl = chaps.length === 0 ? "+ إضافة فصل" : "+ إضافة فصل آخر";
+    html += `<button type="button" onclick="closeModal('libLuxuryPickerModalV83');libAddChapter(_libModalSubj,(nc)=>{_libModalChap=nc;libSyncPickerLabels();})" style="width:100%;background:#063B47;color:#FDE68A;border:1.5px solid #C9A24B;border-radius:14px;padding:11px 14px;font-weight:900;font-size:13px;cursor:pointer;margin-top:4px">${addLbl}</button>`;
+    bodyEl.innerHTML = html;
+  }
+  openModal("libLuxuryPickerModalV83");
+}
+
 function libOpenAddModal(editId) {
   libEditingId = editId || null;
+  libShowModalErr("");
   document.getElementById("libModalTitle").textContent = editId ? "تعديل سؤال في المكتبة" : "إضافة سؤال إلى المكتبة";
   if (editId) {
     const it = libState.items.find(x => x.id === editId);
     if (!it) return;
-    document.getElementById("libItemSubj").value = it.subject || libActiveSubj;
-    document.getElementById("libItemChap").value = it.chapter || "الفصل الأول";
+    _libModalSubj = it.subject || libActiveSubj || "";
+    _libModalChap = it.chapter || "";
     document.getElementById("libItemQ").value = it.question || "";
     document.getElementById("libItemA").value = it.answer || "";
   } else {
-    document.getElementById("libItemSubj").value = libActiveSubj;
-    document.getElementById("libItemChap").value = libActiveChap === "الكل" ? "الفصل الأول" : libActiveChap;
+    _libModalSubj = libActiveSubj || (libState.subjects[0] || "");
+    const chs = _libModalSubj ? (libState.chapters[_libModalSubj] || []) : [];
+    _libModalChap = (libActiveChap && libActiveChap !== "الكل" && chs.includes(libActiveChap)) ? libActiveChap : (chs[0] || "");
     document.getElementById("libItemQ").value = "";
     document.getElementById("libItemA").value = "";
   }
+  libSyncPickerLabels();
   openModal("libAddModal");
 }
+
 function libSaveItemFromModal() {
-  const subj = document.getElementById("libItemSubj").value.trim() || libActiveSubj;
-  const chap = document.getElementById("libItemChap").value.trim() || "الفصل الأول";
+  const subj = (_libModalSubj || "").trim();
+  const chap = (_libModalChap || "").trim();
   const q = document.getElementById("libItemQ").value.trim();
   const a = document.getElementById("libItemA").value.trim();
-  if (!q) { toast("اكتب نص السؤال أولاً"); return; }
+  if (!subj) { libShowModalErr("اختر أو أضف المادة أولاً"); return; }
+  if (!chap) { libShowModalErr("أضف الفصل أولاً"); return; }
+  if (!q) { libShowModalErr("اكتب نص السؤال أولاً"); return; }
+  libShowModalErr("");
   if (!libState.subjects.includes(subj)) libState.subjects.push(subj);
   if (!libState.chapters[subj]) libState.chapters[subj] = [];
   if (!libState.chapters[subj].includes(chap)) libState.chapters[subj].push(chap);
@@ -3477,15 +4134,79 @@ function libSaveItemFromModal() {
   }
   libActiveSubj = subj; libSave(); closeModal("libAddModal"); renderLibrary(); toast("تم الحفظ في المكتبة ✓");
 }
+
 function libSaveCurrentQuestion() {
   const cur = exam.questions[selectedQ];
   if (!cur || !cur.text.trim()) { toast("اكتب نص السؤال أولاً"); return; }
   const subj = (exam.info && exam.info.subject) ? exam.info.subject.trim() : libActiveSubj;
+  if (!subj) { toast("أضف مادة في المكتبة أولاً"); return; }
   if (!libState.subjects.includes(subj)) libState.subjects.push(subj);
-  if (!libState.chapters[subj]) libState.chapters[subj] = ["الفصل الأول"];
-  libState.items.unshift({ id: "lib_" + Date.now(), subject: subj, chapter: "الفصل الأول", question: cur.text, answer: cur.modelAnswer || "" });
+  if (!libState.chapters[subj]) libState.chapters[subj] = ["عام"];
+  const chap = libState.chapters[subj][0] || "عام";
+  libState.items.unshift({ id: "lib_" + Date.now(), subject: subj, chapter: chap, question: cur.text, answer: cur.modelAnswer || "" });
   libSave(); toast("تم حفظ السؤال في مكتبتك ✓");
 }
+
+function libStartLp(type, name) {
+  clearTimeout(_libLpTimer);
+  _libLpTimer = setTimeout(() => {
+    _libActionTarget = { type, name };
+    document.getElementById("libPillActionTitle").textContent = type === "subject" ? `مادة: ${name}` : `فصل: ${name}`;
+    openModal("libPillActionModalV83");
+  }, 500);
+}
+function libCancelLp() { clearTimeout(_libLpTimer); }
+function libRenameFromAction() {
+  const t = _libActionTarget;
+  closeModal("libPillActionModalV83");
+  if (!t) return;
+  if (t.type === "subject") {
+    libOpenNameModal("تعديل اسم المادة", "الاسم الجديد", t.name, (newName) => {
+      if (libNorm(newName) !== libNorm(t.name) && libState.subjects.some(x => libNorm(x) === libNorm(newName))) {
+        return "هذه المادة موجودة مسبقاً";
+      }
+      libState.subjects = libState.subjects.map(x => x === t.name ? newName : x);
+      libState.chapters[newName] = libState.chapters[t.name] || [];
+      if (newName !== t.name) delete libState.chapters[t.name];
+      libState.items.forEach(it => { if (it.subject === t.name) it.subject = newName; });
+      if (libActiveSubj === t.name) libActiveSubj = newName;
+      libSave(); renderLibrary(); toast("تم تعديل اسم المادة ✓");
+      return null;
+    });
+  } else {
+    libOpenNameModal("تعديل اسم الفصل", "الاسم الجديد", t.name, (newName) => {
+      const list = libState.chapters[libActiveSubj] || [];
+      if (libNorm(newName) !== libNorm(t.name) && list.some(x => libNorm(x) === libNorm(newName))) {
+        return "هذا الفصل موجود مسبقاً في نفس المادة";
+      }
+      libState.chapters[libActiveSubj] = list.map(x => x === t.name ? newName : x);
+      libState.items.forEach(it => { if (it.subject === libActiveSubj && it.chapter === t.name) it.chapter = newName; });
+      if (libActiveChap === t.name) libActiveChap = newName;
+      libSave(); renderLibrary(); toast("تم تعديل اسم الفصل ✓");
+      return null;
+    });
+  }
+}
+function libDeleteFromAction() {
+  const t = _libActionTarget;
+  closeModal("libPillActionModalV83");
+  if (!t) return;
+  if (t.type === "subject") {
+    libState.subjects = libState.subjects.filter(x => x !== t.name);
+    delete libState.chapters[t.name];
+    libState.items = libState.items.filter(it => it.subject !== t.name);
+    libActiveSubj = libState.subjects[0] || "";
+    libActiveChap = "الكل";
+    toast("تم حذف المادة بالكامل");
+  } else {
+    libState.chapters[libActiveSubj] = (libState.chapters[libActiveSubj] || []).filter(x => x !== t.name);
+    libState.items = libState.items.filter(it => !(it.subject === libActiveSubj && it.chapter === t.name));
+    if (libActiveChap === t.name) libActiveChap = "الكل";
+    toast("تم حذف الفصل بالكامل");
+  }
+  libSave(); renderLibrary();
+}
+
 function libDeleteItem(id) {
   libState.items = libState.items.filter(x => x.id !== id);
   libSelectedIds.delete(id); libSave(); renderLibrary();
@@ -3534,12 +4255,31 @@ function renderLibrary() {
   const lr = document.getElementById("libItemsList");
   const bar = document.getElementById("libStickyBar");
   if (!sr || !cr || !lr) return;
-  sr.innerHTML = libState.subjects.map(s => `<button class="lib-pill ${s===libActiveSubj?'active':''}" onclick="libActiveSubj='${s.replace(/'/g,"\'")}';libActiveChap='الكل';renderLibrary()">${escHtml(s)}</button>`).join("");
-  const chaps = ["الكل", ...(libState.chapters[libActiveSubj] || ["الفصل الأول"])];
-  cr.innerHTML = chaps.map(c => `<button class="lib-pill ${c===libActiveChap?'active':''}" onclick="libActiveChap='${c.replace(/'/g,"\'")}';renderLibrary()">${escHtml(c)}</button>`).join("");
+  const subjPills = libState.subjects.map(s => {
+    const safe = s.replace(/'/g,"\\'");
+    return `<button class="lib-pill ${s===libActiveSubj?'active':''}" onpointerdown="libStartLp('subject','${safe}')" onpointerup="libCancelLp()" onpointerleave="libCancelLp()" oncontextmenu="event.preventDefault();_libActionTarget={type:'subject',name:'${safe}'};document.getElementById('libPillActionTitle').textContent='مادة: ${safe}';openModal('libPillActionModalV83')" onclick="libActiveSubj='${safe}';libActiveChap='الكل';renderLibrary()">${escHtml(s)}</button>`;
+  }).join("");
+  const addSubjBtn = libState.subjects.length === 0
+    ? `<button type="button" class="lib-add-btn" onclick="libAddSubject()" style="background:#063B47;color:#fff;border:1.5px solid #C9A24B">+ إضافة مادة</button>`
+    : `<button type="button" class="lib-add-btn" onclick="libAddSubject()" style="background:#fff;color:#063B47;border:1px solid #063B47">+ إضافة مادة أخرى</button>`;
+  sr.innerHTML = subjPills + addSubjBtn;
+
+  const rawChaps = libActiveSubj ? (libState.chapters[libActiveSubj] || []) : [];
+  const chapPills = rawChaps.length
+    ? ["الكل", ...rawChaps].map(c => {
+        const safe = c.replace(/'/g,"\\'");
+        const lp = c === "الكل" ? "" : `onpointerdown="libStartLp('chapter','${safe}')" onpointerup="libCancelLp()" onpointerleave="libCancelLp()" oncontextmenu="event.preventDefault();_libActionTarget={type:'chapter',name:'${safe}'};document.getElementById('libPillActionTitle').textContent='فصل: ${safe}';openModal('libPillActionModalV83')"`;
+        return `<button class="lib-pill ${c===libActiveChap?'active':''}" ${lp} onclick="libActiveChap='${safe}';renderLibrary()">${escHtml(c)}</button>`;
+      }).join("")
+    : "";
+  const addChapBtn = rawChaps.length === 0
+    ? `<button type="button" class="lib-add-btn" onclick="libAddChapter()" style="background:#fff;color:#063B47;border:1px solid #063B47">+ إضافة فصل</button>`
+    : `<button type="button" class="lib-add-btn" onclick="libAddChapter()" style="background:#fff;color:#063B47;border:1px solid #063B47">+ إضافة فصل آخر</button>`;
+  cr.innerHTML = chapPills + addChapBtn;
+
   const list = libGetFiltered();
   if (!list.length) {
-    lr.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:24px">لا توجد أسئلة محفوظة في هذا الفصل بعد — اضغط «+ سؤال للمكتبة» للبدء.</div>`;
+    lr.innerHTML = `<div class="card" style="text-align:center;color:#566870;padding:28px 18px;border-radius:18px;border:1px solid #E2E6E0"><div style="font-size:28px;margin-bottom:6px">📖</div><div style="font-weight:900;color:#063B47;font-size:15px">مكتبتك جاهزة</div><div style="font-size:12px;margin-top:4px">${libState.subjects.length ? 'أضف فصلاً أو سؤالاً للبدء' : 'أضف مادة وفصل للبدء'}</div></div>`;
   } else {
     lr.innerHTML = list.map(it => {
       const sel = libSelectedIds.has(it.id);
@@ -3566,7 +4306,7 @@ function renderLibrary() {
   }
 }
 
-/* ===== v8.2 iOS Physics / Chemistry Symbol Tabs & Arrow Builder ===== */
+/* ===== v8.3 iOS Physics / Chemistry Symbol Tabs & Arrow Builder ===== */
 const IOS_PHYSICS_SYMS = ["λ","μ","ε₀","μ₀","Ω","ρ","θ","φ","Φ","ω","α","β","γ","τ","η","Δ","σ","ν","π","ℏ","∞","∝","≈","≡","≫","≪","°","→","⊥","∥","m/s","m/s²","N","J","W","V","A","C","F","H","T","Wb","Hz","Pa","eV","K","kg"];
 const IOS_CHEM_SYMS = ["(s)","(l)","(g)","(aq)","↑","↓","Δ","ΔH","ΔS","ΔG","ΔH°f","Kc","Kp","Keq","Ka","Kb","Ksp","pH","pOH","e⁻","H⁺","OH⁻","°C","atm","kJ/mol","mol/L","mol","M","L","mL","g","→","←","⇌"];
 let eqArrowKind = "fwd";
@@ -3618,7 +4358,7 @@ function initEqSymGrids() {
   }
 }
 
-/* ===== v8.2 iOS Multi-Image Selection & Free Width/Height Handles ===== */
+/* ===== v8.3 iOS Multi-Image Selection & Free Width/Height Handles ===== */
 let selectedImgIdx = 0;
 function selectPreviewImage(qi) {
   selectedImgIdx = qi;
@@ -3691,32 +4431,323 @@ document.addEventListener("DOMContentLoaded", () => {
   initEqSymGrids();
 });
 
+
+/* ===== Asilati v8.3 Home Hub + Image Source Picker + PIN Lockout ===== */
+let _lastWorkTabV83 = "questions";
+let _motionBusyV83 = false;
+let _successTimerV83 = null;
+function showSuccessCheckV83(msg) {
+  const ov = document.getElementById("successOverlayV83");
+  const lbl = document.getElementById("successLabelV83");
+  if (!ov) return;
+  if (lbl) lbl.textContent = msg || "تم الحفظ بنجاح!";
+  ov.classList.remove("show");
+  void ov.offsetWidth;
+  ov.classList.add("show");
+  clearTimeout(_successTimerV83);
+  _successTimerV83 = setTimeout(() => ov.classList.remove("show"), 1450);
+}
+function shakeElV83(el) {
+  if (!el) return;
+  el.classList.remove("shake-now-v83");
+  void el.offsetWidth;
+  el.classList.add("shake-now-v83");
+}
+function _applyOpenTabV83(tab) {
+  if (tab !== "paper") _lastWorkTabV83 = tab;
+  const hub = document.getElementById("homeHubV83");
+  const bar = document.getElementById("innerBarV83");
+  const titleEl = document.getElementById("innerBarTitleV83");
+  const prevBtn = document.getElementById("innerBtnPreviewV83");
+  const backBtn = document.getElementById("innerBtnBackV83");
+  if (hub) hub.classList.add("hub-hide");
+  if (bar) bar.classList.remove("hidden");
+  const titles = {
+    library: "مكتبتي اليومية",
+    info: "معلومات الامتحان",
+    questions: "الأسئلة والأجوبة",
+    paper: "معاينة الورقة"
+  };
+  if (titleEl) titleEl.textContent = titles[tab] || "اسئلتي";
+  if (prevBtn) prevBtn.classList.toggle("hidden", !(tab === "info" || tab === "questions"));
+  if (backBtn) backBtn.classList.toggle("hidden", tab !== "paper");
+  if (typeof switchTab === "function") switchTab(tab);
+  setTimeout(() => {
+    const cls = tab === "library" ? "enter-lib" : (tab === "info" ? "enter-info" : (tab === "questions" ? "enter-q" : "enter-paper"));
+    document.querySelectorAll(".tab-panel.active").forEach(p => {
+      p.classList.remove("enter-lib", "enter-info", "enter-q", "enter-paper");
+      void p.offsetWidth;
+      p.classList.add(cls);
+    });
+  }, 20);
+}
+function openFromHomeV83(tab) {
+  const hub = document.getElementById("homeHubV83");
+  const isFromHub = hub && !hub.classList.contains("hub-hide");
+  if (!isFromHub || tab === "paper") {
+    _applyOpenTabV83(tab);
+    return;
+  }
+  if (_motionBusyV83) return;
+  _motionBusyV83 = true;
+  const cardIdx = tab === "library" ? 0 : (tab === "info" ? 1 : 2);
+  const cards = hub.querySelectorAll(".hub-card-v83");
+  const card = cards[cardIdx];
+  const iris = document.getElementById("motionIrisV83");
+  if (card) card.classList.add("launching");
+  if (iris && card) {
+    const r = card.getBoundingClientRect();
+    iris.style.left = (r.left + r.width / 2) + "px";
+    iris.style.top = (r.top + r.height / 2) + "px";
+    iris.classList.remove("expand");
+    void iris.offsetWidth;
+    iris.classList.add("expand");
+  }
+  setTimeout(() => {
+    if (card) card.classList.remove("launching");
+    _applyOpenTabV83(tab);
+    _motionBusyV83 = false;
+  }, 240);
+}
+function backFromPaperV83() {
+  openFromHomeV83(_lastWorkTabV83 || "questions");
+}
+function goHomeV83() {
+  const hub = document.getElementById("homeHubV83");
+  const bar = document.getElementById("innerBarV83");
+  if (hub) hub.classList.remove("hub-hide");
+  if (bar) bar.classList.add("hidden");
+}
+let _pendingImgCbV83 = null;
+function openImgSourceV83(title, cb) {
+  _pendingImgCbV83 = cb;
+  const t = document.getElementById("imgSrcTitleV83");
+  if (t) t.textContent = title || "إضافة صورة";
+  const m = document.getElementById("imgSourceModalV83");
+  if (m) m.classList.remove("hidden");
+}
+
+function openLogoPickerV83() {
+  openImgSourceV83("شعار المدرسة / الوزارة", (dataUrl) => {
+    openCropModal(dataUrl, (cropped) => {
+      exam.info.logoData = cropped;
+      persistExamLocal();
+      loadInfoFields();
+      toast("تم إضافة الشعار ✓");
+    });
+  });
+}
+function openQImgPickerV83(qi, field, title) {
+  openImgSourceV83(title, (dataUrl) => {
+    openCropModal(dataUrl, (cropped) => {
+      pushUndo();
+      exam.questions[qi][field] = cropped;
+      persistExamLocal();
+      renderQuestions();
+      toast("تم تحديد واعتماد الصورة ✓");
+    });
+  });
+}
+function openBImgPickerV83(qi, bi, field, title) {
+  openImgSourceV83(title, (dataUrl) => {
+    openCropModal(dataUrl, (cropped) => {
+      pushUndo();
+      exam.questions[qi].branches[bi][field] = cropped;
+      persistExamLocal();
+      renderQuestions();
+      toast("تم إضافة صورة الفرع ✓");
+    });
+  });
+}
+
+function closeImgSourceV83() {
+  const m = document.getElementById("imgSourceModalV83");
+  if (m) m.classList.add("hidden");
+  _pendingImgCbV83 = null;
+}
+let _liveCamStreamV83 = null;
+let _liveCamCbV83 = null;
+function closeLiveCamV83() {
+  if (_liveCamStreamV83) {
+    _liveCamStreamV83.getTracks().forEach(t => t.stop());
+    _liveCamStreamV83 = null;
+  }
+  const v = document.getElementById("liveCamVideoV83");
+  if (v) v.srcObject = null;
+  const m = document.getElementById("liveCamModalV83");
+  if (m) m.classList.add("hidden");
+  _liveCamCbV83 = null;
+}
+function snapLiveCamV83() {
+  const v = document.getElementById("liveCamVideoV83");
+  const cb = _liveCamCbV83;
+  if (!v || !v.videoWidth) return;
+  const c = document.createElement("canvas");
+  c.width = v.videoWidth;
+  c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  const dataUrl = c.toDataURL("image/jpeg", 0.92);
+  closeLiveCamV83();
+  if (typeof cb === "function") cb(dataUrl);
+}
+function openFileFallbackV83(useCamera, cb) {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "image/*";
+  if (useCamera) inp.setAttribute("capture", "environment");
+  inp.onchange = () => {
+    const file = inp.files && inp.files[0];
+    if (!file || typeof cb !== "function") return;
+    const reader = new FileReader();
+    reader.onload = () => cb(reader.result);
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+async function triggerImgSourceV83(useCamera) {
+  const cb = _pendingImgCbV83;
+  closeImgSourceV83();
+  if (!useCamera) {
+    openFileFallbackV83(false, cb);
+    return;
+  }
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+      _liveCamStreamV83 = stream;
+      _liveCamCbV83 = cb;
+      const v = document.getElementById("liveCamVideoV83");
+      if (v) v.srcObject = stream;
+      const m = document.getElementById("liveCamModalV83");
+      if (m) m.classList.remove("hidden");
+      return;
+    } catch (e) {
+      // في حال عدم توفر إذن الكاميرا داخل المتصفح، نرجع لاختيار الملف كاحتياط
+    }
+  }
+  openFileFallbackV83(true, cb);
+}
+// PIN lockout check helper (5 wrong attempts -> 30s cooldown)
+function checkPinLockoutV83(isCorrect) {
+  const now = Date.now();
+  const until = parseInt(localStorage.getItem("asilati_ios_pin_lockout") || "0", 10);
+  if (now < until) return { allowed: false, remSec: Math.ceil((until - now) / 1000) };
+  if (isCorrect) {
+    localStorage.setItem("asilati_ios_pin_fails", "0");
+    localStorage.setItem("asilati_ios_pin_lockout", "0");
+    return { allowed: true, remSec: 0 };
+  }
+  const fails = parseInt(localStorage.getItem("asilati_ios_pin_fails") || "0", 10) + 1;
+  if (fails >= 5) {
+    localStorage.setItem("asilati_ios_pin_fails", "0");
+    localStorage.setItem("asilati_ios_pin_lockout", String(now + 30000));
+    return { allowed: false, remSec: 30 };
+  }
+  localStorage.setItem("asilati_ios_pin_fails", String(fails));
+  return { allowed: false, remSec: 0 };
+}
+// Emphasize center Save & Export button in bottom bar
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".bottom-nav button, .bottom-bar button").forEach(btn => {
+    if (btn.textContent && btn.textContent.includes("حفظ")) {
+      btn.classList.add("save-gold-v83");
+    }
+  });
+});
+
 </script>
 
 <div id="libAddModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('libAddModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="libModalTitle">إضافة سؤال إلى المكتبة</h3>
-      <button class="icon-x" onclick="closeModal('libAddModal')">✕</button>
+    <div class="modal-head" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 id="libModalTitle" style="margin:0;font-size:16px;font-weight:900;color:#fff">إضافة سؤال إلى المكتبة</h3>
+        <div style="font-size:11px;color:rgba(255,255,255,.8);margin-top:2px">اختر المادة والفصل أو أضف جديداً</div>
+      </div>
+      <button type="button" class="icon-x" onclick="closeModal('libAddModal')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
     </div>
     <div class="modal-body">
-      <div class="grid-2">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div>
-          <label class="field-label">المادة</label>
-          <input id="libItemSubj" type="text" placeholder="مثال: كيمياء">
+          <label class="field-label" style="display:block;font-size:12px;font-weight:800;color:#063B47;margin-bottom:5px">المادة</label>
+          <button type="button" id="libSubjPickBtn" onclick="libOpenLuxuryPicker('subject')" style="width:100%;background:#F4F5F2;color:#0F171A;border:1.5px solid #D8DFD9;border-radius:13px;padding:10px 12px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+            <span id="libSubjPickTxt" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">اختر المادة</span>
+            <span style="color:#063B47;font-size:11px">▾</span>
+          </button>
         </div>
         <div>
-          <label class="field-label">الفصل</label>
-          <input id="libItemChap" type="text" placeholder="مثال: الفصل الأول">
+          <label class="field-label" style="display:block;font-size:12px;font-weight:800;color:#063B47;margin-bottom:5px">الفصل</label>
+          <button type="button" id="libChapPickBtn" onclick="libOpenLuxuryPicker('chapter')" style="width:100%;background:#F4F5F2;color:#0F171A;border:1.5px solid #D8DFD9;border-radius:13px;padding:10px 12px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+            <span id="libChapPickTxt" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">اختر الفصل</span>
+            <span style="color:#063B47;font-size:11px">▾</span>
+          </button>
         </div>
       </div>
-      <label class="field-label">نص السؤال</label>
-      <textarea id="libItemQ" rows="3" placeholder="اكتب نص السؤال..."></textarea>
-      <label class="field-label">الجواب النموذجي (اختياري)</label>
-      <textarea id="libItemA" rows="2" placeholder="اكتب الجواب النموذجي..."></textarea>
-      <button class="btn teal full" onclick="libSaveItemFromModal()">حفظ في المكتبة ✓</button>
+      <div id="libModalErrMsg" style="display:none;background:#FCEEEE;color:#C83E4D;border:1px solid #F5C2C7;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;text-align:center"></div>
+      <div>
+        <label class="field-label" style="display:block;font-size:12px;font-weight:800;color:#063B47;margin-bottom:5px">نص السؤال</label>
+        <textarea id="libItemQ" rows="3" placeholder="اكتب نص السؤال هنا..."></textarea>
+      </div>
+      <div>
+        <label class="field-label" style="display:block;font-size:12px;font-weight:800;color:#063B47;margin-bottom:5px">الجواب النموذجي (اختياري)</label>
+        <textarea id="libItemA" rows="2" placeholder="اكتب الجواب النموذجي هنا..."></textarea>
+      </div>
+      <button type="button" onclick="libSaveItemFromModal()" style="width:100%;background:#063B47;color:#FDE68A;border:1.5px solid #C9A24B;border-radius:14px;padding:12px;font-weight:900;font-size:14px;cursor:pointer">حفظ في المكتبة ✓</button>
     </div>
   </div>
+</div>
+
+<!-- نافذة مخصصة لإضافة/تعديل اسم مادة أو فصل (بديل prompt المحظور داخل المتصفحات المضمّنة) -->
+<div id="libNameModalV83" class="modal-bg hidden" onclick="if(event.target===this)closeModal('libNameModalV83')">
+  <div class="modal-card" style="max-width:340px">
+    <div class="modal-head" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
+      <h3 id="libNameModalTitle" style="margin:0;font-size:15px;font-weight:900;color:#fff">إضافة مادة</h3>
+      <button type="button" class="icon-x" onclick="closeModal('libNameModalV83')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div class="modal-body">
+      <input id="libNameModalInput" type="text" placeholder="اكتب الاسم هنا..." onkeydown="if(event.key==='Enter')libConfirmNameModal()">
+      <div id="libNameModalErr" style="color:#C83E4D;font-size:12px;font-weight:700;display:none"></div>
+      <div style="display:flex;gap:8px">
+        <button type="button" onclick="libConfirmNameModal()" style="flex:1;background:#063B47;color:#FDE68A;border:1.5px solid #C9A24B;border-radius:13px;padding:11px;font-weight:900;font-size:13.5px;cursor:pointer">حفظ</button>
+        <button type="button" onclick="closeModal('libNameModalV83')" style="background:#ECEFE9;color:#0F171A;border:1px solid #E2E6E0;border-radius:13px;padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الضغط المطول (تعديل الاسم أو حذف) -->
+<div id="libPillActionModalV83" class="modal-bg hidden" onclick="if(event.target===this)closeModal('libPillActionModalV83')">
+  <div class="modal-card" style="max-width:320px">
+    <div class="modal-head" style="padding:13px 16px;display:flex;justify-content:space-between;align-items:center">
+      <h3 id="libPillActionTitle" style="margin:0;font-size:15px;font-weight:900;color:#fff">إدارة</h3>
+      <button type="button" class="icon-x" onclick="closeModal('libPillActionModalV83')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div class="modal-body">
+      <button type="button" onclick="libRenameFromAction()" style="width:100%;background:#063B47;color:#fff;border:none;border-radius:13px;padding:11px;font-weight:800;font-size:13.5px;cursor:pointer">✏️ تعديل الاسم</button>
+      <button type="button" onclick="libDeleteFromAction()" style="width:100%;background:#FCEEEE;color:#C83E4D;border:1px solid #F5C2C7;border-radius:13px;padding:11px;font-weight:800;font-size:13.5px;cursor:pointer">🗑️ حذف بالكامل</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- قائمة اختيار فاخرة مطابقة لتصميم البرنامج (المادة / الفصل) -->
+<div id="libLuxuryPickerModalV83" class="modal-bg hidden" style="z-index:9400" onclick="if(event.target===this)closeModal('libLuxuryPickerModalV83')">
+  <div class="modal-card" style="max-width:340px">
+    <div class="modal-head" style="padding:13px 16px;display:flex;justify-content:space-between;align-items:center">
+      <h3 id="libLuxPickerTitle" style="margin:0;font-size:15px;font-weight:900;color:#fff">اختيار المادة</h3>
+      <button type="button" class="icon-x" onclick="closeModal('libLuxuryPickerModalV83')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div id="libLuxPickerBody" class="modal-body" style="max-height:55vh;overflow-y:auto;gap:8px"></div>
+  </div>
+</div>
+
+
+<div id="motionIrisV83" class="motion-iris-v83"></div>
+<div id="successOverlayV83" class="success-check-v83" onclick="this.classList.remove('show')">
+  <div class="ring">
+    <svg width="42" height="42" viewBox="0 0 52 52"><path d="M14 27 L23 36 L39 18"/></svg>
+  </div>
+  <div id="successLabelV83" class="lbl">تم الحفظ بنجاح!</div>
 </div>
 </body>
 </html>
