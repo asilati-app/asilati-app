@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#063B47">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: blob: https:;">
 <link rel="manifest" href="manifest.json">
-<title>اسئلتي — نسخة الآيفون (v8.3)</title>
+<title>اسئلتي — نسخة الآيفون (v8.4)</title>
 <style>
   :root {
     --primary-dark: #063B47;
@@ -1264,6 +1264,116 @@
   color: #FFFFFF !important;
   border-bottom: 2.5px solid #C9A24B !important;
 }
+
+/* v8.3 Luxury Exam Info screen cards & staggered animations */
+#panel-info .card, #tab-info .card, #panelInfo .card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E6E0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(6,59,71,0.06) !important;
+}
+#panel-info input, #panel-info textarea, #panel-info select,
+#tab-info input, #tab-info textarea, #tab-info select {
+  border-radius: 14px !important;
+  border: 1.2px solid #D5DCD6 !important;
+  background: #F8FAF7 !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease !important;
+}
+#panel-info input:focus, #panel-info textarea:focus,
+#tab-info input:focus, #tab-info textarea:focus {
+  border-color: #063B47 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(201,162,75,0.2) !important;
+  outline: none !important;
+}
+#panel-info label, #tab-info label {
+  color: #063B47 !important;
+  font-weight: 800 !important;
+}
+#panel-info.active > *, #tab-info.active > * {
+  animation: staggerRiseV83 460ms var(--ease-lux-v83) both;
+}
+#panel-info.active > *:nth-child(1), #tab-info.active > *:nth-child(1) { animation-delay: 40ms; }
+#panel-info.active > *:nth-child(2), #tab-info.active > *:nth-child(2) { animation-delay: 120ms; }
+#panel-info.active > *:nth-child(3), #tab-info.active > *:nth-child(3) { animation-delay: 200ms; }
+
+/* === v8.4 Exam Info Collapsible Accordions === */
+.ei-acc {
+  background: #fff;
+  border: 1.2px solid #E2E6E0;
+  border-radius: 18px;
+  box-shadow: 0 5px 14px rgba(6,59,71,0.06);
+  overflow: hidden;
+  margin-bottom: 10px;
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.ei-acc.open {
+  border-color: rgba(201,162,75,0.8);
+  box-shadow: 0 8px 20px rgba(6,59,71,0.1);
+}
+.ei-acc-hdr {
+  width: 100%;
+  border: none;
+  background: #fff;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+}
+.ei-acc.open .ei-acc-hdr { background: linear-gradient(135deg,#fcfdfb,#faf6ec); }
+.ei-acc-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ei-acc-ico {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: #063B47; border: 1.2px solid #C9A24B;
+  color: #E8CF8A; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.ei-acc-title { font-size: 13.5px; font-weight: 800; color: #0F171A; }
+.ei-acc-sub { font-size: 10.5px; color: var(--muted); }
+.ei-acc-chev {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #F1F4F1; color: #063B47;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; flex-shrink: 0;
+  transition: transform .25s ease, background .2s ease, color .2s ease;
+}
+.ei-acc.open .ei-acc-chev { transform: rotate(180deg); background: #063B47; color: #E8CF8A; }
+.ei-acc-body { display: none; padding: 0 13px 13px; }
+.ei-acc.open .ei-acc-body { display: flex; flex-direction: column; gap: 10px; }
+.ei-gold-line { height: 1px; background: rgba(201,162,75,0.4); width: 100%; }
+
+/* === v8.4 Asilati Scanner Modal === */
+.sc-stage {
+  background: #0E1D23; border-radius: 12px; padding: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  touch-action: none; user-select: none;
+}
+.sc-frame { padding: 5px; border-radius: 8px; max-width: 100%; display: inline-block; }
+.sc-frame.checker {
+  background-color: #fff;
+  background-image: linear-gradient(45deg,#d5dce0 25%,transparent 25%),linear-gradient(-45deg,#d5dce0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d5dce0 75%),linear-gradient(-45deg,transparent 75%,#d5dce0 75%);
+  background-size: 14px 14px; background-position: 0 0,0 7px,7px -7px,-7px 0;
+}
+.sc-frame.white { background: #fff; }
+.sc-frame.gray { background: #dce2e5; }
+.sc-stage canvas { max-width: 100%; max-height: 290px; height: auto; display: block; border-radius: 5px; touch-action: none; }
+.sc-fbtn {
+  border: 1.2px solid #D5DDD8; background: #fff; color: #063B47;
+  border-radius: 10px; padding: 7px 9px; font-family: inherit;
+  font-size: 11px; font-weight: 800; cursor: pointer; text-align: center;
+}
+.sc-fbtn.active { background: #FAF3E1; border-color: #C9A24B; color: #042933; }
+.sc-fbtn.full { width: 100%; }
+.sc-panel {
+  background: #EFF5F6; border: 1px solid rgba(6,59,71,0.14);
+  border-radius: 12px; padding: 9px; display: flex; flex-direction: column; gap: 6px;
+}
+.sc-slider-lbl { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #063B47; }
+
 </style>
 </head>
 <body>
@@ -1275,7 +1385,7 @@
   <div>
     <div class="splash-title">اسئلتي</div>
     <div class="splash-sub" style="color:#FFFFFF;font-size:14px;margin-top:4px;font-weight:700">هلا في تطبيق اسئلتي</div>
-    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.3</div>
+    <div class="splash-sub">صانع الأسئلة الامتحانية الاحترافي • v8.4</div>
   </div>
 </div>
 
@@ -1401,7 +1511,7 @@
         <div class="hub-logo-box" onclick="openAppLockSetup()" title="قفل التطبيق">أ</div>
         <div>
           <div style="font-size:23px;font-weight:900">اسئلتي</div>
-          <div style="font-size:12px;opacity:.88">هلا في تطبيق اسئلتي • v8.3</div>
+          <div style="font-size:12px;opacity:.88">هلا في تطبيق اسئلتي • v8.4</div>
         </div>
       </div>
       <button onclick="openPaywall()" style="background:rgba(201,162,75,.22);border:1px solid #C9A24B;color:#FDE68A;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer">الاشتراك</button>
@@ -1504,109 +1614,140 @@
       <div style="font-size:14px;font-weight:900;color:#0F171A;margin-bottom:10px">المواد الدراسية</div>
       <div id="libSubjectsRow" class="lib-chip-row"></div>
     </div>
-    <div class="card" style="margin-top:10px;border-radius:18px;border:1px solid #E2E6E0;box-shadow:0 4px 14px rgba(6,59,71,.06)">
-      <div style="font-size:14px;font-weight:900;color:#0F171A;margin-bottom:10px">الفصول والوحدات</div>
-      <div id="libChaptersRow" class="lib-chip-row"></div>
-    </div>
-    <div id="libItemsList" style="margin-top:10px;padding-bottom:76px"></div>
-    <div id="libStickyBar" class="hidden" style="position:fixed;bottom:74px;left:12px;right:12px;max-width:480px;margin:0 auto;background:#0B4F5E;color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,0.22);z-index:40">
-      <button class="btn outline sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="libToggleSelectAll()">تحديد الكل</button>
-      <button class="btn sm" style="background:#C99D44;color:#fff;font-weight:800" onclick="libImportSelected()">استدعاء المحدد (<span id="libSelCount">0</span>) للورقة</button>
-    </div>
-  </section>
-
-  <!-- ===== تبويب 1: معلومات الامتحان (ExamInfoScreen.kt) ===== -->
-  <main id="paneInfo" class="screen-card">
-    <div class="sub-card">
-      <div class="between">
-        <div>
-          <strong style="font-size:12px" id="lblLogoTitle">شعار المدرسة / الوزارة (اختياري)</strong>
-          <div style="font-size:10px;color:var(--muted)" id="lblLogoSub">اختر موضع الشعار</div>
+        <!-- 1) شعار المدرسة / الوزارة (مغلقة افتراضياً) -->
+    <div class="ei-acc" id="eiAccLogo">
+      <button type="button" class="ei-acc-hdr" onclick="toggleEiAcc('eiAccLogo')">
+        <div class="ei-acc-left">
+          <div class="ei-acc-ico">🏫</div>
+          <div>
+            <div class="ei-acc-title" id="lblLogoTitle">شعار المدرسة / الوزارة (اختياري)</div>
+            <div class="ei-acc-sub" id="lblLogoSub">اختر موضع الشعار</div>
+          </div>
         </div>
-        <div class="row">
-          <img id="logoThumb" class="hidden" style="width:40px;height:40px;object-fit:contain;border-radius:6px;border:1px solid var(--border)">
+        <span class="ei-acc-chev">⌄</span>
+      </button>
+      <div class="ei-acc-body">
+        <div class="ei-gold-line"></div>
+        <div class="row" style="justify-content:center;gap:8px">
+          <img id="logoThumb" class="hidden" style="width:48px;height:48px;object-fit:contain;border-radius:8px;border:1.2px solid #C9A24B;background:#FAF3E1;padding:2px">
           <button id="btnDelLogo" class="btn danger sm hidden" onclick="removeLogo()">🗑️</button>
           <button type="button" class="btn outline sm" style="margin:0;cursor:pointer" onclick="openLogoPickerV83()">
             🖼️ <span id="lblAddImg">إضافة صورة</span>
           </button>
         </div>
-      </div>
-      <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;gap:6px">
-        <button id="logoAlignRIGHT" class="chip-choice active" onclick="setLogoAlign('RIGHT')">يمين</button>
-        <button id="logoAlignCENTER" class="chip-choice" onclick="setLogoAlign('CENTER')">وسط</button>
-        <button id="logoAlignLEFT" class="chip-choice" onclick="setLogoAlign('LEFT')">يسار</button>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <button id="logoAlignRIGHT" class="chip-choice active" onclick="setLogoAlign('RIGHT')">يمين</button>
+          <button id="logoAlignCENTER" class="chip-choice" onclick="setLogoAlign('CENTER')">وسط</button>
+          <button id="logoAlignLEFT" class="chip-choice" onclick="setLogoAlign('LEFT')">يسار</button>
+        </div>
       </div>
     </div>
 
-    <div>
-      <label class="field-label" id="lblInst">اسم المؤسسة</label>
-      <textarea id="fInstitution" rows="3" placeholder="مثال: جمهورية العراق / وزارة التربية" oninput="updateInfo('institution', this.value)"></textarea>
-    </div>
-    <div>
-      <label class="field-label" id="lblTitle">عنوان الامتحان</label>
-      <input id="fTitle" type="text" placeholder="مثال: امتحان نصف السنة / فاينل" oninput="updateInfo('examTitle', this.value)">
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-label" id="lblGrade">الصف / المرحلة</label>
-        <input id="fGrade" type="text" placeholder="مثال: الثالث متوسط" oninput="updateInfo('grade', this.value)">
+    <!-- 2) بيانات الترويسة والامتحان (مغلقة افتراضياً) -->
+    <div class="ei-acc" id="eiAccInfo">
+      <button type="button" class="ei-acc-hdr" onclick="toggleEiAcc('eiAccInfo')">
+        <div class="ei-acc-left">
+          <div class="ei-acc-ico">📄</div>
+          <div>
+            <div class="ei-acc-title">بيانات الترويسة والامتحان</div>
+            <div class="ei-acc-sub">المدرسة، المادة، الصف، والتاريخ</div>
+          </div>
+        </div>
+        <span class="ei-acc-chev">⌄</span>
+      </button>
+      <div class="ei-acc-body">
+        <div class="ei-gold-line"></div>
+        <div>
+          <label class="field-label" id="lblInst">اسم المؤسسة</label>
+          <textarea id="fInstitution" rows="3" placeholder="مثال: جمهورية العراق / وزارة التربية" oninput="updateInfo('institution', this.value)"></textarea>
+        </div>
+        <div>
+          <label class="field-label" id="lblTitle">عنوان الامتحان</label>
+          <input id="fTitle" type="text" placeholder="مثال: امتحان نصف السنة / فاينل" oninput="updateInfo('examTitle', this.value)">
+        </div>
+        <div>
+          <label class="field-label" id="lblDept">القسم (اختياري)</label>
+          <input id="fDepartment" type="text" placeholder="مثال: الرياضيات" oninput="updateInfo('department', this.value)">
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="between" style="margin-bottom:3px;gap:4px">
+              <label class="field-label" id="lblGrade" style="margin:0">المرحلة</label>
+              <div style="display:inline-flex;background:#EEF1ED;border-radius:8px;padding:2px;gap:2px">
+                <button type="button" id="glStage" onclick="setGradeLabel('المرحلة')" style="border:none;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:800;cursor:pointer;background:#063B47;color:#E8CF8A">المرحلة</button>
+                <button type="button" id="glGrade" onclick="setGradeLabel('الصف')" style="border:none;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700;cursor:pointer;background:transparent;color:#063B47">الصف</button>
+              </div>
+            </div>
+            <input id="fGrade" type="text" placeholder="مثال: الثالثة" oninput="updateInfo('grade', this.value)">
+          </div>
+          <div>
+            <label class="field-label" id="lblSubject">المادة</label>
+            <input id="fSubject" type="text" placeholder="مثال: الرياضيات" oninput="updateInfo('subject', this.value)">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" id="lblYear">العام الدراسي</label>
+            <input id="fYear" type="text" placeholder="مثال: 2026 - 2027" oninput="updateInfo('academicYear', this.value)">
+          </div>
+          <div>
+            <label class="field-label" id="lblDate">التاريخ</label>
+            <input id="fDate" type="date" oninput="updateInfo('date', this.value)">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" id="lblDur">الزمن</label>
+            <input id="fDuration" type="text" placeholder="مثال: ساعتان" oninput="updateInfo('duration', this.value)">
+          </div>
+          <div>
+            <label class="field-label" id="lblAttempt">الدور (اختياري)</label>
+            <input id="fAttempt" type="text" placeholder="مثال: الأول" oninput="updateInfo('attempt', this.value)">
+          </div>
+        </div>
       </div>
-      <div>
-        <label class="field-label" id="lblSubject">المادة</label>
-        <input id="fSubject" type="text" placeholder="مثال: الرياضيات" oninput="updateInfo('subject', this.value)">
-      </div>
     </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-label" id="lblYear">العام الدراسي</label>
-        <input id="fYear" type="text" placeholder="مثال: 2026 - 2027" oninput="updateInfo('academicYear', this.value)">
-      </div>
-      <div>
-        <label class="field-label" id="lblDate">التاريخ</label>
-        <input id="fDate" type="date" oninput="updateInfo('date', this.value)">
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-label" id="lblDur">الزمن</label>
-        <input id="fDuration" type="text" placeholder="مثال: ساعتان" oninput="updateInfo('duration', this.value)">
-      </div>
-      <div>
-        <label class="field-label" id="lblAttempt">الدور (اختياري)</label>
-        <input id="fAttempt" type="text" placeholder="مثال: الأول" oninput="updateInfo('attempt', this.value)">
-      </div>
-    </div>
-    <div>
-      <label class="field-label" id="lblTeacher">مدرس أو معلم المادة</label>
-      <input id="fTeacher" type="text" placeholder="مثال: أ. علي محمد" oninput="updateInfo('teacherName', this.value)">
-    </div>
-    <div>
-      <label class="field-label" id="lblCommittee">عضو اللجنة (اختياري)</label>
-      <input id="fCommittee" type="text" placeholder="مثال: عضو اللجنة: أ. حسن كاظم" oninput="updateInfo('committeeMember', this.value)">
-    </div>
-    <div>
-      <label class="field-label" id="lblWishes">التمنيات</label>
-      <input id="fWishes" type="text" placeholder="مثال: مع تمنياتنا لكم بالنجاح" oninput="updateInfo('wishes', this.value)">
-    </div>
-    <div>
-      <label class="field-label" id="lblPageNum">ترقيم الصفحات</label>
-      <input id="fPageNumbering" type="text" placeholder="مثال: صفحة 1 من 2" oninput="updateInfo('pageNumbering', this.value)">
-    </div>
-    <div class="grid-2">
-      <div>
 
+    <!-- 3) التذييل والملاحظات (مغلقة افتراضياً) -->
+    <div class="ei-acc" id="eiAccFooter">
+      <button type="button" class="ei-acc-hdr" onclick="toggleEiAcc('eiAccFooter')">
+        <div class="ei-acc-left">
+          <div class="ei-acc-ico">✍️</div>
+          <div>
+            <div class="ei-acc-title">التذييل والملاحظات</div>
+            <div class="ei-acc-sub">اسم المدرس واللجنة والملاحظة الإرشادية</div>
+          </div>
+        </div>
+        <span class="ei-acc-chev">⌄</span>
+      </button>
+      <div class="ei-acc-body">
+        <div class="ei-gold-line"></div>
+        <div>
+          <label class="field-label" id="lblTeacher">مدرس أو معلم المادة</label>
+          <input id="fTeacher" type="text" placeholder="مثال: أ. علي محمد" oninput="updateInfo('teacherName', this.value)">
+        </div>
+        <div>
+          <label class="field-label" id="lblCommittee">عضو اللجنة (اختياري)</label>
+          <input id="fCommittee" type="text" placeholder="مثال: عضو اللجنة: أ. حسن كاظم" oninput="updateInfo('committeeMember', this.value)">
+        </div>
+        <div>
+          <label class="field-label" id="lblWishes">التمنيات</label>
+          <input id="fWishes" type="text" placeholder="مثال: مع تمنياتنا لكم بالنجاح" oninput="updateInfo('wishes', this.value)">
+        </div>
+        <div>
+          <label class="field-label" id="lblPageNum">ترقيم الصفحات</label>
+          <input id="fPageNumbering" type="text" placeholder="مثال: صفحة 1 من 2" oninput="updateInfo('pageNumbering', this.value)">
+        </div>
+        <div>
+          <label class="field-label" id="lblNote">ملاحظة (اختيارية)</label>
+          <div class="row" style="flex-wrap:nowrap">
+            <input id="fNote" type="text" placeholder="مثال: الإجابة عن جميع الأسئلة" oninput="updateInfo('note', this.value)" style="flex:1">
+            <div id="noteColorPalette" class="row" style="gap:4px;flex-wrap:nowrap"></div>
+          </div>
+        </div>
       </div>
-      <div>
+    </div>
 
-      </div>
-    </div>
-    <div>
-      <label class="field-label" id="lblNote">ملاحظة (اختيارية)</label>
-      <div class="row" style="flex-wrap:nowrap">
-        <input id="fNote" type="text" placeholder="مثال: الإجابة عن جميع الأسئلة" oninput="updateInfo('note', this.value)" style="flex:1">
-        <div id="noteColorPalette" class="row" style="gap:4px;flex-wrap:nowrap"></div>
-      </div>
-    </div>
     <button class="btn full" onclick="saveSchoolTemplate()">💾 حفظ كهوية المدرسة الثابتة</button>
     <div style="font-size:10.5px;color:var(--muted);line-height:1.45">
       يبقى الشعار واسم المدرسة والسنة والمدرس والملاحظة ثابتة تلقائياً بكل امتحان جديد وتكدر تعدّلها بأي وقت.
@@ -1784,7 +1925,7 @@
   <div class="modal">
     <div class="modal-head">
       <div>
-        <h3>صدّر أسئلتك بكل سهولة (v8.3)</h3>
+        <h3>صدّر أسئلتك بكل سهولة (v8.4)</h3>
         <small id="subHeaderPlan">تجربة مجانية</small>
       </div>
       <button class="icon-x" onclick="closeModal('subModal')">✕</button>
@@ -2069,23 +2210,98 @@
 
 <!-- ===== 7. ImageCropDialog (تحديد وقص الصورة طبق الأصل للأندرويد) ===== -->
 <div id="cropModal" class="modal-bg hidden" onclick="if(event.target===this)closeCropModal()">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>تحديد وقص الصورة</h3>
-      <button class="icon-x" onclick="closeCropModal()">✕</button>
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head" style="background:linear-gradient(90deg,#042933,#063B47);color:#fff;border-bottom:2.5px solid #C9A24B">
+      <h3 id="scModalTitle" style="color:#fff">قص الزوايا (4 نقاط)</h3>
+      <button class="icon-x" style="color:#fff" onclick="closeCropModal()">✕</button>
     </div>
-    <div class="modal-body">
-      <div class="row">
-        <button id="cropModeFull" class="chip-choice" onclick="setCropFull(true)">كل الصورة</button>
-        <button id="cropModeBox" class="chip-choice active" onclick="setCropFull(false)">مربع متحرك وقص</button>
+    <div class="modal-body" style="gap:9px">
+      <!-- Step 0: 4-Point Perspective Crop -->
+      <div id="scStep0">
+        <div class="sc-stage">
+          <canvas id="scCropCanvas"></canvas>
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <button type="button" class="btn outline sm" onclick="scResetFull()">كامل الصورة</button>
+          <button type="button" class="btn teal sm" onclick="scGoEnhance()">التالي: الفلاتر والتنقية</button>
+        </div>
       </div>
-      <div class="crop-stage" id="cropStage">
-        <canvas id="cropCanvas"></canvas>
-        <div id="cropHint" class="crop-hint">اسحب من الوسط لتحريك المربع أو من الزوايا للتكبير والتصغير</div>
+
+      <!-- Step 1: Filters & Cutout -->
+      <div id="scStep1" class="hidden" style="display:flex;flex-direction:column;gap:8px">
+        <div class="sc-stage">
+          <div id="scFrame" class="sc-frame white">
+            <canvas id="scResultCanvas"></canvas>
+          </div>
+          <div id="scBdSwitch" class="row hidden" style="gap:5px;justify-content:center">
+            <button type="button" class="sc-fbtn active" data-scbd="checker" onclick="scSetBackdrop('checker')">شفاف</button>
+            <button type="button" class="sc-fbtn" data-scbd="white" onclick="scSetBackdrop('white')">أبيض</button>
+            <button type="button" class="sc-fbtn" data-scbd="gray" onclick="scSetBackdrop('gray')">رمادي</button>
+          </div>
+        </div>
+
+        <button type="button" class="sc-fbtn full active" data-scf="original" onclick="scSetFilter('original')">الأصلي (بدون تعديل تلقائي)</button>
+        <button type="button" class="sc-fbtn full" data-scf="cutout" onclick="scSetFilter('cutout')">تفريغ الشكل الفائق (يبقى الرسم فقط بخلفية شفافة)</button>
+        <div class="grid-2" style="grid-template-columns:repeat(3,1fr);gap:5px">
+          <button type="button" class="sc-fbtn" data-scf="bw" onclick="scSetFilter('bw')">أبيض وأسود</button>
+          <button type="button" class="sc-fbtn" data-scf="magic" onclick="scSetFilter('magic')">سحري محسّن</button>
+          <button type="button" class="sc-fbtn" data-scf="noshadow" onclick="scSetFilter('noshadow')">إزالة الظلال</button>
+        </div>
+        <div class="grid-2" style="gap:5px">
+          <button type="button" class="sc-fbtn" data-scf="gray" onclick="scSetFilter('gray')">رمادي واضح</button>
+          <button type="button" class="sc-fbtn" data-scf="ink" onclick="scSetFilter('ink')">حبر أزرق</button>
+        </div>
+
+        <div id="scCutPanel" class="sc-panel hidden">
+          <div class="between">
+            <span style="font-size:11px;font-weight:800;color:#063B47">لون الشكل:</span>
+            <div class="row" style="gap:4px">
+              <button type="button" class="sc-fbtn active" data-sccol="black" onclick="scSetCutColor('black')">أسود صافي</button>
+              <button type="button" class="sc-fbtn" data-sccol="original" onclick="scSetCutColor('original')">لون الحبر الأصلي</button>
+            </div>
+          </div>
+          <label class="between" style="font-size:11px;font-weight:700"><input type="checkbox" id="scDespeckle" checked onchange="scRender()"> إزالة النقط والشوائب الدقيقة</label>
+          <label class="between" style="font-size:11px;font-weight:700"><input type="checkbox" id="scAutoTrim" checked onchange="scRender()"> قص الفراغات الشفافة تلقائياً</label>
+          <label class="between" style="font-size:11px;font-weight:700"><input type="checkbox" id="scSuppressLines" checked onchange="scRender()"> إضعاف سطور الدفتر الباهتة</label>
+        </div>
+
+        <div id="scThrRow" class="hidden">
+          <div class="sc-slider-lbl"><span id="scThrLbl">حساسية تفريغ الخلفية</span><span id="scThrVal">48%</span></div>
+          <input type="range" id="scThr" min="12" max="90" value="48" oninput="document.getElementById('scThrVal').textContent=this.value+'%';scRender()">
+        </div>
+        <div id="scStrokeRow" class="hidden">
+          <div class="sc-slider-lbl"><span>تقوية سماكة الخط</span><span id="scStrokeVal">35%</span></div>
+          <input type="range" id="scStroke" min="0" max="100" value="35" oninput="document.getElementById('scStrokeVal').textContent=this.value+'%';scRender()">
+        </div>
+        <div>
+          <div class="sc-slider-lbl"><span>السطوع</span><span id="scBriVal">0</span></div>
+          <input type="range" id="scBri" min="-60" max="80" value="0" oninput="document.getElementById('scBriVal').textContent=this.value;scRender()">
+        </div>
+        <div>
+          <div class="sc-slider-lbl"><span>التباين</span><span id="scConVal">0</span></div>
+          <input type="range" id="scCon" min="-40" max="80" value="0" oninput="document.getElementById('scConVal').textContent=this.value;scRender()">
+        </div>
+
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <button type="button" class="btn outline sm" onclick="scShowStep(0)">رجوع</button>
+          <button type="button" class="btn outline sm" onclick="scRotate()">↻ 90°</button>
+          <button type="button" class="btn outline sm" onclick="scToggleCompare()">مقارنة</button>
+          <button type="button" class="btn sm" style="flex:1;background:#C9A24B;color:#042933;font-weight:900" onclick="scGoConfirm()">حفظ وإدراج</button>
+        </div>
       </div>
-      <div class="grid-2">
-        <button class="btn outline" onclick="closeCropModal()">إلغاء</button>
-        <button class="btn teal" onclick="applyCrop()">اعتماد الصورة</button>
+
+      <!-- Step 2: Final Confirmation (no device download) -->
+      <div id="scStep2" class="hidden" style="display:flex;flex-direction:column;gap:8px;text-align:center">
+        <div class="sc-stage">
+          <div id="scFinalFrame" class="sc-frame white">
+            <img id="scFinalImg" style="max-width:100%;max-height:260px;height:auto;display:block;border-radius:5px" alt="معاينة الصورة النهائية">
+          </div>
+        </div>
+        <div id="scFinalMeta" style="font-size:11px;color:var(--muted);font-weight:700"></div>
+        <div class="grid-2">
+          <button type="button" class="btn outline sm" onclick="scShowStep(1)">رجوع للتعديل</button>
+          <button type="button" id="scConfirmBtn" class="btn sm" style="background:#C9A24B;color:#042933;font-weight:900" onclick="scCommit()">✓ إدراج في السؤال</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2142,7 +2358,7 @@ function defaultExam() {
       institution: "جمهورية العراق\nوزارة التربية\nمديرية التربية",
       examTitle: "", grade: "", subject: "", academicYear: "2026 - 2027",
       date: new Date().toISOString().slice(0, 10),
-      duration: "", attempt: "", teacherName: "", committeeMember: "",
+      department: "", gradeLabel: "المرحلة", duration: "", attempt: "", teacherName: "", committeeMember: "",
       wishes: "مع تمنياتنا لكم بالنجاح والتوفيق",
       pageNumbering: "", questionContinueText: "تكملة السؤال",
       branchContinueText: "تكملة الفرع",
@@ -2453,6 +2669,8 @@ function loadInfoFields() {
   document.getElementById("fYear").value = i.academicYear || "";
   document.getElementById("fDate").value = (i.date || "").replace(/\//g, "-");
   document.getElementById("fDuration").value = i.duration || "";
+  if (document.getElementById("fDepartment")) document.getElementById("fDepartment").value = i.department || "";
+  if (typeof syncGradeLabelUI === "function") syncGradeLabelUI(i.gradeLabel || "المرحلة");
   document.getElementById("fAttempt").value = i.attempt || "";
   document.getElementById("fTeacher").value = i.teacherName || "";
   document.getElementById("fCommittee").value = i.committeeMember || "";
@@ -3033,10 +3251,20 @@ function buildA4HeaderHtml(i, s) {
   const align = i.logoAlignment || "RIGHT";
   const logoTag = i.logoData ? `<img class="a4-logo" src="${i.logoData}">` : "";
   const instHtml = escHtml(i.institution || "").replace(/\n/g, "<br>");
-  const leftLines = [
-    `التاريخ: ${fmtNum((i.date || "").replace(/-/g, "/"))}`,
-    i.duration ? `الزمن: ${escHtml(i.duration)}` : ""
-  ].filter(Boolean).join("<br>");
+  const leftMetaRows = [
+    ["القسم",   (i.department || "").trim()],
+    [(i.gradeLabel || "المرحلة"), (i.grade || "").trim()],
+    ["المادة",  (i.subject || "").trim()],
+    ["الوقت",   (i.duration || "").trim()],
+    ["التاريخ", i.date && i.date.trim() ? i.date.replace(/-/g, "/") : ""]
+  ].filter(([, v]) => v.length > 0);
+  const leftLines = leftMetaRows.length
+    ? `<div style="direction:rtl;display:grid;grid-template-columns:48px auto;column-gap:5px;row-gap:2px;align-items:baseline;text-align:right">${
+        leftMetaRows.map(([k, v]) =>
+          `<span style="white-space:nowrap;display:flex;justify-content:space-between"><span>${k}</span><span>:</span></span><span style="white-space:nowrap">${fmtNum(escHtml(v))}</span>`
+        ).join("")
+      }</div>`
+    : "";
 
   return `
     <div class="a4-header" style="padding-bottom:${4 + hdrGap}px">
@@ -3049,10 +3277,10 @@ function buildA4HeaderHtml(i, s) {
         ${align === "CENTER" ? logoTag : ""}
         ${i.examTitle ? `<div class="a4-exam-title">${escHtml(i.examTitle)}</div>` : ""}
         ${i.academicYear ? `<div>${fmtNum(i.academicYear)}</div>` : ""}
-        ${i.attempt ? `<div>الدور: ${escHtml(i.attempt)}</div>` : ""}
+        ${i.attempt && i.attempt.trim() ? `<div>الدور: ${fmtNum(escHtml(i.attempt.trim()))}</div>` : ""}
       </div>
-      <div class="a4-header-left">
-        <div>${leftLines}</div>
+      <div class="a4-header-left" style="display:flex;align-items:flex-start;justify-content:flex-end;gap:6px">
+        ${leftLines}
         ${align === "LEFT" ? logoTag : ""}
       </div>
     </div>
@@ -4654,6 +4882,349 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+
+/* === v8.4 Exam Info Accordion Toggle === */
+function toggleEiAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle("open");
+}
+
+/* === v8.4 Asilati Scanner JS (overrides openCropModal / closeCropModal) === */
+const SC = {
+  src: document.createElement("canvas"),
+  warped: document.createElement("canvas"),
+  corners: [],
+  drag: -1,
+  filter: "original",
+  cutColor: "black",
+  backdrop: "checker",
+  rot: 0,
+  compare: false,
+  onSave: null,
+  confirmLabel: "إدراج في السؤال"
+};
+
+function openCropModal(dataUrl, onSave, confirmLabel) {
+  SC.onSave = onSave;
+  SC.confirmLabel = confirmLabel || "إدراج في السؤال";
+  SC.filter = "original";
+  SC.rot = 0;
+  SC.compare = false;
+  const img = new Image();
+  img.onload = () => {
+    const sc = Math.min(1, 960 / Math.max(img.width, img.height));
+    SC.src.width = Math.max(120, Math.round(img.width * sc));
+    SC.src.height = Math.max(100, Math.round(img.height * sc));
+    SC.src.getContext("2d").drawImage(img, 0, 0, SC.src.width, SC.src.height);
+    const px = Math.round(SC.src.width * 0.05), py = Math.round(SC.src.height * 0.05);
+    SC.corners = [
+      { x: px, y: py },
+      { x: SC.src.width - px, y: py },
+      { x: SC.src.width - px, y: SC.src.height - py },
+      { x: px, y: SC.src.height - py }
+    ];
+    document.getElementById("scConfirmBtn").textContent = "✓ " + SC.confirmLabel;
+    scSetFilterUI("original");
+    scShowStep(0);
+    scDrawCrop();
+    openModal("cropModal");
+  };
+  img.src = dataUrl;
+}
+
+function closeCropModal() { closeModal("cropModal"); }
+
+function scShowStep(n) {
+  document.getElementById("scStep0").classList.toggle("hidden", n !== 0);
+  document.getElementById("scStep1").classList.toggle("hidden", n !== 1);
+  document.getElementById("scStep2").classList.toggle("hidden", n !== 2);
+  document.getElementById("scModalTitle").textContent =
+    n === 0 ? "قص الزوايا (4 نقاط)" : (n === 1 ? "الفلاتر وتفريغ الشكل" : SC.confirmLabel);
+}
+
+function scResetFull() {
+  SC.corners = [
+    { x: 6, y: 6 },
+    { x: SC.src.width - 6, y: 6 },
+    { x: SC.src.width - 6, y: SC.src.height - 6 },
+    { x: 6, y: SC.src.height - 6 }
+  ];
+  scDrawCrop();
+}
+
+function scDrawCrop() {
+  const cv = document.getElementById("scCropCanvas");
+  const ctx = cv.getContext("2d");
+  cv.width = SC.src.width;
+  cv.height = SC.src.height;
+  ctx.drawImage(SC.src, 0, 0);
+  const c = SC.corners;
+  if (c.length !== 4) return;
+  ctx.save();
+  ctx.fillStyle = "rgba(4,24,30,0.42)";
+  ctx.beginPath();
+  ctx.rect(0, 0, cv.width, cv.height);
+  ctx.moveTo(c[0].x, c[0].y); ctx.lineTo(c[3].x, c[3].y); ctx.lineTo(c[2].x, c[2].y); ctx.lineTo(c[1].x, c[1].y);
+  ctx.closePath(); ctx.fill("evenodd");
+  ctx.strokeStyle = "#E8C97A"; ctx.lineWidth = Math.max(2.5, cv.width / 240);
+  ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y); for (let i = 1; i < 4; i++) ctx.lineTo(c[i].x, c[i].y); ctx.closePath(); ctx.stroke();
+  const r = Math.max(14, Math.min(24, cv.width / 32));
+  c.forEach((p, i) => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = SC.drag === i ? "#E8C97A" : "#063B47"; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#E8C97A"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+  });
+  ctx.restore();
+}
+
+(function initScDrag() {
+  const cv = document.getElementById("scCropCanvas");
+  if (!cv) return;
+  const pt = (e) => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+  };
+  cv.addEventListener("pointerdown", (e) => {
+    const p = pt(e); let best = -1, bd = Math.max(38, cv.width / 14);
+    SC.corners.forEach((c, i) => { const d = Math.hypot(p.x - c.x, p.y - c.y); if (d < bd) { bd = d; best = i; } });
+    if (best !== -1) { SC.drag = best; cv.setPointerCapture(e.pointerId); scDrawCrop(); }
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if (SC.drag === -1) return;
+    const p = pt(e);
+    SC.corners[SC.drag] = { x: Math.max(4, Math.min(cv.width - 4, p.x)), y: Math.max(4, Math.min(cv.height - 4, p.y)) };
+    scDrawCrop();
+  });
+  const end = () => { if (SC.drag !== -1) { SC.drag = -1; scDrawCrop(); } };
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+})();
+
+function scSolveH(src, dst) {
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const x = dst[i].x, y = dst[i].y, u = src[i].x, v = src[i].y;
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  for (let i = 0; i < 8; i++) {
+    let mr = i; for (let k = i + 1; k < 8; k++) if (Math.abs(A[k][i]) > Math.abs(A[mr][i])) mr = k;
+    [A[i], A[mr]] = [A[mr], A[i]]; [b[i], b[mr]] = [b[mr], b[i]];
+    const piv = A[i][i] || 1e-12;
+    for (let k = i + 1; k < 8; k++) { const f = A[k][i] / piv; for (let j = i; j < 8; j++) A[k][j] -= f * A[i][j]; b[k] -= f * b[i]; }
+  }
+  const h = new Array(8).fill(0);
+  for (let i = 7; i >= 0; i--) { let s = b[i]; for (let j = i + 1; j < 8; j++) s -= A[i][j] * h[j]; h[i] = s / (A[i][i] || 1e-12); }
+  return [...h, 1];
+}
+
+function scGoEnhance() {
+  const c = SC.corners;
+  let w = Math.round(Math.max(Math.hypot(c[1].x - c[0].x, c[1].y - c[0].y), Math.hypot(c[2].x - c[3].x, c[2].y - c[3].y)));
+  let h = Math.round(Math.max(Math.hypot(c[3].x - c[0].x, c[3].y - c[0].y), Math.hypot(c[2].x - c[1].x, c[2].y - c[1].y)));
+  const k = Math.min(1, 840 / Math.max(w, h));
+  w = Math.max(120, Math.round(w * k)); h = Math.max(100, Math.round(h * k));
+  SC.warped.width = w; SC.warped.height = h;
+  const H = scSolveH(c, [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }]);
+  const sw = SC.src.width, sh = SC.src.height;
+  const sd = SC.src.getContext("2d").getImageData(0, 0, sw, sh).data;
+  const octx = SC.warped.getContext("2d");
+  const od = octx.createImageData(w, h), out = od.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const den = H[6] * x + H[7] * y + H[8];
+    const sx = (H[0] * x + H[1] * y + H[2]) / den, sy = (H[3] * x + H[4] * y + H[5]) / den;
+    const ix = Math.floor(sx), iy = Math.floor(sy), idx = (y * w + x) * 4;
+    if (ix >= 0 && iy >= 0 && ix < sw - 1 && iy < sh - 1) {
+      const fx = sx - ix, fy = sy - iy, i00 = (iy * sw + ix) * 4, i10 = i00 + 4, i01 = i00 + sw * 4, i11 = i01 + 4;
+      for (let ch = 0; ch < 3; ch++) out[idx + ch] = (sd[i00 + ch] * (1 - fx) + sd[i10 + ch] * fx) * (1 - fy) + (sd[i01 + ch] * (1 - fx) + sd[i11 + ch] * fx) * fy;
+      out[idx + 3] = 255;
+    } else { out[idx] = out[idx + 1] = out[idx + 2] = 255; out[idx + 3] = 255; }
+  }
+  octx.putImageData(od, 0, 0);
+  SC.filter = "original"; SC.rot = 0; SC.compare = false;
+  scSetFilterUI("original");
+  scShowStep(1);
+  scRender();
+}
+
+function scSetFilterUI(f) {
+  document.querySelectorAll("[data-scf]").forEach(b => b.classList.toggle("active", b.dataset.scf === f));
+  const isCut = f === "cutout", isBw = f === "bw";
+  document.getElementById("scCutPanel").classList.toggle("hidden", !isCut);
+  document.getElementById("scBdSwitch").classList.toggle("hidden", !isCut);
+  document.getElementById("scThrRow").classList.toggle("hidden", !(isCut || isBw));
+  document.getElementById("scStrokeRow").classList.toggle("hidden", !isCut);
+  document.getElementById("scThrLbl").textContent = isCut ? "حساسية تفريغ الخلفية" : "حدّ العزل";
+  document.getElementById("scFrame").className = "sc-frame " + (isCut ? SC.backdrop : "white");
+}
+function scSetFilter(f) { SC.filter = f; SC.compare = false; scSetFilterUI(f); scRender(); }
+function scSetCutColor(c) { SC.cutColor = c; document.querySelectorAll("[data-sccol]").forEach(b => b.classList.toggle("active", b.dataset.sccol === c)); scRender(); }
+function scSetBackdrop(bd) { SC.backdrop = bd; document.querySelectorAll("[data-scbd]").forEach(b => b.classList.toggle("active", b.dataset.scbd === bd)); document.getElementById("scFrame").className = "sc-frame " + bd; }
+function scRotate() { SC.rot = (SC.rot + 90) % 360; scRender(); }
+function scToggleCompare() { SC.compare = !SC.compare; scRender(); }
+
+function scClamp(v, a = 0, b = 255) { return v < a ? a : v > b ? b : v; }
+
+function scEstimateBg(gray, w, h, step) {
+  const gw = Math.ceil(w / step) + 1, gh = Math.ceil(h / step) + 1;
+  const raw = new Float32Array(gw * gh);
+  for (let gy = 0; gy < gh; gy++) {
+    const y0 = Math.max(0, gy * step - step), y1 = Math.min(h - 1, gy * step + step);
+    for (let gx = 0; gx < gw; gx++) {
+      const x0 = Math.max(0, gx * step - step), x1 = Math.min(w - 1, gx * step + step);
+      const vals = [];
+      for (let y = y0; y <= y1; y += 3) for (let x = x0; x <= x1; x += 3) vals.push(gray[y * w + x]);
+      vals.sort((a, b) => a - b);
+      raw[gy * gw + gx] = vals[Math.min(vals.length - 1, Math.floor(vals.length * 0.86))] || 220;
+    }
+  }
+  const grid = new Float32Array(gw * gh);
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    let s = 0, cnt = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const ny = gy + dy, nx = gx + dx;
+      if (ny >= 0 && ny < gh && nx >= 0 && nx < gw) { s += raw[ny * gw + nx]; cnt++; }
+    }
+    grid[gy * gw + gx] = s / cnt;
+  }
+  return { grid, gw, gh, step };
+}
+
+function scSampleBg(bg, x, y) {
+  const fx = x / bg.step, fy = y / bg.step;
+  const gx = Math.min(bg.gw - 2, Math.max(0, Math.floor(fx))), gy = Math.min(bg.gh - 2, Math.max(0, Math.floor(fy)));
+  const tx = fx - gx, ty = fy - gy;
+  const a = bg.grid[gy * bg.gw + gx], b = bg.grid[gy * bg.gw + gx + 1];
+  const c = bg.grid[(gy + 1) * bg.gw + gx], d = bg.grid[(gy + 1) * bg.gw + gx + 1];
+  return (a + (b - a) * tx) + ((c + (d - c) * tx) - (a + (b - a) * tx)) * ty;
+}
+
+function scRender() {
+  const cv = document.getElementById("scResultCanvas"), ctx = cv.getContext("2d");
+  const rot = ((SC.rot % 360) + 360) % 360;
+  const rw = (rot === 90 || rot === 270) ? SC.warped.height : SC.warped.width;
+  const rh = (rot === 90 || rot === 270) ? SC.warped.width : SC.warped.height;
+  const work = document.createElement("canvas"); work.width = rw; work.height = rh;
+  const wctx = work.getContext("2d");
+  wctx.save(); wctx.translate(rw / 2, rh / 2); wctx.rotate(rot * Math.PI / 180);
+  wctx.drawImage(SC.warped, -SC.warped.width / 2, -SC.warped.height / 2); wctx.restore();
+
+  if (SC.compare || SC.filter === "original") {
+    cv.width = rw; cv.height = rh; ctx.clearRect(0, 0, rw, rh); ctx.drawImage(work, 0, 0); return;
+  }
+
+  const id = wctx.getImageData(0, 0, rw, rh), d = id.data;
+  const gray = new Float32Array(rw * rh), chroma = new Float32Array(rw * rh);
+  for (let i = 0; i < rw * rh; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+    gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    chroma[i] = Math.max(r, g, b) - Math.min(r, g, b);
+  }
+  const bg = scEstimateBg(gray, rw, rh, Math.max(18, Math.round(Math.min(rw, rh) / 18)));
+  const thrPct = +document.getElementById("scThr").value;
+  const strPct = +document.getElementById("scStroke").value;
+  const bri = +document.getElementById("scBri").value;
+  const con = +document.getElementById("scCon").value;
+  const cf = (259 * (con + 255)) / (255 * (259 - con));
+  const cutThr = 236 - thrPct * 1.15;
+  const gamma = Math.max(0.38, 1 - strPct / 165);
+  const sup = document.getElementById("scSuppressLines").checked;
+
+  for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
+    const i = y * rw + x, p = i * 4, lb = Math.max(65, scSampleBg(bg, x, y));
+    let r = d[p], g = d[p + 1], b = d[p + 2], a = 255;
+    if (SC.filter === "cutout") {
+      let norm = (gray[i] / lb) * 255 + bri * 0.65;
+      if (sup && b > r + 10 && norm > 175 && chroma[i] < 65) norm += 48;
+      if (sup && norm > cutThr - 8 && chroma[i] < 24) norm += 10;
+      if (norm >= cutThr) { a = 0; }
+      else {
+        let al = scClamp((cutThr - norm) / 24, 0, 1);
+        if (strPct > 0) al = Math.pow(al, gamma);
+        a = Math.round(al * 255);
+        if (SC.cutColor === "black") { r = g = b = 10; }
+        else { const s = 252 / lb; r = (r * s - 128) * 1.32 + 128; g = (g * s - 128) * 1.32 + 128; b = (b * s - 128) * 1.32 + 128; }
+      }
+    } else if (SC.filter === "magic") {
+      const s = 252 / lb; r *= s; g *= s; b *= s;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b, sat = Math.max(r, g, b) - Math.min(r, g, b);
+      if (lum > 188 && sat < 36) r = g = b = 255; else { r = (r - 128) * 1.28 + 128; g = (g - 128) * 1.28 + 128; b = (b - 128) * 1.28 + 128; }
+    } else if (SC.filter === "bw") {
+      const v = scClamp((gray[i] / lb) * 255 + bri * 0.7) < cutThr ? 0 : 255; r = g = b = v;
+    } else if (SC.filter === "noshadow") {
+      const s = 248 / lb; r *= s; g *= s; b *= s;
+    } else if (SC.filter === "gray") {
+      r = g = b = ((gray[i] / lb) * 250 - 128) * 1.22 + 128;
+    } else if (SC.filter === "ink") {
+      const norm = (gray[i] / lb) * 255;
+      if (norm > 196) r = g = b = 255; else { const k = scClamp((196 - norm) / 145, 0, 1); r = 255 - k * 242; g = 255 - k * 190; b = 255 - k * 90; }
+    }
+    if (SC.filter !== "bw" && SC.filter !== "cutout") {
+      r = cf * (r + bri - 128) + 128; g = cf * (g + bri - 128) + 128; b = cf * (b + bri - 128) + 128;
+    }
+    d[p] = scClamp(r); d[p + 1] = scClamp(g); d[p + 2] = scClamp(b); d[p + 3] = a;
+  }
+
+  if (SC.filter === "cutout" && document.getElementById("scDespeckle").checked) {
+    const ac = new Uint8ClampedArray(rw * rh); for (let i = 0; i < rw * rh; i++) ac[i] = d[i * 4 + 3];
+    for (let y = 1; y < rh - 1; y++) for (let x = 1; x < rw - 1; x++) {
+      const i = y * rw + x, a = ac[i]; if (!a) continue;
+      let st = 0, sum = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const na = ac[(y + dy) * rw + (x + dx)]; if (na > 95) st++; sum += na; }
+      if ((st <= 1 && a < 210) || st === 0 || (sum < 180 && a < 140)) d[i * 4 + 3] = 0;
+    }
+  }
+  wctx.putImageData(id, 0, 0);
+
+  let finalCv = work;
+  if (SC.filter === "cutout" && document.getElementById("scAutoTrim").checked) {
+    let minX = rw, minY = rh, maxX = -1, maxY = -1;
+    for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) if (d[(y * rw + x) * 4 + 3] > 28) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    if (maxX > minX && maxY > minY) {
+      minX = Math.max(0, minX - 12); minY = Math.max(0, minY - 12); maxX = Math.min(rw - 1, maxX + 12); maxY = Math.min(rh - 1, maxY + 12);
+      const tc = document.createElement("canvas"); tc.width = maxX - minX + 1; tc.height = maxY - minY + 1;
+      tc.getContext("2d").drawImage(work, minX, minY, tc.width, tc.height, 0, 0, tc.width, tc.height);
+      finalCv = tc;
+    }
+  }
+  cv.width = finalCv.width; cv.height = finalCv.height; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(finalCv, 0, 0);
+}
+
+function scGoConfirm() {
+  SC.compare = false; scRender();
+  const cv = document.getElementById("scResultCanvas");
+  document.getElementById("scFinalImg").src = cv.toDataURL("image/png");
+  document.getElementById("scFinalFrame").className = "sc-frame " + (SC.filter === "cutout" ? "checker" : "white");
+  document.getElementById("scFinalMeta").textContent = (SC.filter === "cutout" ? "صورة مفرّغة بدون خلفية — " : "جاهزة للإدراج — ") + cv.width + " × " + cv.height + " px";
+  scShowStep(2);
+}
+
+function scCommit() {
+  const dataUrl = document.getElementById("scResultCanvas").toDataURL("image/png");
+  if (typeof SC.onSave === "function") SC.onSave(dataUrl);
+  closeCropModal();
+}
+
+
+function syncGradeLabelUI(val) {
+  const lbl = val === "الصف" ? "الصف" : "المرحلة";
+  const lblEl = document.getElementById("lblGrade");
+  const inp = document.getElementById("fGrade");
+  const b1 = document.getElementById("glStage");
+  const b2 = document.getElementById("glGrade");
+  if (lblEl) lblEl.textContent = lbl;
+  if (inp) inp.placeholder = lbl === "الصف" ? "مثال: الثالث متوسط" : "مثال: الثالثة";
+  if (b1) { b1.style.background = lbl === "المرحلة" ? "#063B47" : "transparent"; b1.style.color = lbl === "المرحلة" ? "#E8CF8A" : "#063B47"; }
+  if (b2) { b2.style.background = lbl === "الصف" ? "#063B47" : "transparent"; b2.style.color = lbl === "الصف" ? "#E8CF8A" : "#063B47"; }
+}
+function setGradeLabel(val) {
+  updateInfo("gradeLabel", val);
+  syncGradeLabelUI(val);
+}
 
 </script>
 
